@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { toast } from 'react-hot-toast'
 
 import { createSupabaseBrowserClient } from '@/libs/supabase/client'
@@ -38,11 +39,7 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
       }
 
       setShowRolePrompt(false)
-      toast.success(
-        role === 'reviewer'
-          ? 'เข้าสู่ระบบเป็น Reviewer (TUCMC) สำเร็จ!'
-          : 'เข้าสู่ระบบเป็น Info Input (Student) สำเร็จ!',
-      )
+      toast.success(role === 'reviewer' ? 'tucmc=true' : 'tucmc=false')
       router.push(data.redirectTo || '/account')
       router.refresh()
     } catch (err: any) {
@@ -53,7 +50,6 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
   }
 
   const handleLoginClick = async () => {
-    // If server already told us TESTING_MODE is active, open the role selector immediately
     if (testingMode || process.env.NEXT_PUBLIC_TESTING_MODE === 'true') {
       setShowRolePrompt(true)
       return
@@ -62,7 +58,6 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
     setLoading(true)
 
     try {
-      // Double-check live runtime env on the server with cache-buster
       const checkRes = await fetch(`/auth/test-login?t=${Date.now()}`, {
         method: 'GET',
         cache: 'no-store',
@@ -76,7 +71,6 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
         }
       }
 
-      // Normal Google OAuth flow when TESTING_MODE is disabled
       const supabase = createSupabaseBrowserClient()
       const redirectTo = `${window.location.origin}/auth/callback`
 
@@ -97,6 +91,40 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
     }
   }
 
+  const modal =
+    showRolePrompt && typeof document !== 'undefined'
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+            onClick={() => !loading && setShowRolePrompt(false)}
+          >
+            <div
+              className="flex w-full max-w-xs flex-col space-y-3 rounded-2xl bg-white p-5 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => handleTestRoleSelect('reviewer')}
+                className="w-full rounded-xl bg-custom-gradient px-4 py-3 text-center text-base font-bold text-white transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                tucmc=true
+              </button>
+
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => handleTestRoleSelect('student')}
+                className="w-full rounded-xl border-2 border-heroMiddle bg-white px-4 py-3 text-center text-base font-bold text-greenText transition-all hover:bg-greenishCream/40 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                tucmc=false
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null
+
   return (
     <>
       <button
@@ -112,60 +140,7 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
         </p>
       </button>
 
-      {showRolePrompt && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          onClick={() => !loading && setShowRolePrompt(false)}
-        >
-          <div
-            className="w-full max-w-sm rounded-2xl bg-white p-6 text-left shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-heroMiddle">
-              Testing Mode
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-formText">Select Test Role</h2>
-            <p className="mt-1 text-xs text-neutral-500">
-              Choose which role to sign in as without Google OAuth:
-            </p>
-
-            <div className="mt-5 flex flex-col space-y-3">
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleTestRoleSelect('reviewer')}
-                className="flex flex-col rounded-xl bg-custom-gradient px-4 py-3 text-left text-white transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <span className="text-base font-bold">Reviewer (TUCMC = true)</span>
-                <span className="text-xs text-white/85">
-                  Review, approve/reject, and manage all submissions in /account/dashboard
-                </span>
-              </button>
-
-              <button
-                type="button"
-                disabled={loading}
-                onClick={() => handleTestRoleSelect('student')}
-                className="flex flex-col rounded-xl border-2 border-heroMiddle bg-white px-4 py-3 text-left text-greenText transition-all hover:bg-greenishCream/40 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <span className="text-base font-bold">Info Input (TUCMC = false)</span>
-                <span className="text-xs text-neutral-600">
-                  Claim a club/org/program, edit info, preview, and submit for review
-                </span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => setShowRolePrompt(false)}
-              className="mt-4 w-full rounded-lg py-2 text-center text-sm text-neutral-500 hover:bg-neutral-100 disabled:opacity-50"
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      )}
+      {modal}
     </>
   )
 }
