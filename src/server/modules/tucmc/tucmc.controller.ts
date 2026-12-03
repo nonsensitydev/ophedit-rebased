@@ -395,3 +395,109 @@ export const notSendInfo = async () => {
   await workbook.xlsx.writeFile('not-send-info.xlsx')
   return { status: 200, message: 'Exported not-send-info.xlsx' }
 }
+
+async function clearStoragePrefix(bucket: string, prefix: string) {
+  const { data: items, error: listErr } = await supabaseAdmin.storage.from(bucket).list(prefix, {
+    limit: 1000,
+  })
+  if (listErr || !items || items.length === 0) return
+
+  const filePaths: string[] = []
+  for (const item of items) {
+    const fullPath = prefix ? `${prefix}/${item.name}` : item.name
+    if (item.id === null) {
+      await clearStoragePrefix(bucket, fullPath)
+    } else {
+      filePaths.push(fullPath)
+    }
+  }
+
+  if (filePaths.length > 0) {
+    await supabaseAdmin.storage.from(bucket).remove(filePaths)
+  }
+}
+
+export const clearAllTestingData = async () => {
+  try {
+    // 1. Delete all reviews
+    const { error: revErr } = await supabaseAdmin.from('reviews').delete().neq('key', '')
+    if (revErr) throw revErr
+
+    // 2. Reset all 4 entity tables back to clean unclaimed seeded state
+    const commonReset = {
+      email: '',
+      status: '',
+      error: '',
+      members: '0',
+      ig: '',
+      fb: '',
+      others: '',
+      captureimg1: '',
+      descimg1: '',
+      captureimg2: '',
+      descimg2: '',
+      captureimg3: '',
+      descimg3: '',
+      updated_by: '',
+    }
+
+    const [clubRes, orgRes, progRes, giftRes, userRes] = await Promise.all([
+      supabaseAdmin
+        .from('clubs')
+        .update({
+          ...commonReset,
+          activities: '',
+          benefits: '',
+          working: '',
+          logo: '',
+          club_id: null,
+        })
+        .neq('key', ''),
+      supabaseAdmin
+        .from('organizations')
+        .update({
+          ...commonReset,
+          activities: '',
+          position: '',
+          working: '',
+          organization_id: null,
+        })
+        .neq('key', ''),
+      supabaseAdmin
+        .from('programs')
+        .update({
+          ...commonReset,
+          admissions: '',
+          courses: '',
+          interests: '',
+          program_id: null,
+        })
+        .neq('key', ''),
+      supabaseAdmin
+        .from('gifted')
+        .update({
+          ...commonReset,
+          admissions: '',
+          courses: '',
+          interests: '',
+          gifted_id: null,
+        })
+        .neq('key', ''),
+      supabaseAdmin.from('users').update({ tag: '', key: '' }).neq('email', ''),
+    ])
+
+    const dbErr = clubRes.error || orgRes.error || progRes.error || giftRes.error || userRes.error
+    if (dbErr) throw dbErr
+
+    // 3. Best-effort clear uploaded files in oph-media bucket
+    const bucket = (process.env.SUPABASE_STORAGE_BUCKET || 'oph-media').trim()
+    await clearStoragePrefix(bucket, '').catch((e) =>
+      console.warn('Storage cleanup warning:', e?.message || e),
+    )
+
+    return { status: 200, message: 'All submission data, claims, reviews, and media cleared.' }
+  } catch (err: any) {
+    console.error('Error clearing testing data:', err)
+    return { status: 500, message: err?.message || 'Error while clearing data' }
+  }
+}

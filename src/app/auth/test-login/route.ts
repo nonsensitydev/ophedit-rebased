@@ -1,7 +1,6 @@
 import crypto from 'crypto'
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { createEverything } from '@utils/create'
-import { Status, Tag } from '@utils/type'
 import { NextResponse, type NextRequest } from 'next/server'
 
 import { supabaseAdmin } from '@/libs/supabase/admin'
@@ -56,76 +55,6 @@ async function ensureEntitiesSeeded() {
   }
 }
 
-async function ensureStudentEntityClaimed(userId: string, email: string) {
-  const { data: userRow } = await supabaseAdmin
-    .from('users')
-    .select('tag, key')
-    .eq('id', userId)
-    .maybeSingle()
-
-  if (userRow?.tag && userRow?.key) {
-    // Verify the claimed row still exists
-    const { data: existing } = await supabaseAdmin
-      .from(userRow.tag)
-      .select('key, status')
-      .eq('key', userRow.key)
-      .maybeSingle()
-    if (existing) {
-      return { tag: userRow.tag, key: userRow.key, status: existing.status }
-    }
-  }
-
-  // Pick sci-math if unclaimed, otherwise first unclaimed program
-  let targetKey: string | null = null
-  const { data: sciMath } = await supabaseAdmin
-    .from('programs')
-    .select('key, email')
-    .eq('key', 'sci-math')
-    .maybeSingle()
-
-  if (sciMath && (sciMath.email === '' || sciMath.email === email)) {
-    targetKey = sciMath.key
-  } else {
-    const { data: anyFree } = await supabaseAdmin
-      .from('programs')
-      .select('key')
-      .eq('email', '')
-      .limit(1)
-      .maybeSingle()
-    targetKey = anyFree?.key ?? null
-  }
-
-  if (!targetKey) {
-    return null
-  }
-
-  const { data: claimed, error: claimErr } = await supabaseAdmin
-    .from('programs')
-    .update({
-      email,
-      status: Status.PENDING,
-      updated_by: email,
-      program_id: userId,
-    })
-    .eq('key', targetKey)
-    .select('key, status')
-    .single()
-
-  if (claimErr) throw claimErr
-
-  const { error: userUpdateErr } = await supabaseAdmin
-    .from('users')
-    .update({
-      tag: Tag.PROGRAM,
-      key: targetKey,
-    })
-    .eq('id', userId)
-
-  if (userUpdateErr) throw userUpdateErr
-
-  return { tag: Tag.PROGRAM, key: targetKey, status: claimed?.status ?? Status.PENDING }
-}
-
 export async function GET() {
   return NextResponse.json({ enabled: isTestingModeEnabled() }, { headers: NO_CACHE_HEADERS })
 }
@@ -159,7 +88,6 @@ export async function POST(request: NextRequest) {
       // default to reviewer if no JSON body was sent
     }
 
-    // Buffer all cookies written by @supabase/ssr so we explicitly attach them to NextResponse
     const cookiesToApply: { name: string; value: string; options: CookieOptions }[] = []
     const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
       cookies: {
@@ -175,13 +103,11 @@ export async function POST(request: NextRequest) {
     const account = TEST_ACCOUNTS[role]
     const password = getTestPassword(account.email)
 
-    // 1. Try signing in first (fast path if test user already exists)
     let signInResult = await supabase.auth.signInWithPassword({
       email: account.email,
       password,
     })
 
-    // 2. If sign-in failed, create or reset the test user in Supabase Auth
     if (signInResult.error || !signInResult.data.user) {
       const { error: createError } = await supabaseAdmin.auth.admin.createUser({
         email: account.email,
@@ -227,17 +153,20 @@ export async function POST(request: NextRequest) {
 
     const authUser = signInResult.data.user
 
-    // 3. Make sure tables exist & entities are seeded
     await ensureEntitiesSeeded()
 
-    // 4. Sync public.users ensuring id === authUser.id (required for RLS auth.uid() = id)
     const { data: byId } = await supabaseAdmin
       .from('users')
       .select('id, tag, key')
       .eq('id', authUser.id)
       .maybeSingle()
 
+    let currentTag = ''
+    let currentKey = ''
+
     if (byId) {
+      currentTag = byId.tag || ''
+      currentKey = byId.key || ''
       const { error: updateProfileErr } = await supabaseAdmin
         .from('users')
         .update({
@@ -249,7 +178,6 @@ export async function POST(request: NextRequest) {
         .eq('id', authUser.id)
       if (updateProfileErr) throw updateProfileErr
     } else {
-      // Remove any stale row with the same email but different id
       await supabaseAdmin.from('users').delete().eq('email', account.email)
 
       const { error: insertProfileErr } = await supabaseAdmin.from('users').insert({
@@ -264,20 +192,14 @@ export async function POST(request: NextRequest) {
       if (insertProfileErr) throw insertProfileErr
     }
 
-    // 5. Decide landing route for each test role
+    // Reviewer goes to dashboard; student goes to organization/club selector if unclaimed, else /account
     let redirectTo = '/account'
     if (role === 'reviewer') {
       redirectTo = '/account/dashboard'
+    } else if (!currentTag || !currentKey) {
+      redirectTo = '/account/forms'
     } else {
-      const claimed = await ensureStudentEntityClaimed(authUser.id, account.email)
-      if (claimed) {
-        redirectTo =
-          claimed.status === Status.APPROVED
-            ? `/preview/${claimed.tag}`
-            : `/editingform/${claimed.tag}`
-      } else {
-        redirectTo = '/account/forms'
-      }
+      redirectTo = '/account'
     }
 
     const response = NextResponse.json(

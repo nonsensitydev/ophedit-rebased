@@ -12,6 +12,7 @@ import {
   updateProgramReview,
 } from '@modules/programs/programs.controller'
 import {
+  clearAllTestingData,
   getAllData,
   getDataByKey,
   handlerWrongSubmit,
@@ -20,6 +21,7 @@ import {
   notSendInfo,
   mapAllData
 } from '@modules/tucmc/tucmc.controller'
+import { isTestingModeEnabled } from '@/libs/testingMode'
 import { createEverything } from '@utils/create'
 import { ReviewData, Status, Tag } from '@utils/type'
 import { Elysia, error, t } from 'elysia'
@@ -308,6 +310,16 @@ export const tucmcRouter = new Elysia({ prefix: '/tucmc' })
   )
   .post('/all', async () => {
     return createEverything()
+  })
+  .post('/clear-all', async () => {
+    if (!isTestingModeEnabled()) {
+      return error(403, 'Clear all data is only allowed in TESTING_MODE')
+    }
+    const response = await clearAllTestingData()
+    if (response.status !== 200) {
+      return error(response.status, response.message)
+    }
+    return response
   })
   .patch('/import', async () => {
     await importClubData()

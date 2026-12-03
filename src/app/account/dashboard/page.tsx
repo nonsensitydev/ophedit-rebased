@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useState } from 're
 import { updateStatus } from '@components/Dashboard/ViewData.action'
 import { Status } from '@utils/type'
 import { toast, Toaster } from 'react-hot-toast'
+import Swal from 'sweetalert2'
 
 import LoadingSpinner from '@/components/Dashboard/LoadingSpinner'
 import Modal from '@/components/Dashboard/Modal/Modal'
@@ -75,6 +76,8 @@ const DashboardTUCMC: React.FC = () => {
   const [viewDataLoading, setViewDataLoading] = useState<boolean>(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isMobile, setIsMobile] = useState<boolean>(false)
+  const [isTestingMode, setIsTestingMode] = useState<boolean>(false)
+  const [clearingData, setClearingData] = useState<boolean>(false)
 
   const openModal = () => setIsModalOpen(true)
   const closeModal = () => setIsModalOpen(false)
@@ -102,6 +105,42 @@ const DashboardTUCMC: React.FC = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       fetchData()
+      fetch(`/auth/test-login?t=${Date.now()}`, { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : { enabled: false }))
+        .then((res: { enabled?: boolean }) => setIsTestingMode(Boolean(res?.enabled)))
+        .catch(() => setIsTestingMode(false))
+    }
+  }, [fetchData])
+
+  const handleClearAllData = useCallback(async () => {
+    const confirm = await Swal.fire({
+      title: 'Clear All Data?',
+      text: 'This will reset all submissions, reviews, claimed accounts, and uploaded media in oph-media.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#E80808',
+      confirmButtonText: 'Clear All Data',
+      cancelButtonText: 'Cancel',
+    })
+    if (!confirm.isConfirmed) return
+
+    setClearingData(true)
+    const toastId = toast.loading('Clearing all testing data...')
+    try {
+      const res = await fetch('/api/tucmc/clear-all', {
+        method: 'POST',
+        credentials: 'include',
+      })
+      const body = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(body?.message || 'Failed to clear data')
+      }
+      toast.success('All data cleared!', { id: toastId })
+      await fetchData()
+    } catch (err: any) {
+      toast.error(err?.message || 'Failed to clear data', { id: toastId })
+    } finally {
+      setClearingData(false)
     }
   }, [fetchData])
 
@@ -330,7 +369,17 @@ const DashboardTUCMC: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <div className="flex">
+                <div className="flex items-center">
+                  {isTestingMode && (
+                    <button
+                      type="button"
+                      disabled={clearingData}
+                      onClick={handleClearAllData}
+                      className="mr-4 transform rounded-lg bg-[#E80808] px-4 py-2 font-Thai text-lg text-white shadow-lg transition-all hover:scale-105 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {clearingData ? 'Clearing...' : 'Clear All Data'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={openModal}
