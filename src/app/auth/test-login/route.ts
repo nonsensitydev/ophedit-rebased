@@ -4,56 +4,94 @@ import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/libs/supabase/admin'
 import { createSupabaseServerClient } from '@/libs/supabase/server'
 
-const TEST_EMAIL = 'test-tucmc@student.triamudom.ac.th'
-const TEST_NAME = 'TUCMC Test Admin'
-const TEST_PICTURE = 'https://placehold.co/150x150'
+export const dynamic = 'force-dynamic'
+
+type TestRole = 'reviewer' | 'student'
+
+const TEST_ACCOUNTS: Record<
+  TestRole,
+  { email: string; name: string; picture: string; tucmc: boolean }
+> = {
+  reviewer: {
+    email: 'test-tucmc@student.triamudom.ac.th',
+    name: 'TUCMC Reviewer (Test)',
+    picture: 'https://placehold.co/150x150',
+    tucmc: true,
+  },
+  student: {
+    email: 'test-student@student.triamudom.ac.th',
+    name: 'Info Input Student (Test)',
+    picture: 'https://placehold.co/150x150',
+    tucmc: false,
+  },
+}
 
 function isTestingModeEnabled() {
-  return (
-    process.env.TESTING_MODE?.toLowerCase() === 'true' ||
-    process.env.NEXT_PUBLIC_TESTING_MODE?.toLowerCase() === 'true'
-  )
+  for (const [key, value] of Object.entries(process.env)) {
+    const normalizedKey = key.toLowerCase()
+    if (normalizedKey === 'testing_mode' || normalizedKey === 'next_public_testing_mode') {
+      const normalizedVal = (value ?? '').trim().toLowerCase()
+      if (normalizedVal === 'true' || normalizedVal === '1') {
+        return true
+      }
+    }
+  }
+  return false
 }
 
-function getTestPassword() {
+function getTestPassword(email: string) {
   const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || 'testing-mode-fallback'
-  return crypto.createHmac('sha256', secret).update(TEST_EMAIL).digest('hex')
+  return crypto.createHmac('sha256', secret).update(email).digest('hex')
 }
 
-export async function POST() {
+export async function GET() {
+  return NextResponse.json({ enabled: isTestingModeEnabled() })
+}
+
+export async function POST(request: Request) {
   if (!isTestingModeEnabled()) {
     return NextResponse.json({ enabled: false, message: 'Testing mode is disabled' }, { status: 403 })
   }
 
   try {
+    let role: TestRole = 'reviewer'
+    try {
+      const body = (await request.json()) as { role?: string }
+      if (body?.role === 'student' || body?.role === 'reviewer') {
+        role = body.role
+      }
+    } catch {
+      // default to reviewer if no JSON body was sent
+    }
+
+    const account = TEST_ACCOUNTS[role]
     const supabase = createSupabaseServerClient()
-    const password = getTestPassword()
+    const password = getTestPassword(account.email)
 
     // 1. Try signing in first (fast path if test user already exists)
     let signInResult = await supabase.auth.signInWithPassword({
-      email: TEST_EMAIL,
+      email: account.email,
       password,
     })
 
     // 2. If sign-in failed, create or update the test user in Supabase Auth
     if (signInResult.error || !signInResult.data.user) {
       const { error: createError } = await supabaseAdmin.auth.admin.createUser({
-        email: TEST_EMAIL,
+        email: account.email,
         password,
         email_confirm: true,
         user_metadata: {
-          full_name: TEST_NAME,
-          avatar_url: TEST_PICTURE,
+          full_name: account.name,
+          avatar_url: account.picture,
         },
       })
 
       if (createError) {
-        // User may already exist with a different password or unconfirmed email
         const { data: listData } = await supabaseAdmin.auth.admin.listUsers({
           page: 1,
           perPage: 1000,
         })
-        const existingAuthUser = listData?.users?.find((u) => u.email === TEST_EMAIL)
+        const existingAuthUser = listData?.users?.find((u) => u.email === account.email)
 
         if (existingAuthUser) {
           const { error: updateErr } = await supabaseAdmin.auth.admin.updateUserById(
@@ -70,7 +108,7 @@ export async function POST() {
       }
 
       signInResult = await supabase.auth.signInWithPassword({
-        email: TEST_EMAIL,
+        email: account.email,
         password,
       })
 
@@ -81,7 +119,7 @@ export async function POST() {
 
     const authUser = signInResult.data.user
 
-    // 3. Ensure profile exists in public.users with tucmc = true (without wiping tag/key)
+    // 3. Ensure profile exists in public.users with the chosen role (without wiping tag/key)
     const { data: existingProfile } = await supabaseAdmin
       .from('users')
       .select('id')
@@ -91,19 +129,19 @@ export async function POST() {
     if (existingProfile) {
       const { error: updateProfileErr } = await supabaseAdmin
         .from('users')
-        .update({ tucmc: true })
+        .update({ tucmc: account.tucmc })
         .eq('id', authUser.id)
       if (updateProfileErr) throw updateProfileErr
     } else {
       const { error: insertProfileErr } = await supabaseAdmin.from('users').upsert(
         {
           id: authUser.id,
-          email: TEST_EMAIL,
-          name: TEST_NAME,
-          picture: TEST_PICTURE,
+          email: account.email,
+          name: account.name,
+          picture: account.picture,
           tag: '',
           key: '',
-          tucmc: true,
+          tucmc: account.tucmc,
         },
         { onConflict: 'email' },
       )
@@ -113,6 +151,8 @@ export async function POST() {
     return NextResponse.json({
       enabled: true,
       ok: true,
+      role,
+      tucmc: account.tucmc,
       redirectTo: '/account',
     })
   } catch (err: any) {
