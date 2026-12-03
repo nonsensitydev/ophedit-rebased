@@ -9,7 +9,11 @@ import Google from '@/vectors/landing/Google'
 
 type TestRole = 'reviewer' | 'student'
 
-const GoogleOAuthButton = () => {
+interface GoogleOAuthButtonProps {
+  testingMode?: boolean
+}
+
+const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = false }) => {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [showRolePrompt, setShowRolePrompt] = useState(false)
@@ -19,6 +23,7 @@ const GoogleOAuthButton = () => {
     try {
       const res = await fetch('/auth/test-login', {
         method: 'POST',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ role }),
       })
@@ -48,11 +53,20 @@ const GoogleOAuthButton = () => {
   }
 
   const handleLoginClick = async () => {
+    // If server already told us TESTING_MODE is active, open the role selector immediately
+    if (testingMode || process.env.NEXT_PUBLIC_TESTING_MODE === 'true') {
+      setShowRolePrompt(true)
+      return
+    }
+
     setLoading(true)
 
     try {
-      // Check if server-side TESTING_MODE=true is enabled
-      const checkRes = await fetch('/auth/test-login', { method: 'GET', cache: 'no-store' })
+      // Double-check live runtime env on the server with cache-buster
+      const checkRes = await fetch(`/auth/test-login?t=${Date.now()}`, {
+        method: 'GET',
+        cache: 'no-store',
+      })
       if (checkRes.ok) {
         const checkData = (await checkRes.json()) as { enabled?: boolean }
         if (checkData.enabled) {
@@ -94,7 +108,7 @@ const GoogleOAuthButton = () => {
       >
         <Google className="h-4 w-4 md:h-6 md:w-6" />
         <p className="text-sm text-greenText opacity-85">
-          {loading ? 'Loading...' : 'Log in with Google'}
+          {loading ? 'Loading...' : testingMode ? 'Log in (Testing Mode)' : 'Log in with Google'}
         </p>
       </button>
 

@@ -3,8 +3,15 @@ import { NextResponse } from 'next/server'
 
 import { supabaseAdmin } from '@/libs/supabase/admin'
 import { createSupabaseServerClient } from '@/libs/supabase/server'
+import { isTestingModeEnabled } from '@/libs/testingMode'
 
 export const dynamic = 'force-dynamic'
+
+const NO_CACHE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+  Pragma: 'no-cache',
+  Expires: '0',
+}
 
 type TestRole = 'reviewer' | 'student'
 
@@ -26,31 +33,24 @@ const TEST_ACCOUNTS: Record<
   },
 }
 
-function isTestingModeEnabled() {
-  for (const [key, value] of Object.entries(process.env)) {
-    const normalizedKey = key.toLowerCase()
-    if (normalizedKey === 'testing_mode' || normalizedKey === 'next_public_testing_mode') {
-      const normalizedVal = (value ?? '').trim().toLowerCase()
-      if (normalizedVal === 'true' || normalizedVal === '1') {
-        return true
-      }
-    }
-  }
-  return false
-}
-
 function getTestPassword(email: string) {
   const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || 'testing-mode-fallback'
   return crypto.createHmac('sha256', secret).update(email).digest('hex')
 }
 
 export async function GET() {
-  return NextResponse.json({ enabled: isTestingModeEnabled() })
+  return NextResponse.json(
+    { enabled: isTestingModeEnabled() },
+    { headers: NO_CACHE_HEADERS },
+  )
 }
 
 export async function POST(request: Request) {
   if (!isTestingModeEnabled()) {
-    return NextResponse.json({ enabled: false, message: 'Testing mode is disabled' }, { status: 403 })
+    return NextResponse.json(
+      { enabled: false, message: 'Testing mode is disabled' },
+      { status: 403, headers: NO_CACHE_HEADERS },
+    )
   }
 
   try {
@@ -148,18 +148,21 @@ export async function POST(request: Request) {
       if (insertProfileErr) throw insertProfileErr
     }
 
-    return NextResponse.json({
-      enabled: true,
-      ok: true,
-      role,
-      tucmc: account.tucmc,
-      redirectTo: '/account',
-    })
+    return NextResponse.json(
+      {
+        enabled: true,
+        ok: true,
+        role,
+        tucmc: account.tucmc,
+        redirectTo: '/account',
+      },
+      { headers: NO_CACHE_HEADERS },
+    )
   } catch (err: any) {
     console.error('Testing mode login error:', err)
     return NextResponse.json(
       { enabled: true, ok: false, message: err?.message || 'Testing login failed' },
-      { status: 500 },
+      { status: 500, headers: NO_CACHE_HEADERS },
     )
   }
 }

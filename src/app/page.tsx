@@ -2,12 +2,17 @@ import React from 'react'
 import { Toaster } from 'react-hot-toast'
 
 import GoogleOAuthButton from '@/components/GoogleOAuthButton'
+import { isTestingModeEnabled } from '@/libs/testingMode'
 import Brick from '@/vectors/landing/Brick'
 import BrickSmall from '@/vectors/landing/BrickSmall'
 import NiceStuff from '@/vectors/landing/NiceStuff'
 import Window from '@/vectors/landing/Window'
 
+export const dynamic = 'force-dynamic'
+
 const page = async () => {
+  const testingMode = isTestingModeEnabled()
+
   return (
     <main className="via-21% to-77% relative h-screen w-screen overflow-hidden bg-gradient-to-b from-[#6FB07C] via-[#4F8D78] to-[#072923] sm:z-0 sm:bg-gradient-to-br">
       <Toaster />
@@ -43,8 +48,13 @@ const page = async () => {
               <p>โรงเรียนเตรียมอุดมศึกษา</p>
             </div>
           </div>
-          <div className="relative z-50 flex justify-center">
-            <GoogleOAuthButton />
+          <div className="relative z-50 flex flex-col items-center justify-center space-y-2">
+            <GoogleOAuthButton testingMode={testingMode} />
+            {testingMode && (
+              <span className="rounded-full bg-black/30 px-3 py-1 text-xs font-medium text-greenishCream backdrop-blur-sm">
+                Testing Mode Active (Role Selector)
+              </span>
+            )}
           </div>
         </div>
       </div>
