@@ -161,12 +161,7 @@ export async function POST(request: NextRequest) {
       .eq('id', authUser.id)
       .maybeSingle()
 
-    let currentTag = ''
-    let currentKey = ''
-
     if (byId) {
-      currentTag = byId.tag || ''
-      currentKey = byId.key || ''
       const { error: updateProfileErr } = await supabaseAdmin
         .from('users')
         .update({
@@ -174,6 +169,8 @@ export async function POST(request: NextRequest) {
           name: account.name,
           picture: account.picture,
           tucmc: account.tucmc,
+          // In testing mode, always reset student selection so tester can pick fresh every login
+          ...(role === 'student' ? { tag: '', key: '' } : {}),
         })
         .eq('id', authUser.id)
       if (updateProfileErr) throw updateProfileErr
@@ -192,15 +189,28 @@ export async function POST(request: NextRequest) {
       if (insertProfileErr) throw insertProfileErr
     }
 
-    // Reviewer goes to dashboard; student goes to organization/club selector if unclaimed, else /account
-    let redirectTo = '/account'
-    if (role === 'reviewer') {
-      redirectTo = '/account/dashboard'
-    } else if (!currentTag || !currentKey) {
-      redirectTo = '/account/forms'
-    } else {
-      redirectTo = '/account'
+    // In testing mode, release teststudent's email binding (preserving submitted content/status for reviewer testing)
+    // so the tester can pick ANY organization/club/program/gifted every single time they log in as tucmc=false.
+    if (role === 'student') {
+      await Promise.all([
+        supabaseAdmin.from('clubs').update({ email: '', club_id: null }).eq('email', account.email),
+        supabaseAdmin
+          .from('organizations')
+          .update({ email: '', organization_id: null })
+          .eq('email', account.email),
+        supabaseAdmin
+          .from('programs')
+          .update({ email: '', program_id: null })
+          .eq('email', account.email),
+        supabaseAdmin
+          .from('gifted')
+          .update({ email: '', gifted_id: null })
+          .eq('email', account.email),
+      ])
     }
+
+    // Reviewer goes to dashboard; student ALWAYS goes to selector screen in testing mode
+    const redirectTo = role === 'reviewer' ? '/account/dashboard' : '/account/forms'
 
     const response = NextResponse.json(
       {

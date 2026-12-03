@@ -59,7 +59,7 @@ function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string 
         )}
       </div>
       {caption && (
-        <p className="mt-2.5 text-center text-xs font-medium text-[#75311D] sm:text-sm">
+        <p className="mt-2.5 max-w-full break-words text-center text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:text-sm">
           {caption}
         </p>
       )}
@@ -171,54 +171,52 @@ const PreviewGeneralForm: React.FC<{
 
   return (
     <section className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FFF0D3] via-[#FCE4C6] to-[#F6C8AE] text-[#472116]">
-      {/* 2027 Top Side Curtains & Carved Mahogany Arch */}
+      {/* Side Curtains behind top arch */}
       <img
         src="/assets/2027/preview-curtains.svg"
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-0 z-0 w-full select-none opacity-85"
       />
-      <img
-        src="/assets/2027/preview-top.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-10 w-full select-none"
-      />
 
-      {/* Floating Open Book Left */}
+      {/* Top Carved Mahogany Arch in normal document flow so content ALWAYS begins cleanly below it */}
+      <div className="relative z-10 w-full">
+        <img
+          src="/assets/2027/preview-top.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none block w-full select-none"
+        />
+      </div>
+
+      {/* Side Decorative Art (kept cleanly in outer margins on wide screens so nothing overlaps text) */}
       <img
         src="/assets/2027/preview-open-book-left.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[240px] z-10 hidden w-36 select-none md:block lg:top-[320px] lg:w-56"
+        className="pointer-events-none absolute left-0 top-[420px] z-10 hidden w-36 select-none xl:block 2xl:w-48"
       />
-
-      {/* Hanging Vintage Lamp Left */}
       <img
         src="/assets/2027/preview-lamp.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[1150px] z-10 hidden w-32 select-none lg:block xl:w-44"
+        className="pointer-events-none absolute left-0 top-[1350px] z-10 hidden w-32 select-none xl:block 2xl:w-44"
       />
-
-      {/* Floating Open Book Right */}
       <img
         src="/assets/2027/preview-open-book-right.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-[1750px] z-10 hidden w-36 select-none lg:block xl:w-48"
+        className="pointer-events-none absolute right-0 top-[1950px] z-10 hidden w-36 select-none xl:block 2xl:w-48"
       />
-
-      {/* Feather Quill Left near Reviews */}
       <img
         src="/assets/2027/preview-quill.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[340px] left-0 z-10 hidden w-32 select-none md:block lg:bottom-[460px] lg:w-48"
+        className="pointer-events-none absolute bottom-[380px] left-0 z-10 hidden w-32 select-none xl:block 2xl:w-44"
       />
 
       {/* Main Content Container */}
-      <div className="relative z-20 mx-auto max-w-4xl px-5 pb-16 pt-28 sm:px-10 sm:pt-44 md:pt-56 lg:pt-64">
+      <div className="relative z-20 mx-auto max-w-3xl px-6 pb-16 pt-4 sm:px-10 sm:pt-6">
         {/* Top Bar */}
         <div className="mb-8 flex items-center justify-between">
           <Link
@@ -228,7 +226,7 @@ const PreviewGeneralForm: React.FC<{
             <BackArrow className="h-6 w-6 text-[#75311D] sm:h-7 sm:w-7" />
             <span className="text-sm font-semibold sm:text-lg">ย้อนกลับ</span>
           </Link>
-          <span className="rounded-full border border-[#75311D]/40 bg-[#FFF0D3]/80 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#75311D] sm:text-sm">
+          <span className="rounded-full border border-[#75311D]/40 bg-[#FFF0D3]/90 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#75311D] sm:text-sm">
             preview page
           </span>
         </div>
@@ -241,7 +239,7 @@ const PreviewGeneralForm: React.FC<{
             </div>
           )}
 
-          <h1 className="bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text text-2xl font-extrabold leading-snug text-transparent sm:text-4xl md:text-5xl">
+          <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text text-2xl font-extrabold leading-snug text-transparent sm:text-4xl md:text-5xl">
             {editFormData?.thainame}
           </h1>
 
@@ -264,7 +262,7 @@ const PreviewGeneralForm: React.FC<{
 
             <div className="hidden h-14 w-[2px] rounded-full bg-[#75311D]/60 sm:block" />
 
-            <div className="flex flex-col space-y-0.5 text-left text-xs font-medium text-[#75311D] sm:text-base">
+            <div className="flex max-w-xs flex-col space-y-0.5 break-words text-left text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:text-base">
               <p>IG : {mergedIg}</p>
               <p>FB : {mergedFb}</p>
               <p>อื่น ๆ : {mergedOthers}</p>
@@ -304,7 +302,7 @@ const PreviewGeneralForm: React.FC<{
                 src="/assets/2027/preview-books.svg"
                 alt=""
                 aria-hidden="true"
-                className="mt-4 hidden w-32 select-none sm:block md:w-40"
+                className="mt-4 hidden w-28 select-none sm:block md:w-36"
               />
             </div>
             <div className="sm:col-span-7">
@@ -318,7 +316,7 @@ const PreviewGeneralForm: React.FC<{
                 mergedText1 ||
                 '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
             }}
-            className="preview-content w-full rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm sm:p-8 sm:text-base"
+            className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
           />
         </article>
 
@@ -351,7 +349,7 @@ const PreviewGeneralForm: React.FC<{
                 src="/assets/2027/preview-books.svg"
                 alt=""
                 aria-hidden="true"
-                className="mt-4 hidden w-32 select-none sm:block md:w-40"
+                className="mt-4 hidden w-28 select-none sm:block md:w-36"
               />
             </div>
           </div>
@@ -362,7 +360,7 @@ const PreviewGeneralForm: React.FC<{
                 mergedText2 ||
                 '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
             }}
-            className="preview-content w-full rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm sm:p-8 sm:text-base"
+            className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
           />
         </article>
 
@@ -391,7 +389,7 @@ const PreviewGeneralForm: React.FC<{
                 src="/assets/2027/preview-books.svg"
                 alt=""
                 aria-hidden="true"
-                className="mt-4 hidden w-32 select-none sm:block md:w-40"
+                className="mt-4 hidden w-28 select-none sm:block md:w-36"
               />
             </div>
             <div className="sm:col-span-7">
@@ -405,7 +403,7 @@ const PreviewGeneralForm: React.FC<{
                 mergedText3 ||
                 '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
             }}
-            className="preview-content w-full rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm sm:p-8 sm:text-base"
+            className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
           />
         </article>
 
@@ -440,14 +438,14 @@ const PreviewGeneralForm: React.FC<{
                       } shrink-0`}
                     >
                       <ReviewAvatar src={review.profile} />
-                      <div className="mt-2.5 text-[#75311D]">
+                      <div className="mt-2.5 max-w-[160px] break-words text-[#75311D] [overflow-wrap:anywhere]">
                         <p className="text-base font-bold sm:text-xl">{review.nick || 'ชื่อ'}</p>
                         <p className="text-xs sm:text-sm">เตรียมอุดม {review.gen || '-'}</p>
                         <p className="text-xs opacity-80 sm:text-sm">{review.contact || '-'}</p>
                       </div>
                     </div>
 
-                    <div className="relative w-full flex-1 rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-6 text-[#FFF3DF] shadow-lg sm:p-8">
+                    <div className="relative min-w-0 w-full flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-6 text-[#FFF3DF] shadow-lg sm:p-8">
                       <div className="absolute left-3 top-3 opacity-80 sm:left-5 sm:top-5">
                         <DoubleQuoteUp className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-4 sm:w-4" />
                       </div>
@@ -456,7 +454,7 @@ const PreviewGeneralForm: React.FC<{
                           __html:
                             review.content || '<p class="opacity-70">ยังไม่ได้กรอกข้อความรีวิว</p>',
                         }}
-                        className="preview-content px-2 py-2 font-BaiJamjuree text-sm leading-relaxed text-[#FFF3DF] sm:text-base"
+                        className="preview-content h-auto w-full break-words px-2 py-2 font-BaiJamjuree text-sm leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:text-base"
                       />
                       <div className="absolute bottom-3 right-3 opacity-80 sm:bottom-5 sm:right-5">
                         <DoubleQuoteDown className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-4 sm:w-4" />

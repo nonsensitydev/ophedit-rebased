@@ -38,6 +38,19 @@ body {
   }
 }
 
+.preview-content {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.preview-content * {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
 .preview-content h1 {
   font-size: 2rem; 
 }

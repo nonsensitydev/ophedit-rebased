@@ -50,8 +50,8 @@ const Profile: FC<{
           y2="147.35"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#15786C" />
-          <stop offset="1" stopColor="#0C453E" />
+          <stop stopColor="#A4481E" />
+          <stop offset="1" stopColor="#75311D" />
         </linearGradient>
       </defs>
     </svg>
