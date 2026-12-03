@@ -1,5 +1,4 @@
 import { GlobalGuard } from '@middlewares/globalguard'
-import { authRouter } from '@modules/auth/auth.route'
 import { clubRouter } from '@modules/clubs/clubs.route'
 import { giftedRouter } from '@modules/gifted/gifted.route'
 import { organizationRouter } from '@modules/organizations/organizations.route'
@@ -11,8 +10,8 @@ import { Elysia } from 'elysia'
 import { programRouter } from '@/server/modules/programs/programs.route'
 
 export const elysiaApp = new Elysia({ prefix: '/api' })
+  .get('/health', () => ({ status: 'ok', timestamp: new Date().toISOString() }))
   .use(GlobalGuard)
-  .use(authRouter)
   .use(clubRouter)
   .use(organizationRouter)
   .use(programRouter)

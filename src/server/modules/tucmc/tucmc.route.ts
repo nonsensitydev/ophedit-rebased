@@ -1,4 +1,4 @@
-import { prisma } from '@/server/utils/db'
+import { mapUserRow, supabaseAdmin } from '@/server/utils/db'
 import { AllData } from '@libs/data'
 import { ClubData, updateClubData, updateClubReview } from '@modules/clubs/clubs.controller'
 import {
@@ -50,9 +50,13 @@ export const tucmcRouter = new Elysia({ prefix: '/tucmc' })
   .post(
     '/getuser',
     async ({ body }) => {
-      const user = await prisma.user.findUnique({ where: { email: body.email } })
+      const { data: user } = await supabaseAdmin
+        .from('users')
+        .select('*')
+        .eq('email', body.email)
+        .maybeSingle()
       if (!user) return error(404, 'User not found')
-      return user
+      return mapUserRow(user)
     },
     {
       body: t.Object({

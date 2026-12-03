@@ -2,26 +2,21 @@
 
 import { useRouter } from 'next/navigation'
 import React from 'react'
-import axios from 'axios'
 
-import { env } from '@/env'
+import { createSupabaseBrowserClient } from '@/libs/supabase/client'
 
 const LogoutButton: React.FC<{ disabled?: boolean }> = ({ disabled }) => {
   const router = useRouter()
+
   const handleLogoutClick = async () => {
     if (disabled) return
     try {
-      const options = {
-        method: 'GET',
-        url: `${env.NEXT_PUBLIC_BASE_URL}/auth/logout`,
-        headers: {
-          'x-api-key': env.NEXT_PUBLIC_API_KEY,
-        },
-      }
-      const response = await axios.request(options)
-      if (response.status === 200) router.push('/')
+      const supabase = createSupabaseBrowserClient()
+      await supabase.auth.signOut()
+      router.push('/')
+      router.refresh()
     } catch (error) {
-      console.log(error)
+      console.error('Logout error:', error)
     }
   }
 

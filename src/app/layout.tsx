@@ -1,7 +1,6 @@
 import '@/app/globals.css'
 
 import { type Metadata } from 'next'
-import { CookiesProvider } from 'next-client-cookies/server'
 
 import Secret from '@/components/Secret'
 
@@ -13,16 +12,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <CookiesProvider>
-      <html lang="en">
-        <head>
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        </head>
-        <body className="font-Thai">
-          {children}
-          <Secret />
-        </body>
-      </html>
-    </CookiesProvider>
+    <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      </head>
+      <body className="font-Thai">
+        {children}
+        <Secret />
+      </body>
+    </html>
   )
 }

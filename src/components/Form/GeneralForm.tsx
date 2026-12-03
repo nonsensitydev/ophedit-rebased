@@ -9,7 +9,6 @@ import { FaPen } from 'react-icons/fa'
 import { Bounce, toast, ToastContainer } from 'react-toastify'
 import * as Yup from 'yup'
 
-import { env } from '@/env'
 import BackArrow from '@/vectors/edit-page/BackArrow'
 import GalleryIcon from '@/vectors/edit-page/GalleryIcon'
 import Trash from '@/vectors/edit-page/Trash'
@@ -19,7 +18,6 @@ import 'react-toastify/dist/ReactToastify.css'
 
 import dynamic from 'next/dynamic'
 import axios from 'axios'
-import { useCookies } from 'next-client-cookies'
 import Swal from 'sweetalert2'
 import { useFormStore } from '@/store/formStore'
 import { useReviewStore1, useReviewStore2, useReviewStore3 } from '@/store/formStore'
@@ -89,7 +87,6 @@ const GeneralForm: React.FC<{
     }
   }
 
-  const cookies = useCookies()
   const notifySuccess = () =>
     toast.success('Successfully Sent!', {
       position: 'top-right',
@@ -150,11 +147,6 @@ const GeneralForm: React.FC<{
   const [ReviewAmount, setReviewAmount] = useState<number>(reviews)
   const [loading, setLoading] = useState(false)
   const [imageLoaded, setImageLoaded] = useState(false)
-
-  const reqHeader = {
-    'x-api-key': env.NEXT_PUBLIC_API_KEY,
-    Authorization: `${cookies.get(env.NEXT_PUBLIC_COOKIE_NAME)}`,
-  }
 
   const handleImageLoad = () => {
     setImageLoaded(true)
@@ -494,8 +486,8 @@ const GeneralForm: React.FC<{
   const sendFormData = async (formData: any) => {
     const options = {
       method: 'PATCH',
-      url: `${env.NEXT_PUBLIC_BASE_URL}/${userData.tag}/${userData.key}`,
-      headers: reqHeader,
+      url: `/api/${userData.tag}/${encodeURIComponent(userData.key)}`,
+      withCredentials: true,
       data: formData,
     };
 
@@ -517,8 +509,8 @@ const GeneralForm: React.FC<{
 
       return axios({
         method: 'PATCH',
-        url: `${env.NEXT_PUBLIC_BASE_URL}/${userData.tag}/${userData.key}/review/${index + 1}`,
-        headers: reqHeader,
+        url: `/api/${userData.tag}/${encodeURIComponent(userData.key)}/review/${index + 1}`,
+        withCredentials: true,
         data: reviewData,
       });
     });
@@ -1562,11 +1554,8 @@ const GeneralForm: React.FC<{
                           setReviewAmount(ReviewAmount - 1)
                           await axios.request({
                             method: 'DELETE',
-                            headers: {
-                              'x-api-key': env.NEXT_PUBLIC_API_KEY,
-                              Authorization: `${cookies.get(env.NEXT_PUBLIC_COOKIE_NAME)}`,
-                            },
-                            url: `${env.NEXT_PUBLIC_BASE_URL}/${userData.tag}/${userData.key}/review/3`,
+                            withCredentials: true,
+                            url: `/api/${userData.tag}/${encodeURIComponent(userData.key)}/review/3`,
                             data: {},
                           })
                         } else if (ReviewAmount === 2) {
@@ -1579,11 +1568,8 @@ const GeneralForm: React.FC<{
                           setReviewAmount(ReviewAmount - 1)
                           await axios.request({
                             method: 'DELETE',
-                            headers: {
-                              'x-api-key': env.NEXT_PUBLIC_API_KEY,
-                              Authorization: `${cookies.get(env.NEXT_PUBLIC_COOKIE_NAME)}`,
-                            },
-                            url: `${env.NEXT_PUBLIC_BASE_URL}/${userData.tag}/${userData.key}/review/2`,
+                            withCredentials: true,
+                            url: `/api/${userData.tag}/${encodeURIComponent(userData.key)}/review/2`,
                             data: {},
                           })
                         }
@@ -1601,11 +1587,8 @@ const GeneralForm: React.FC<{
                       onClick={async () => {
                         await axios.request({
                           method: 'POST',
-                          headers: {
-                            'x-api-key': env.NEXT_PUBLIC_API_KEY,
-                            Authorization: `${cookies.get(env.NEXT_PUBLIC_COOKIE_NAME)}`,
-                          },
-                          url: `${env.NEXT_PUBLIC_BASE_URL}/${userData.tag}/${userData.key}/review`,
+                          withCredentials: true,
+                          url: `/api/${userData.tag}/${encodeURIComponent(userData.key)}/review`,
                           data: {},
                         })
                         setReviewAmount(ReviewAmount + 1)

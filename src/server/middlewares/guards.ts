@@ -1,9 +1,7 @@
-import { cookies } from 'next/headers'
-import { lucia } from '@libs/auth'
-import { prisma } from '@utils/db'
+import { supabaseAdmin } from '@utils/db'
+import { checkSession } from '@utils/session'
 import { error } from 'elysia'
 
-import { env } from '@/env'
 import { getUser } from './derive'
 
 export const pipe = (
@@ -33,7 +31,7 @@ export const pipe = (
     }
     if (!allowed) {
       const err = result.find((guard) => guard !== true) as { status: number; message: string }
-      throw error(err.status, err.message)
+      throw error(err.status ?? 400, err.message)
     }
   }
   return checkInstance()
@@ -44,15 +42,10 @@ export const INVERSE = async (arg: Function, headers: Headers) => {
   else return true
 }
 
-export const IS_VERIFIED = async (headers: Headers) => {
-  if (headers.get('x-api-key') === env.NEXT_PUBLIC_API_KEY) return true
-  else return { status: 401, message: 'API Key not found' }
-}
-
 export const IS_AUTHENTICATED = async (headers: Headers) => {
-  if (headers.get('Authorization')) return true
-  else if (cookies().get(lucia.sessionCookieName)?.value) return true
-  else return { status: 401, message: 'Unauthorized' }
+  const session = await checkSession(headers)
+  if (session.success && session.data?.user) return true
+  return { status: 401, message: 'Unauthorized' }
 }
 
 export const IS_TUCMC = async (headers: Headers) => {
@@ -63,19 +56,16 @@ export const IS_TUCMC = async (headers: Headers) => {
 
 export const IS_USERCREATED = async (headers: Headers) => {
   const user = (await getUser(headers)).data
-  const organization = await prisma.organizations.findUnique({
-    where: { email: user?.email },
-  })
-  const club = await prisma.clubs.findUnique({
-    where: { email: user?.email },
-  })
-  const program = await prisma.programs.findUnique({
-    where: { email: user?.email },
-  })
-  const gifted = await prisma.gifted.findUnique({
-    where: { email: user?.email },
-  })
-  return organization || club || gifted || program
+  if (!user?.email) return { status: 401, message: 'Unauthorized' }
+
+  const [org, club, program, gifted] = await Promise.all([
+    supabaseAdmin.from('organizations').select('key').eq('email', user.email).maybeSingle(),
+    supabaseAdmin.from('clubs').select('key').eq('email', user.email).maybeSingle(),
+    supabaseAdmin.from('programs').select('key').eq('email', user.email).maybeSingle(),
+    supabaseAdmin.from('gifted').select('key').eq('email', user.email).maybeSingle(),
+  ])
+
+  return org.data || club.data || gifted.data || program.data
     ? true
-    : { message: `User doesn't create anything yet` }
+    : { status: 400, message: `User doesn't create anything yet` }
 }

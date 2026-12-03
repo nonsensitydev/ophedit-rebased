@@ -4,6 +4,8 @@ import PreviewOrganizationForm from '@/components/Preview/PreviewOrganizationFor
 import PreviewProgramForm from '@/components/Preview/PreviewProgramForm'
 import { Tag } from '@/server/utils/type'
 
+export const dynamic = 'force-dynamic'
+
 export default function Form({ params }: { params: { previewformId: string } }) {
   return (
     <div>

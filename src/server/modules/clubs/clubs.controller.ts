@@ -1,7 +1,7 @@
 import type { Club } from '@utils/type'
 import { AllData } from '@libs/data'
 import { getClub, getUser } from '@middlewares/derive'
-import { prisma } from '@utils/db'
+import { mapEntityRow, mapReviewRow, supabaseAdmin } from '@utils/db'
 import { ReviewData, Status } from '@utils/type'
 import { uploadImage } from '@utils/uploadimg'
 
@@ -25,31 +25,44 @@ export interface ClubData {
 }
 
 export const createClub = async (body: Club) => {
-  if ((await prisma.clubs.count({ where: { email: body.email } })) > 0)
-    return { status: 400, message: 'User already created a club' }
-  const existing = (
-    await prisma.clubs.findUnique({ where: { key: body.key }, select: { email: true } })
-  )?.email
-  if (existing !== '') return { status: 400, message: 'Club key already exists' }
+  const { count } = await supabaseAdmin
+    .from('clubs')
+    .select('key', { count: 'exact', head: true })
+    .eq('email', body.email)
+  if ((count ?? 0) > 0) return { status: 400, message: 'User already created a club' }
+
+  const { data: existingRow } = await supabaseAdmin
+    .from('clubs')
+    .select('email')
+    .eq('key', body.key)
+    .maybeSingle()
+  if (!existingRow || existingRow.email !== '')
+    return { status: 400, message: 'Club key already exists' }
+
   try {
-    const club = await prisma.clubs.update({
-      omit: { clubId: true, updatedAt: true, id: true },
-      where: { key: body.key },
-      data: {
+    const { data: club, error: clubErr } = await supabaseAdmin
+      .from('clubs')
+      .update({
         key: body.key,
         email: body.email,
-        clubKey: body.key,
-        updatedBy: body.email,
-      },
-    })
-    await prisma.user.update({
-      where: { email: body.email },
-      data: {
+        club_key: body.key,
+        updated_by: body.email,
+      })
+      .eq('key', body.key)
+      .select('*')
+      .single()
+    if (clubErr) throw clubErr
+
+    const { error: userErr } = await supabaseAdmin
+      .from('users')
+      .update({
         tag: body.tag,
         key: body.key,
-      },
-    })
-    return { status: 201, message: 'Created club successfully', data: club }
+      })
+      .eq('email', body.email)
+    if (userErr) throw userErr
+
+    return { status: 201, message: 'Created club successfully', data: mapEntityRow(club) }
   } catch (err) {
     return { status: 500, message: 'Error while creating club' }
   }
@@ -67,46 +80,45 @@ export const getClubByKey = async (key: keyof typeof AllData.Clubs) => {
 export const updateClubData = async (
   key: keyof typeof AllData.Clubs,
   body: ClubData,
-  headers: Headers,
+  headers?: Headers,
 ) => {
   const clubData = (await getClub(key)).data
   const userData = (await getUser(headers)).data
   if (clubData.status === Status.APPROVED)
     return { status: 400, message: 'Club was already approved' }
   try {
-    const updatedClub = await prisma.clubs.update({
-      omit: { clubId: true, createdAt: true, id: true },
-      where: { key: key },
-      data: {
-        members: body.members,
-        ig: body.ig,
-        fb: body.fb,
-        others: body.others,
-        activities: body.activities,
-        benefits: body.benefits,
-        working: body.working,
-        captureimg1:
-          body.captureimg1 !== undefined
-            ? await uploadImage(body.captureimg1)
-            : clubData.captureimg1,
-        descimg1: body.descimg1,
-        captureimg2:
-          body.captureimg2 !== undefined
-            ? await uploadImage(body.captureimg2)
-            : clubData.captureimg2,
-        descimg2: body.descimg2,
-        captureimg3:
-          body.captureimg3 !== undefined
-            ? await uploadImage(body.captureimg3)
-            : clubData.captureimg3,
-        descimg3: body.descimg3,
-        logo: body.logo !== undefined ? await uploadImage(body.logo) : clubData.logo,
-        updatedBy: userData?.email,
-      },
-    })
-    if (userData?.email === clubData.email)
-      await prisma.clubs.update({ where: { key: key }, data: { status: Status.PENDING } })
-    return { status: 200, message: 'Updated club successfully', data: updatedClub }
+    const folder = `clubs/${encodeURIComponent(String(key))}`
+    const patch: Record<string, any> = {
+      updated_by: userData?.email ?? '',
+    }
+    if (body.members !== undefined) patch.members = body.members
+    if (body.ig !== undefined) patch.ig = body.ig
+    if (body.fb !== undefined) patch.fb = body.fb
+    if (body.others !== undefined) patch.others = body.others
+    if (body.activities !== undefined) patch.activities = body.activities
+    if (body.benefits !== undefined) patch.benefits = body.benefits
+    if (body.working !== undefined) patch.working = body.working
+    if (body.descimg1 !== undefined) patch.descimg1 = body.descimg1
+    if (body.descimg2 !== undefined) patch.descimg2 = body.descimg2
+    if (body.descimg3 !== undefined) patch.descimg3 = body.descimg3
+    if (body.captureimg1 !== undefined)
+      patch.captureimg1 = await uploadImage(body.captureimg1, folder)
+    if (body.captureimg2 !== undefined)
+      patch.captureimg2 = await uploadImage(body.captureimg2, folder)
+    if (body.captureimg3 !== undefined)
+      patch.captureimg3 = await uploadImage(body.captureimg3, folder)
+    if (body.logo !== undefined) patch.logo = await uploadImage(body.logo, folder)
+    if (userData?.email === clubData.email) patch.status = Status.PENDING
+
+    const { data: updatedClub, error: err } = await supabaseAdmin
+      .from('clubs')
+      .update(patch)
+      .eq('key', key)
+      .select('*')
+      .single()
+    if (err) throw err
+
+    return { status: 200, message: 'Updated club successfully', data: mapEntityRow(updatedClub) }
   } catch (err) {
     return { status: 500, message: 'Error while updating club' }
   }
@@ -115,11 +127,17 @@ export const updateClubData = async (
 export const getClubReviews = async (key: keyof typeof AllData.Clubs) => {
   const clubData = (await getClub(key)).data
   try {
-    const reviews = await prisma.reviews.findMany({
-      omit: { reviewId: true, id: true },
-      where: { key: clubData.key },
-    })
-    return { status: 200, message: 'Getting reviews successfully', data: reviews }
+    const { data: reviews, error: err } = await supabaseAdmin
+      .from('reviews')
+      .select('*')
+      .eq('key', clubData.key)
+      .order('count', { ascending: true })
+    if (err) throw err
+    return {
+      status: 200,
+      message: 'Getting reviews successfully',
+      data: (reviews ?? []).map(mapReviewRow),
+    }
   } catch (err) {
     return { status: 500, message: 'Error while getting reviews' }
   }
@@ -127,22 +145,28 @@ export const getClubReviews = async (key: keyof typeof AllData.Clubs) => {
 
 export const createClubReview = async (key: keyof typeof AllData.Clubs) => {
   const clubData = (await getClub(key)).data
-  if ((await prisma.reviews.count({ where: { key: clubData.key } })) >= 3)
-    return { status: 400, message: 'Reviews reached limit' }
+  const { count } = await supabaseAdmin
+    .from('reviews')
+    .select('id', { count: 'exact', head: true })
+    .eq('key', clubData.key)
+  if ((count ?? 0) >= 3) return { status: 400, message: 'Reviews reached limit' }
   try {
-    const review = await prisma.reviews.create({
-      omit: { reviewId: true, updatedAt: true, id: true },
-      data: {
+    const nextCount = ((count ?? 0) + 1).toString()
+    const { data: review, error: err } = await supabaseAdmin
+      .from('reviews')
+      .insert({
         key: clubData.key,
-        count: ((await prisma.reviews.count({ where: { key: clubData.key } })) + 1).toString(),
+        count: nextCount,
         profile: '',
         nick: '',
         gen: '',
         contact: '',
         content: '',
-      },
-    })
-    return { status: 201, message: 'Created review successfully', data: review }
+      })
+      .select('*')
+      .single()
+    if (err) throw err
+    return { status: 201, message: 'Created review successfully', data: mapReviewRow(review) }
   } catch (err) {
     return { status: 500, message: 'Error while creating review' }
   }
@@ -154,20 +178,37 @@ export const updateClubReview = async (
   body: ReviewData,
 ) => {
   const clubData = (await getClub(key)).data
-  const reviewData = await prisma.reviews.findUnique({ where: { key: clubData.key, count: count } })
+  const { data: reviewData } = await supabaseAdmin
+    .from('reviews')
+    .select('*')
+    .eq('key', clubData.key)
+    .eq('count', count)
+    .maybeSingle()
+
   try {
-    const review = await prisma.reviews.update({
-      omit: { reviewId: true, createdAt: true, id: true },
-      where: { key: clubData.key, count: count },
-      data: {
-        profile: body.profile !== undefined ? await uploadImage(body.profile) : reviewData?.profile,
-        nick: body.nick,
-        gen: body.gen,
-        contact: body.contact,
-        content: body.content,
-      },
-    })
-    return { status: 200, message: 'Updating review successfully', data: review }
+    const folder = `reviews/${encodeURIComponent(String(clubData.key))}`
+    const profileUrl =
+      body.profile !== undefined ? await uploadImage(body.profile, folder) : reviewData?.profile ?? ''
+
+    const { data: review, error: err } = await supabaseAdmin
+      .from('reviews')
+      .upsert(
+        {
+          key: clubData.key,
+          count,
+          profile: profileUrl,
+          nick: body.nick,
+          gen: body.gen,
+          contact: body.contact,
+          content: body.content,
+        },
+        { onConflict: 'key,count' },
+      )
+      .select('*')
+      .single()
+    if (err) throw err
+
+    return { status: 200, message: 'Updating review successfully', data: mapReviewRow(review) }
   } catch (err) {
     return { status: 500, message: 'Error while updating review' }
   }
@@ -176,9 +217,12 @@ export const updateClubReview = async (
 export const deleteClubReview = async (key: keyof typeof AllData.Clubs, id: string) => {
   const clubData = (await getClub(key)).data
   try {
-    await prisma.reviews.delete({
-      where: { key: clubData.key, count: id },
-    })
+    const { error: err } = await supabaseAdmin
+      .from('reviews')
+      .delete()
+      .eq('key', clubData.key)
+      .eq('count', id)
+    if (err) throw err
     return { status: 200, message: 'Deleting review successfully' }
   } catch (err) {
     return { status: 500, message: 'Error while deleting review' }

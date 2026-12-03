@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import React from 'react'
 import { Status } from '@utils/type'
 import { FaPen } from 'react-icons/fa'
@@ -7,6 +8,8 @@ import { FaPen } from 'react-icons/fa'
 import apiFunction from '@/components/api'
 import LogoutButton from '@/components/LogoutButton'
 import Section from '@/vectors/dashboard/Section'
+
+export const dynamic = 'force-dynamic'
 
 const StatusMessage = ({ status }: { status: Status }) => {
   const statusInfo =
@@ -31,6 +34,7 @@ const StatusMessage = ({ status }: { status: Status }) => {
 
 const AccountPage = async () => {
   const userResponse = await apiFunction('GET', '/user', {})
+  if (userResponse.status === 401 || !userResponse.data) redirect('/')
 
   const { tag, name, key, picture, TUCMC } = userResponse.data
 
@@ -50,7 +54,7 @@ const AccountPage = async () => {
         {submittedInit ? 'ข้อมูลหน่วยงาน' : 'ยินดีต้อนรับ'}
       </p>
       <div className="h-16 w-16 overflow-hidden rounded-full sm:h-20 sm:w-20">
-        <Image src={picture} alt="profile" width={150} height={150} />
+        <Image src={picture || 'https://placehold.co/150x150'} alt="profile" width={150} height={150} />
       </div>
       <p className="relative -space-y-2 bg-gradient-to-b from-heroFirst via-heroMiddle to-greenText bg-clip-text text-center text-xl font-bold leading-[2.2] text-transparent sm:flex sm:text-2xl sm:leading-[2] md:text-4xl md:leading-[1.8]">
         {submittedInit ? thainame : name}

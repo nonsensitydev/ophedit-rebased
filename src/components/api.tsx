@@ -1,26 +1,51 @@
-import axios from 'axios'
-import { getCookies } from 'next-client-cookies/server'
+import { elysiaApp } from '@/server/elysia'
 
-import { env } from '@/env'
+function buildInternalUrl(rawUrl: string): string {
+  const [pathname = '', query] = rawUrl.split('?')
+  const segments = pathname
+    .split('/')
+    .filter((s) => s.length > 0)
+    .map((segment) => encodeURIComponent(decodeURIComponent(segment)))
 
-export default async function apiFunction(method: string, url: string, body: any) {
-  const cookies = await getCookies()
-  const config = {
-    withCredentails: true,
-    method: method,
-    url: `${env.NEXT_PUBLIC_BASE_URL}${url}`,
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': env.NEXT_PUBLIC_API_KEY,
-      Authorization: cookies.get(env.NEXT_PUBLIC_COOKIE_NAME),
-    },
-    data: body,
+  const normalizedPath = `/api/${segments.join('/')}`
+  return `http://internal${normalizedPath}${query ? `?${query}` : ''}`
+}
+
+export default async function apiFunction(method: string, url: string, body?: any) {
+  const upperMethod = method.toUpperCase()
+  const headers = new Headers()
+
+  let requestBody: BodyInit | undefined
+  if (upperMethod !== 'GET' && upperMethod !== 'HEAD' && body !== undefined) {
+    if (body instanceof FormData) {
+      requestBody = body
+    } else {
+      headers.set('Content-Type', 'application/json')
+      requestBody = JSON.stringify(body)
+    }
   }
 
   try {
-    const response = await axios.request(config)
-    return response
+    const request = new Request(buildInternalUrl(url), {
+      method: upperMethod,
+      headers,
+      body: requestBody,
+    })
+
+    const response = await elysiaApp.handle(request)
+    const contentType = response.headers.get('content-type') || ''
+    const data = contentType.includes('application/json')
+      ? await response.json()
+      : await response.text()
+
+    return {
+      status: response.status,
+      data,
+    }
   } catch (error: any) {
-    return error
+    return {
+      status: error?.status ?? 500,
+      data: error?.message ?? 'Internal Server Error',
+    }
   }
 }

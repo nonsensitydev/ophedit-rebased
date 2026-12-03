@@ -1,176 +1,66 @@
-import type { Club, Gifted, Organization, Program } from '@utils/type'
 import { AllData } from '@libs/data'
-import { prisma } from '@utils/db'
-import { Tag } from '@utils/type'
+import { supabaseAdmin } from '@utils/db'
 import { error } from 'elysia'
 
-const createClubs = async (body: Club) => {
-  try {
-    const clubs = await prisma.clubs.create({
-      omit: { clubId: true, updatedAt: true, id: true },
-      data: {
-        error: '',
-        key: body.key,
-        email: body.email,
-        clubKey: body.key,
-        name: '',
-        thainame: AllData.Clubs[body.key],
-        ig: '',
-        fb: '',
-        others: '',
-        activities: '',
-        benefits: '',
-        working: '',
-        captureimg1: '',
-        descimg1: '',
-        captureimg2: '',
-        descimg2: '',
-        captureimg3: '',
-        descimg3: '',
-        logo: '',
-      },
-    })
-    return { success: true, message: 'Created clubs successfully', data: clubs }
-  } catch (err) {
-    throw error(500, 'Error while creating clubs')
-  }
-}
-
-const createOrganizations = async (body: Organization) => {
-  try {
-    const organizations = await prisma.organizations.create({
-      omit: { organizationId: true, updatedAt: true, id: true },
-      data: {
-        error: '',
-        key: body.key,
-        email: body.email,
-        name: '',
-        thainame: AllData.Organizations[body.key],
-        ig: '',
-        fb: '',
-        others: '',
-        activities: '',
-        position: '',
-        working: '',
-        captureimg1: '',
-        descimg1: '',
-        captureimg2: '',
-        descimg2: '',
-        captureimg3: '',
-        descimg3: '',
-      },
-    })
-    return { success: true, message: 'Created organizations successfully', data: organizations }
-  } catch (err) {
-    throw error(500, 'Error while creating organizations')
-  }
-}
-
-const createPrograms = async (body: Program) => {
-  try {
-    const programs = await prisma.programs.create({
-      omit: { programId: true, updatedAt: true, id: true },
-      data: {
-        error: '',
-        key: body.key,
-        email: body.email,
-        name: '',
-        thainame: AllData.Programs[body.key],
-        ig: '',
-        fb: '',
-        others: '',
-        admissions: '',
-        courses: '',
-        interests: '',
-        captureimg1: '',
-        descimg1: '',
-        captureimg2: '',
-        descimg2: '',
-        captureimg3: '',
-        descimg3: '',
-      },
-    })
-    return { success: true, message: 'Created programs successfully', data: programs }
-  } catch (err) {
-    throw error(500, 'Error while creating programs')
-  }
-}
-
-const createGifted = async (body: Gifted) => {
-  try {
-    const gifted = await prisma.gifted.create({
-      omit: { giftedId: true, updatedAt: true, id: true },
-      data: {
-        error: '',
-        key: body.key,
-        email: body.email,
-        name: '',
-        thainame: AllData.Gifted[body.key],
-        ig: '',
-        fb: '',
-        others: '',
-        admissions: '',
-        courses: '',
-        interests: '',
-        captureimg1: '',
-        descimg1: '',
-        captureimg2: '',
-        descimg2: '',
-        captureimg3: '',
-        descimg3: '',
-      },
-    })
-    return { success: true, message: 'Created gifted successfully', data: gifted }
-  } catch (err) {
-    throw error(500, 'Error while creating gifted')
-  }
-}
-
 export const createEverything = async () => {
-  const createdOrganizations = await Promise.all(
-    Object.keys(AllData.Organizations).map(async (key) => {
-      const organization = await createOrganizations({
-        email: '',
-        key: key as keyof typeof AllData.Organizations,
-        tag: Tag.ORGANIZATION,
-      })
-      return organization.data.thainame
-    }),
-  )
-  const createdClubs = await Promise.all(
-    Object.keys(AllData.Clubs).map(async (key) => {
-      const club = await createClubs({
-        email: '',
-        key: key as keyof typeof AllData.Clubs,
-        tag: Tag.CLUB,
-      })
-      return club.data.thainame
-    }),
-  )
-  const createdPrograms = await Promise.all(
-    Object.keys(AllData.Programs).map(async (key) => {
-      const program = await createPrograms({
-        email: '',
-        key: key as keyof typeof AllData.Programs,
-        tag: Tag.PROGRAM,
-      })
-      return program.data.thainame
-    }),
-  )
-  const createdGifteds = await Promise.all(
-    Object.keys(AllData.Gifted).map(async (key) => {
-      const gifted = await createGifted({
-        email: '',
-        key: key as keyof typeof AllData.Gifted,
-        tag: Tag.GIFTED,
-      })
-      return gifted.data.thainame
-    }),
-  )
-  return {
-    Organization: createdOrganizations,
-    Club: createdClubs,
-    Program: createdPrograms,
-    Gifted: createdGifteds,
+  try {
+    const orgRows = Object.entries(AllData.Organizations).map(([key, thainame]) => ({
+      key,
+      tag: 'organizations',
+      email: '',
+      name: '',
+      thainame,
+    }))
+    const { error: orgErr } = await supabaseAdmin
+      .from('organizations')
+      .upsert(orgRows, { onConflict: 'key', ignoreDuplicates: true })
+    if (orgErr) throw orgErr
+
+    const clubRows = Object.entries(AllData.Clubs).map(([key, thainame]) => ({
+      key,
+      club_key: key,
+      tag: 'clubs',
+      email: '',
+      name: '',
+      thainame,
+    }))
+    const { error: clubErr } = await supabaseAdmin
+      .from('clubs')
+      .upsert(clubRows, { onConflict: 'key', ignoreDuplicates: true })
+    if (clubErr) throw clubErr
+
+    const programRows = Object.entries(AllData.Programs).map(([key, thainame]) => ({
+      key,
+      tag: 'programs',
+      email: '',
+      name: '',
+      thainame,
+    }))
+    const { error: progErr } = await supabaseAdmin
+      .from('programs')
+      .upsert(programRows, { onConflict: 'key', ignoreDuplicates: true })
+    if (progErr) throw progErr
+
+    const giftedRows = Object.entries(AllData.Gifted).map(([key, thainame]) => ({
+      key,
+      tag: 'gifted',
+      email: '',
+      name: '',
+      thainame,
+    }))
+    const { error: giftErr } = await supabaseAdmin
+      .from('gifted')
+      .upsert(giftedRows, { onConflict: 'key', ignoreDuplicates: true })
+    if (giftErr) throw giftErr
+
+    return {
+      Organization: orgRows.map((r) => r.thainame),
+      Club: clubRows.map((r) => r.thainame),
+      Program: programRows.map((r) => r.thainame),
+      Gifted: giftedRows.map((r) => r.thainame),
+    }
+  } catch (err) {
+    console.error('Error while seeding entities:', err)
+    throw error(500, 'Error while creating entities')
   }
 }

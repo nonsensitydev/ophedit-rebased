@@ -7,6 +7,8 @@ import OrganizationsForm from '@/components/Form/OrganizationsForm'
 import ProgramForm from '@/components/Form/ProgramForm'
 import { Status, Tag } from '@/server/utils/type'
 
+export const dynamic = 'force-dynamic'
+
 export default async function Form({ params }: { params: { editingformId: string } }) {
   const response = await apiFunction('GET', '/user', {})
   if (response.status === 401) redirect('/')

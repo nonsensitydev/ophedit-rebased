@@ -1,47 +1,43 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
-import axios from 'axios'
 import { toast } from 'react-hot-toast'
-import { env } from '@/env'
+
+import { createSupabaseBrowserClient } from '@/libs/supabase/client'
 import Google from '@/vectors/landing/Google'
 
 const GoogleOAuthButton = () => {
-  const router = useRouter()
   const [loading, setLoading] = useState(false)
 
   const handleLoginClick = async () => {
-    setLoading(true) 
+    setLoading(true)
 
-    const options = {
-      method: 'GET',
-      url: `${env.NEXT_PUBLIC_BASE_URL}/auth/login`,
-      headers: {
-        'x-api-key': env.NEXT_PUBLIC_API_KEY,
-      },
+    try {
+      const supabase = createSupabaseBrowserClient()
+      const redirectTo = `${window.location.origin}/auth/callback`
+
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo,
+        },
+      })
+
+      if (error) {
+        throw error
+      }
+    } catch (err) {
+      console.error('Google OAuth error:', err)
+      toast.error('ไม่สามารถเข้าสู่ระบบได้ กรุณาติดต่อผู้ดูแล')
+      setLoading(false)
     }
-
-    await toast.promise(axios.request(options), {
-      loading: 'กำลังเข้าสู่ระบบ...',
-      success: (data) => {
-        const url = data.data.url
-        if (url) {
-          router.push(url)
-        }
-        return 'เข้าสู่ระบบสำเร็จ!'
-      },
-      error: 'ไม่สามารถเข้าสู่ระบบได้ กรุณาติดต่อผู้ดูแล',
-    })
-
-    setLoading(false)
   }
 
   return (
     <button
       onClick={handleLoginClick}
       disabled={loading}
-      className={`to-72% relatvie z-20 flex items-center justify-center space-x-3 rounded-full bg-gradient-to-b from-white to-white px-3 py-3 shadow-xl hover:opacity-75 sm:px-5 md:px-14 md:py-5 md:text-xl ${
+      className={`to-72% relative z-20 flex items-center justify-center space-x-3 rounded-full bg-gradient-to-b from-white to-white px-3 py-3 shadow-xl hover:opacity-75 sm:px-5 md:px-14 md:py-5 md:text-xl ${
         loading ? 'cursor-not-allowed opacity-50' : ''
       }`}
     >

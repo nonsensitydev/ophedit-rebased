@@ -1,7 +1,7 @@
 import type { Organization } from '@utils/type'
 import { AllData } from '@libs/data'
 import { getOrganization, getUser } from '@middlewares/derive'
-import { prisma } from '@utils/db'
+import { mapEntityRow, mapReviewRow, supabaseAdmin } from '@utils/db'
 import { ReviewData, Status } from '@utils/type'
 import { uploadImage } from '@utils/uploadimg'
 
@@ -24,30 +24,47 @@ export interface OrganizationData {
 }
 
 export const createOrganization = async (body: Organization) => {
-  if ((await prisma.organizations.count({ where: { email: body.email } })) > 0)
-    return { status: 400, message: 'User already created an organization' }
-  const existing = (
-    await prisma.organizations.findUnique({ where: { key: body.key }, select: { email: true } })
-  )?.email
-  if (existing !== '') return { status: 400, message: 'Organization key already exists' }
+  const { count } = await supabaseAdmin
+    .from('organizations')
+    .select('key', { count: 'exact', head: true })
+    .eq('email', body.email)
+  if ((count ?? 0) > 0) return { status: 400, message: 'User already created an organization' }
+
+  const { data: existingRow } = await supabaseAdmin
+    .from('organizations')
+    .select('email')
+    .eq('key', body.key)
+    .maybeSingle()
+  if (!existingRow || existingRow.email !== '')
+    return { status: 400, message: 'Organization key already exists' }
+
   try {
-    const organization = await prisma.organizations.update({
-      omit: { organizationId: true, updatedAt: true, id: true },
-      where: { key: body.key },
-      data: {
+    const { data: organization, error: orgErr } = await supabaseAdmin
+      .from('organizations')
+      .update({
         key: body.key,
         email: body.email,
-        updatedBy: body.email,
-      },
-    })
-    await prisma.user.update({
-      where: { email: body.email },
-      data: {
+        updated_by: body.email,
+      })
+      .eq('key', body.key)
+      .select('*')
+      .single()
+    if (orgErr) throw orgErr
+
+    const { error: userErr } = await supabaseAdmin
+      .from('users')
+      .update({
         tag: body.tag,
         key: body.key,
-      },
-    })
-    return { status: 201, message: 'Creating organization successfully', data: organization }
+      })
+      .eq('email', body.email)
+    if (userErr) throw userErr
+
+    return {
+      status: 201,
+      message: 'Creating organization successfully',
+      data: mapEntityRow(organization),
+    }
   } catch (err) {
     return { status: 500, message: 'Error while creating organization' }
   }
@@ -65,48 +82,47 @@ export const getOrganizationByName = async (name: Organization['key']) => {
 export const updateOrganizationData = async (
   name: keyof typeof AllData.Organizations,
   body: OrganizationData,
-  headers: Headers,
+  headers?: Headers,
 ) => {
   const organizationData = (await getOrganization(name)).data
   const userData = (await getUser(headers)).data
   if (organizationData.status === Status.APPROVED)
     return { status: 400, message: 'Organization already approved' }
   try {
-    const updatedOrganization = await prisma.organizations.update({
-      omit: { organizationId: true, createdAt: true, id: true },
-      where: { key: name },
-      data: {
-        members: body.members,
-        ig: body.ig,
-        fb: body.fb,
-        others: body.others,
-        activities: body.activities,
-        position: body.position,
-        working: body.working,
-        captureimg1:
-          body.captureimg1 !== undefined
-            ? await uploadImage(body.captureimg1)
-            : organizationData.captureimg1,
-        descimg1: body.descimg1,
-        captureimg2:
-          body.captureimg2 !== undefined
-            ? await uploadImage(body.captureimg2)
-            : organizationData.captureimg2,
-        descimg2: body.descimg2,
-        captureimg3:
-          body.captureimg3 !== undefined
-            ? await uploadImage(body.captureimg3)
-            : organizationData.captureimg3,
-        descimg3: body.descimg3,
-        updatedBy: userData?.email,
-      },
-    })
-    if (userData?.email === organizationData.email)
-      await prisma.organizations.update({ where: { key: name }, data: { status: Status.PENDING } })
+    const folder = `organizations/${encodeURIComponent(String(name))}`
+    const patch: Record<string, any> = {
+      updated_by: userData?.email ?? '',
+    }
+    if (body.members !== undefined) patch.members = body.members
+    if (body.ig !== undefined) patch.ig = body.ig
+    if (body.fb !== undefined) patch.fb = body.fb
+    if (body.others !== undefined) patch.others = body.others
+    if (body.activities !== undefined) patch.activities = body.activities
+    if (body.position !== undefined) patch.position = body.position
+    if (body.working !== undefined) patch.working = body.working
+    if (body.descimg1 !== undefined) patch.descimg1 = body.descimg1
+    if (body.descimg2 !== undefined) patch.descimg2 = body.descimg2
+    if (body.descimg3 !== undefined) patch.descimg3 = body.descimg3
+    if (body.captureimg1 !== undefined)
+      patch.captureimg1 = await uploadImage(body.captureimg1, folder)
+    if (body.captureimg2 !== undefined)
+      patch.captureimg2 = await uploadImage(body.captureimg2, folder)
+    if (body.captureimg3 !== undefined)
+      patch.captureimg3 = await uploadImage(body.captureimg3, folder)
+    if (userData?.email === organizationData.email) patch.status = Status.PENDING
+
+    const { data: updatedOrganization, error: err } = await supabaseAdmin
+      .from('organizations')
+      .update(patch)
+      .eq('key', name)
+      .select('*')
+      .single()
+    if (err) throw err
+
     return {
       status: 200,
       message: 'Updating organization data successfully',
-      data: updatedOrganization,
+      data: mapEntityRow(updatedOrganization),
     }
   } catch (err) {
     return { status: 500, message: err }
@@ -116,11 +132,17 @@ export const updateOrganizationData = async (
 export const getOrganizationReviews = async (name: keyof typeof AllData.Organizations) => {
   const organizationData = (await getOrganization(name)).data
   try {
-    const reviewData = await prisma.reviews.findMany({
-      omit: { reviewId: true, id: true },
-      where: { key: organizationData.key },
-    })
-    return { status: 200, message: 'Getting reviews successfully', data: reviewData }
+    const { data: reviewData, error: err } = await supabaseAdmin
+      .from('reviews')
+      .select('*')
+      .eq('key', organizationData.key)
+      .order('count', { ascending: true })
+    if (err) throw err
+    return {
+      status: 200,
+      message: 'Getting reviews successfully',
+      data: (reviewData ?? []).map(mapReviewRow),
+    }
   } catch (err) {
     return { status: 500, message: 'Error while getting reviews' }
   }
@@ -128,24 +150,28 @@ export const getOrganizationReviews = async (name: keyof typeof AllData.Organiza
 
 export const createOrganizationReview = async (name: keyof typeof AllData.Organizations) => {
   const organizationData = (await getOrganization(name)).data
-  if ((await prisma.reviews.count({ where: { key: organizationData.key } })) >= 3)
-    return { status: 400, message: 'Review reachs limit' }
+  const { count } = await supabaseAdmin
+    .from('reviews')
+    .select('id', { count: 'exact', head: true })
+    .eq('key', organizationData.key)
+  if ((count ?? 0) >= 3) return { status: 400, message: 'Review reachs limit' }
   try {
-    const review = await prisma.reviews.create({
-      omit: { reviewId: true, updatedAt: true, id: true },
-      data: {
+    const nextCount = ((count ?? 0) + 1).toString()
+    const { data: review, error: err } = await supabaseAdmin
+      .from('reviews')
+      .insert({
         key: organizationData.key,
-        count: (
-          (await prisma.reviews.count({ where: { key: organizationData.key } })) + 1
-        ).toString(),
+        count: nextCount,
         profile: '',
         nick: '',
         gen: '',
         contact: '',
         content: '',
-      },
-    })
-    return { status: 201, message: 'Creating review successfully', data: review }
+      })
+      .select('*')
+      .single()
+    if (err) throw err
+    return { status: 201, message: 'Creating review successfully', data: mapReviewRow(review) }
   } catch (err) {
     return { status: 500, message: 'Error while creating review' }
   }
@@ -157,22 +183,36 @@ export const updateOrganizationReview = async (
   body: ReviewData,
 ) => {
   const organizationData = (await getOrganization(name)).data
-  const reviewData = await prisma.reviews.findUnique({
-    where: { key: organizationData.key, count: count },
-  })
+  const { data: reviewData } = await supabaseAdmin
+    .from('reviews')
+    .select('*')
+    .eq('key', organizationData.key)
+    .eq('count', count)
+    .maybeSingle()
+
   try {
-    const review = await prisma.reviews.update({
-      omit: { reviewId: true, createdAt: true, id: true },
-      where: { key: organizationData.key, count: count },
-      data: {
-        profile: body.profile !== undefined ? await uploadImage(body.profile) : reviewData?.profile,
-        nick: body.nick,
-        gen: body.gen,
-        contact: body.contact,
-        content: body.content,
-      },
-    })
-    return { status: 200, message: 'Updating review successfully', data: review }
+    const folder = `reviews/${encodeURIComponent(String(organizationData.key))}`
+    const profileUrl =
+      body.profile !== undefined ? await uploadImage(body.profile, folder) : reviewData?.profile ?? ''
+
+    const { data: review, error: err } = await supabaseAdmin
+      .from('reviews')
+      .upsert(
+        {
+          key: organizationData.key,
+          count,
+          profile: profileUrl,
+          nick: body.nick,
+          gen: body.gen,
+          contact: body.contact,
+          content: body.content,
+        },
+        { onConflict: 'key,count' },
+      )
+      .select('*')
+      .single()
+    if (err) throw err
+    return { status: 200, message: 'Updating review successfully', data: mapReviewRow(review) }
   } catch (err) {
     return { status: 500, message: 'Error while updating review' }
   }
@@ -184,9 +224,12 @@ export const deleteOrganizationReview = async (
 ) => {
   const organizationData = (await getOrganization(name)).data
   try {
-    await prisma.reviews.delete({
-      where: { key: organizationData.key, count: id },
-    })
+    const { error: err } = await supabaseAdmin
+      .from('reviews')
+      .delete()
+      .eq('key', organizationData.key)
+      .eq('count', id)
+    if (err) throw err
     return { status: 200, message: 'Deleting review successfully' }
   } catch (err) {
     console.log(err)
