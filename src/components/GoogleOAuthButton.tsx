@@ -1,5 +1,6 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 import { toast } from 'react-hot-toast'
 
@@ -7,12 +8,29 @@ import { createSupabaseBrowserClient } from '@/libs/supabase/client'
 import Google from '@/vectors/landing/Google'
 
 const GoogleOAuthButton = () => {
+  const router = useRouter()
   const [loading, setLoading] = useState(false)
 
   const handleLoginClick = async () => {
     setLoading(true)
 
     try {
+      // Check if server-side TESTING_MODE=true is enabled
+      const testRes = await fetch('/auth/test-login', { method: 'POST' })
+      if (testRes.ok) {
+        const data = (await testRes.json()) as { redirectTo?: string }
+        toast.success('เข้าสู่ระบบสำเร็จ (Testing Mode)')
+        router.push(data.redirectTo || '/account')
+        router.refresh()
+        return
+      }
+
+      if (testRes.status !== 403) {
+        const errBody = await testRes.json().catch(() => ({}))
+        throw new Error(errBody?.message || 'Testing mode login failed')
+      }
+
+      // Normal Google OAuth flow when TESTING_MODE is disabled
       const supabase = createSupabaseBrowserClient()
       const redirectTo = `${window.location.origin}/auth/callback`
 

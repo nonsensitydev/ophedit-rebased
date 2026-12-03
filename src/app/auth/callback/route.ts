@@ -58,9 +58,10 @@ export async function GET(request: Request) {
 
   const forwardedHost = request.headers.get('x-forwarded-host')
   const forwardedProto = request.headers.get('x-forwarded-proto') || 'https'
-  const baseUrl =
+  const baseUrl = (
     process.env.NEXT_PUBLIC_URL ||
     (forwardedHost ? `${forwardedProto}://${forwardedHost}` : origin)
+  ).replace(/\/+$/, '')
 
   return NextResponse.redirect(`${baseUrl}${next}`)
 }
