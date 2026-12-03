@@ -10,10 +10,6 @@ import * as Yup from 'yup'
 
 import LogoutButton from '@/components/LogoutButton'
 import { AllData } from '@/libs/data'
-import BigLamp from '@/vectors/forms/BigLamp'
-import FormLeft from '@/vectors/forms/FormLeft'
-import Frames from '@/vectors/forms/Frames'
-import SmallFormLeft from '@/vectors/forms/SmallFormLeft'
 import { postRecord } from './Forms.action'
 
 type FormProps = {
@@ -53,11 +49,12 @@ const Forms: React.FC<FormProps> = ({ dataRecord }) => {
         : ''
       const result = await Swal.fire({
         title: 'ยืนยันการบันทึกข้อมูล?',
-        html: `คุณต้องการบันทึก <p><b>${selectedTag?.key === 'ชมรม' ? selectedTag?.key : ''}${selectedName}</b></p> หรือไม่?`, // Makes selectedName bold
+        html: `คุณต้องการบันทึก <p><b>${selectedTag?.key === 'ชมรม' ? selectedTag?.key : ''}${selectedName}</b></p> หรือไม่?`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'ยืนยัน',
         cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#A4481E',
       })
 
       if (result.isConfirmed) {
@@ -79,7 +76,7 @@ const Forms: React.FC<FormProps> = ({ dataRecord }) => {
               403: 'กรุณาใช้อีเมลโรงเรียนเตรียมอุดมศึกษา',
               500: 'เกิดข้อผิดพลาด',
             }
-            toast.error(errorMessages[response?.status] || 'เกิดข้อผิดพลาดที่เซิฟเวอร์', {
+            toast.error(errorMessages[response?.status ?? 500] || 'เกิดข้อผิดพลาดที่เซิฟเวอร์', {
               id: loadingToastId,
             })
           }
@@ -94,20 +91,16 @@ const Forms: React.FC<FormProps> = ({ dataRecord }) => {
   )
 
   return (
-    <main className="relative flex h-screen w-screen items-center justify-center overflow-hidden bg-gradient-to-b from-[#ECF5C8] to-[#1A8B6D]">
+    <main className="relative flex min-h-screen w-screen items-center justify-center overflow-hidden bg-[#472116] p-4">
       <Toaster position="top-center" />
-      <div className="absolute -left-20 bottom-0 z-40 sm:-left-10">
-        <FormLeft className="hidden sm:block sm:h-screen" />
-      </div>
-      <div className="absolute -left-24 bottom-0 z-40 sm:-left-10">
-        <SmallFormLeft className="h-screen sm:hidden" />
-      </div>
-      <div className="absolute bottom-0 right-0 z-20 2xl:top-14">
-        <BigLamp className="hidden sm:block sm:h-full" />
-      </div>
-      <div className="absolute -right-20 top-16 z-20">
-        <Frames className="h-[50vh] sm:hidden" />
-      </div>
+
+      {/* 2027 Warm Organic Terracotta Waves SVG */}
+      <img
+        src="/assets/2027/forms-bg.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+      />
 
       <Formik
         initialValues={{ tagOptions: '', keyOptions: '' }}
@@ -120,74 +113,82 @@ const Forms: React.FC<FormProps> = ({ dataRecord }) => {
           const isKeyOptionsDisabled = !values.tagOptions
 
           return (
-            <Form>
-              <div className="relative z-50 -mt-14 flex h-[65vh] w-[80vw] flex-col items-center justify-center space-y-5 rounded-2xl bg-white shadow-xl sm:w-[50vw]">
-                <p className="text-3xl font-bold">กรอกข้อมูล</p>
-                <div className="relative w-4/5 rounded-md border border-gray py-2 pl-2 pr-12 sm:w-3/5">
-                  <span className="absolute -top-2 left-3 bg-white px-1 text-xs text-[#A9A9A9]">
+            <Form className="relative z-20 w-full max-w-2xl">
+              <div className="flex flex-col items-center justify-center space-y-6 rounded-[20px] bg-white px-6 py-10 text-[#472116] shadow-2xl sm:px-14 sm:py-12">
+                <h1 className="text-3xl font-extrabold text-[#232323]">กรอกข้อมูล</h1>
+
+                <div className="relative w-full max-w-md rounded-lg border border-[#C8C8C8] px-4 py-3">
+                  <span className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs text-[#A9A9A9]">
                     Email
                   </span>
-                  <div className="overflow-scroll">
-                    <p className="sm:text-md py-1 text-xs text-[#A9A9A9] md:text-lg">
-                      {dataRecord.email}
-                    </p>
-                  </div>
+                  <p className="truncate text-sm text-[#A9A9A9] sm:text-base">{dataRecord.email}</p>
                 </div>
 
-                <div className="flex flex-col space-y-2">
-                  <p>ประเภท</p>
+                <div className="flex w-full max-w-xs flex-col space-y-2.5 text-left">
+                  <p className="text-sm font-medium text-[#232323]">ประเภท</p>
                   {tagOptions.map(({ key, value }) => (
-                    <div key={value} className="space-x-2">
+                    <label
+                      key={value}
+                      htmlFor={value}
+                      className="flex cursor-pointer items-center space-x-3 text-sm text-[#232323] sm:text-base"
+                    >
                       <Field
                         type="radio"
                         id={value}
                         name="tagOptions"
                         value={value}
+                        className="h-4 w-4 accent-[#A4481E]"
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                           setFieldValue('tagOptions', e.target.value)
                           setFieldValue('keyOptions', '')
                         }}
                       />
-                      <label htmlFor={value}>{key}</label>
-                    </div>
+                      <span>{key}</span>
+                    </label>
                   ))}
                 </div>
 
-                <Field
-                  as="select"
-                  name="keyOptions"
-                  className={`form-select // Ensures the select field takes full width on smaller screens // Adjust width for larger screens w-full rounded-md border border-gray bg-white px-8 py-2 pl-2 sm:w-48 md:w-60 lg:w-96 xl:w-auto 2xl:w-auto ${values.keyOptions ? 'text-black' : 'text-[#A9A9A9]'} `}
-                  disabled={isKeyOptionsDisabled}
-                >
-                  <option value="" disabled hidden>
-                    {defaultOptionText}
-                  </option>
-                  {Object.entries(selectedTag?.options || {}).map(([code, name]) => (
-                    <option key={code} value={code}>
-                      {name}
+                <div className="w-full max-w-xs">
+                  <Field
+                    as="select"
+                    name="keyOptions"
+                    className={`w-full rounded-lg border border-[#C8C8C8] bg-white px-4 py-3 text-sm focus:border-[#A4481E] focus:outline-none sm:text-base ${
+                      values.keyOptions ? 'text-[#232323]' : 'text-[#A9A9A9]'
+                    }`}
+                    disabled={isKeyOptionsDisabled}
+                  >
+                    <option value="" disabled hidden>
+                      {defaultOptionText}
                     </option>
-                  ))}
-                </Field>
+                    {Object.entries(selectedTag?.options || {}).map(([code, name]) => (
+                      <option key={code} value={code}>
+                        {name}
+                      </option>
+                    ))}
+                  </Field>
+                </div>
 
-                <ErrorMessage name="tagOptions" component="div" className="text-red-500" />
-                <ErrorMessage name="keyOptions" component="div" className="text-red-500" />
+                <div className="flex flex-col items-center space-y-1 text-xs text-red-600">
+                  <ErrorMessage name="tagOptions" component="div" />
+                  <ErrorMessage name="keyOptions" component="div" />
+                </div>
 
                 <button
-                  className={`transform rounded-lg border border-indigo-500 px-4 py-2 text-center text-indigo-500 transition-all duration-200 hover:scale-105 hover:bg-indigo-500 hover:text-white active:scale-95 ${isSubmitting ? 'cursor-not-allowed opacity-50' : ''}`}
+                  className={`rounded-lg border border-[#472116] px-8 py-2 text-sm font-semibold uppercase tracking-wide text-[#472116] transition-all duration-200 hover:bg-[#472116] hover:text-white active:scale-95 ${
+                    isSubmitting ? 'cursor-not-allowed opacity-50' : ''
+                  }`}
                   type="submit"
                   disabled={isSubmitting}
                 >
-                  Submit
+                  SUBMIT
                 </button>
+
                 <LogoutButton disabled={isSubmitting} />
               </div>
             </Form>
           )
         }}
       </Formik>
-
-      <div className="absolute bottom-0 h-44 w-screen bg-[#ECF5C8]"></div>
-      <div className="absolute bottom-36 z-10 h-2 w-screen bg-[#6AB692]"></div>
     </main>
   )
 }

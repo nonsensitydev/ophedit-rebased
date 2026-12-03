@@ -127,12 +127,12 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
       <button
         onClick={handleLoginClick}
         disabled={loading}
-        className={`to-72% relative z-20 flex items-center justify-center space-x-3 rounded-full bg-gradient-to-b from-white to-white px-3 py-3 shadow-xl hover:opacity-75 sm:px-5 md:px-14 md:py-5 md:text-xl ${
+        className={`relative z-20 flex items-center justify-center space-x-3 rounded-full border border-[#FFE5B7]/80 bg-gradient-to-b from-[#FFEFCE] to-[#F2DBA9] px-7 py-3.5 text-[#472116] shadow-xl transition-all hover:scale-[1.02] hover:brightness-105 md:px-12 md:py-4 ${
           loading ? 'cursor-not-allowed opacity-50' : ''
         }`}
       >
-        <Google className="h-4 w-4 md:h-6 md:w-6" />
-        <p className="text-sm text-greenText opacity-85">
+        <Google className="h-5 w-5 md:h-6 md:w-6" />
+        <p className="text-sm font-extrabold uppercase tracking-wide text-[#472116] md:text-lg">
           {loading ? 'Loading...' : testingMode ? 'Log in (Testing Mode)' : 'Log in with Google'}
         </p>
       </button>

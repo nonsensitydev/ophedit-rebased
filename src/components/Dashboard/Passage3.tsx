@@ -89,29 +89,29 @@ const Passage3 = ({ type, data, setFieldValue, errors, touched }: any) => {
               case 'organization':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">ผลงาน</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ขององค์กร</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">ผลงาน</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ขององค์กร</p>
                   </>
                 )
               case 'club':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">ผลงาน</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ของชมรม</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">ผลงาน</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ของชมรม</p>
                   </>
                 )
               case 'program':
                 return (
                   <>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ความน่าสนใจ</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">ของสายการเรียน</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ความน่าสนใจ</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">ของสายการเรียน</p>
                   </>
                 )
               case 'gifted':
                 return (
                   <>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ความน่าสนใจ</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">ของสายการเรียน</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ความน่าสนใจ</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">ของสายการเรียน</p>
                   </>
                 )
               case 'default':
@@ -142,7 +142,7 @@ const Passage3 = ({ type, data, setFieldValue, errors, touched }: any) => {
             </div>
             <input
               type="text"
-              className="placeholder: mt-3 w-full rounded-lg border text-center font-BaiJamjuree text-[16px] font-light text-[#0C453E]"
+              className="placeholder: mt-3 w-full rounded-lg border text-center font-BaiJamjuree text-[16px] font-light text-[#75311D]"
               value={data.descimg3}
               onChange={handleDescriptionChange}
               placeholder="กรุณาใส่คำอธิบายรูปภาพ"

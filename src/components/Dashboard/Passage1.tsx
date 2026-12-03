@@ -89,31 +89,31 @@ const Passage1 = ({ type, data, setFieldValue, errors, touched }: any) => {
               case 'organization':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">องค์กร</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ทำอะไร</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">องค์กร</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ทำอะไร</p>
                   </>
                 )
               case 'club':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">ชมรมนี้</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ทำอะไร</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">ชมรมนี้</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ทำอะไร</p>
                   </>
                 )
               case 'program':
                 return (
                   <>
-                    <p className="text-4xl font-semibold text-[#0C453E]">การรับสมัคร</p>
-                    <p className="text-6xl font-semibold text-[#0C453E]">และ</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">การสอบเข้า</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">การรับสมัคร</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">และ</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">การสอบเข้า</p>
                   </>
                 )
               case 'gifted':
                 return (
                   <>
-                    <p className="text-4xl font-semibold text-[#0C453E]">การรับสมัคร</p>
-                    <p className="text-6xl font-semibold text-[#0C453E]">และ</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">การสอบเข้า</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">การรับสมัคร</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">และ</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">การสอบเข้า</p>
                   </>
                 )
               default:
@@ -145,7 +145,7 @@ const Passage1 = ({ type, data, setFieldValue, errors, touched }: any) => {
             </div>
             <input
               type="text"
-              className="placeholder: mt-3 w-full rounded-lg border text-center font-BaiJamjuree text-[16px] font-light text-[#0C453E]"
+              className="placeholder: mt-3 w-full rounded-lg border text-center font-BaiJamjuree text-[16px] font-light text-[#75311D]"
               value={data.descimg1}
               onChange={handleDescriptionChange}
               placeholder="กรุณาใส่คำอธิบายรูปภาพ"

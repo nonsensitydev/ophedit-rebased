@@ -7,7 +7,6 @@ import { FaPen } from 'react-icons/fa'
 
 import apiFunction from '@/components/api'
 import LogoutButton from '@/components/LogoutButton'
-import Section from '@/vectors/dashboard/Section'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,15 +19,21 @@ const StatusMessage = ({ status }: { status: Status }) => {
     }[status] || null
 
   return statusInfo ? (
-    <div className="mt-2 flex items-center justify-center space-x-1 sm:mt-0">
+    <div className="mt-2 flex items-center justify-center space-x-2 sm:mt-0">
+      <span className="text-sm font-medium text-[#783211] sm:text-lg md:text-xl">สถานะ :</span>
       <div
-        className="h-4 w-4 rounded-full sm:h-5 sm:w-5 md:h-6 md:w-6"
+        className="h-3.5 w-3.5 rounded-full sm:h-4 sm:w-4 md:h-5 md:w-5"
         style={{ backgroundColor: statusInfo.color }}
-      ></div>
-      <p className={`text-[${statusInfo.color}] sm:text-lg md:text-2xl`}>{statusInfo.text}</p>
+      />
+      <p
+        className="text-sm font-semibold sm:text-lg md:text-xl"
+        style={{ color: statusInfo.color }}
+      >
+        {statusInfo.text}
+      </p>
     </div>
   ) : (
-    <p className="mt-2 sm:mt-0">ยังไม่ได้ส่งแบบฟอร์ม</p>
+    <p className="mt-2 text-sm text-[#9B6B53] sm:mt-0 sm:text-base">ยังไม่ได้ส่งแบบฟอร์ม</p>
   )
 }
 
@@ -38,30 +43,52 @@ const AccountPage = async () => {
 
   const { tag, name, key, picture, TUCMC } = userResponse.data
 
-  let userFormData: { thainame?: string; members?: number; status?: Status } = {}
+  let userFormData: { thainame?: string; name?: string; members?: number; status?: Status } = {}
 
   if (tag && key) {
     const userFormResponse = await apiFunction('GET', `/${tag}/${key}/`, {})
     userFormData = userFormResponse?.data?.data || {}
   }
 
-  const { thainame, members, status } = userFormData
+  const { thainame, name: engName, members, status } = userFormData
   const submittedInit = !!tag
 
   return (
-    <section className="flex h-screen flex-col items-center justify-center space-y-2 text-formText sm:space-y-4">
-      <p className="mb-2 text-xs sm:mb-0 sm:text-lg">
+    <section className="flex min-h-screen flex-col items-center justify-center space-y-3 bg-white px-6 text-[#472116] sm:space-y-4">
+      <p className="text-sm font-semibold text-[#783211] sm:text-lg">
         {submittedInit ? 'ข้อมูลหน่วยงาน' : 'ยินดีต้อนรับ'}
       </p>
-      <div className="h-16 w-16 overflow-hidden rounded-full sm:h-20 sm:w-20">
-        <Image src={picture || 'https://placehold.co/150x150'} alt="profile" width={150} height={150} />
-      </div>
-      <p className="relative -space-y-2 bg-gradient-to-b from-heroFirst via-heroMiddle to-greenText bg-clip-text text-center text-xl font-bold leading-[2.2] text-transparent sm:flex sm:text-2xl sm:leading-[2] md:text-4xl md:leading-[1.8]">
-        {submittedInit ? thainame : name}
-      </p>
 
-      {submittedInit && <p className="opacity-70">จำนวนสมาชิก {members} คน</p>}
-      <Section className="-my-5 w-[80vw] sm:w-full" />
+      <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-[#CA8A46]/40 shadow-sm sm:h-20 sm:w-20">
+        <Image
+          src={picture || 'https://placehold.co/150x150'}
+          alt="profile"
+          width={150}
+          height={150}
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      <h1 className="bg-gradient-to-r from-[#CA8A46] via-[#A4481E] to-[#75311D] bg-clip-text text-center text-2xl font-extrabold leading-relaxed text-transparent sm:text-4xl md:text-5xl">
+        {submittedInit ? thainame : name}
+      </h1>
+
+      {submittedInit && engName && (
+        <p className="-mt-2 text-sm font-medium uppercase tracking-wide text-[#9B6B53] sm:text-xl">
+          {engName}
+        </p>
+      )}
+
+      {submittedInit && (
+        <p className="text-sm font-medium text-[#9B6B53] sm:text-lg">สมาชิก {members || 0} คน</p>
+      )}
+
+      <img
+        src="/assets/2027/preview-divider.svg"
+        alt=""
+        aria-hidden="true"
+        className="my-1 w-64 max-w-[80vw] opacity-90 sm:w-80"
+      />
 
       <Link
         href={
@@ -74,7 +101,7 @@ const AccountPage = async () => {
                 : '/account/forms'
         }
       >
-        <div className="flex items-center justify-center space-x-2 rounded-full bg-gradient-to-r from-heroFirst from-10% via-heroMiddle via-55% to-greenText bg-size-200 bg-pos-0 px-8 py-1 text-white transition-all duration-500 hover:bg-pos-100 sm:px-20 sm:py-2">
+        <div className="flex items-center justify-center space-x-2 rounded-full bg-gradient-to-r from-[#CA8A46] via-[#A4481E] to-[#75311D] bg-size-200 bg-pos-0 px-10 py-2.5 font-semibold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-pos-100 sm:px-20 sm:py-3 sm:text-lg">
           <p>
             {TUCMC
               ? 'ตรวจสอบข้อมูลหน่วยงาน'
@@ -84,19 +111,22 @@ const AccountPage = async () => {
                   ? 'แก้ไข'
                   : 'เลือกหน่วยงานที่รับผิดชอบ'}
           </p>
-          <FaPen className="h-2 w-2 sm:h-3 sm:w-3" />
+          <FaPen className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
         </div>
       </Link>
 
       {submittedInit && status !== undefined && <StatusMessage status={status} />}
 
       {!TUCMC && (
-        <div className="mt-2 text-center sm:mt-0">
-          <p className="text-md sm:text-2xl">แก้ไขข้อมูลหน่วยงาน</p>
-          <p className="md:text-md text-xs opacity-70 sm:text-sm">ข้อมูลจะแสดงผลในหน้าเว็บไซต์</p>
+        <div className="pt-4 text-center">
+          <p className="text-base font-bold text-[#783211] sm:text-xl">แก้ไขข้อมูลหน่วยงาน</p>
+          <p className="text-xs text-[#9B6B53] sm:text-sm">ข้อมูลจะแสดงผลในหน้าเว็บไซต์</p>
         </div>
       )}
-      <LogoutButton />
+
+      <div className="pt-2">
+        <LogoutButton />
+      </div>
     </section>
   )
 }

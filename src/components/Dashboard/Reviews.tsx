@@ -12,7 +12,7 @@ const Reviews = ({ reviewData, setFieldValue }: any) => {
 
   return (
     <div className="mb-20 mt-16 flex flex-col items-center">
-      <p className="text-6xl font-semibold text-[#0C453E]">รีวิวจากรุ่นพี่</p>
+      <p className="text-6xl font-semibold text-[#75311D]">รีวิวจากรุ่นพี่</p>
       {reviewData.map((review: any, index: number) =>
         review.count % 2 === 0 ? (
           <div key={index} className="mx-44 mt-28 flex w-[100%] justify-center">

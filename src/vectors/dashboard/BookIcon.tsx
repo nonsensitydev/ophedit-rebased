@@ -25,8 +25,8 @@ const BookIcon: FC<{
           y2="34.0058"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
       </defs>
     </svg>

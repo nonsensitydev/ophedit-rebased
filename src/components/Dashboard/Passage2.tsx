@@ -106,7 +106,7 @@ const Passage2 = ({ type, data, setFieldValue, errors, touched }: any) => {
             </div>
             <input
               type="text"
-              className="placeholder: mt-3 w-full rounded-lg border text-center font-BaiJamjuree text-[16px] font-light text-[#0C453E]"
+              className="placeholder: mt-3 w-full rounded-lg border text-center font-BaiJamjuree text-[16px] font-light text-[#75311D]"
               value={data.descimg2}
               onChange={handleDescriptionChange}
               placeholder="กรุณาใส่คำอธิบายรูปภาพ"
@@ -123,32 +123,32 @@ const Passage2 = ({ type, data, setFieldValue, errors, touched }: any) => {
               case 'organization':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">ตำแหน่ง</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">/หน้าที่</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">ตำแหน่ง</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">/หน้าที่</p>
                   </>
                 )
               case 'club':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">ประโยชน์</p>
-                    <p className="text-4xl font-semibold text-[#0C453E]">ที่ได้รับ</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">จากการเข้าชมรม</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">ประโยชน์</p>
+                    <p className="text-4xl font-semibold text-[#75311D]">ที่ได้รับ</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">จากการเข้าชมรม</p>
                   </>
                 )
               case 'program':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">วิชา /</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">หลักสูตรเพิ่มเติม</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">ที่เรียน</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">วิชา /</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">หลักสูตรเพิ่มเติม</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">ที่เรียน</p>
                   </>
                 )
               case 'gifted':
                 return (
                   <>
-                    <p className="text-6xl font-semibold text-[#0C453E]">วิชา /</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">หลักสูตรเพิ่มเติม</p>
-                    <p className="text-2xl font-semibold text-[#0C453E]">ที่เรียน</p>
+                    <p className="text-6xl font-semibold text-[#75311D]">วิชา /</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">หลักสูตรเพิ่มเติม</p>
+                    <p className="text-2xl font-semibold text-[#75311D]">ที่เรียน</p>
                   </>
                 )
               case 'default':

@@ -86,9 +86,9 @@ const Section: FC<{
           y2="71.6407"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#ADDB64" />
-          <stop offset="0.56" stopColor="#15786C" />
-          <stop offset="1" stopColor="#0C453E" />
+          <stop stopColor="#CA8A46" />
+          <stop offset="0.56" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#75311D" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_193_477"
@@ -98,9 +98,9 @@ const Section: FC<{
           y2="71.6407"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#ADDB64" />
-          <stop offset="0.56" stopColor="#15786C" />
-          <stop offset="1" stopColor="#0C453E" />
+          <stop stopColor="#CA8A46" />
+          <stop offset="0.56" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#75311D" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_193_477"
@@ -110,9 +110,9 @@ const Section: FC<{
           y2="71.6407"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#ADDB64" />
-          <stop offset="0.56" stopColor="#15786C" />
-          <stop offset="1" stopColor="#0C453E" />
+          <stop stopColor="#CA8A46" />
+          <stop offset="0.56" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#75311D" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_193_477"
@@ -122,9 +122,9 @@ const Section: FC<{
           y2="71.6407"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#ADDB64" />
-          <stop offset="0.56" stopColor="#15786C" />
-          <stop offset="1" stopColor="#0C453E" />
+          <stop stopColor="#CA8A46" />
+          <stop offset="0.56" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#75311D" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_193_477"
@@ -134,9 +134,9 @@ const Section: FC<{
           y2="66.1417"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="0.350142" stopColor="#15786C" />
-          <stop offset="1" stopColor="#ADDB64" />
+          <stop stopColor="#75311D" />
+          <stop offset="0.350142" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#CA8A46" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_193_477"
@@ -146,9 +146,9 @@ const Section: FC<{
           y2="24.8568"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="0.356197" stopColor="#15786C" />
-          <stop offset="1" stopColor="#ADDB64" />
+          <stop stopColor="#75311D" />
+          <stop offset="0.356197" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#CA8A46" />
         </linearGradient>
         <linearGradient
           id="paint6_linear_193_477"
@@ -158,9 +158,9 @@ const Section: FC<{
           y2="66.1417"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="0.350142" stopColor="#15786C" />
-          <stop offset="1" stopColor="#ADDB64" />
+          <stop stopColor="#75311D" />
+          <stop offset="0.350142" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#CA8A46" />
         </linearGradient>
         <linearGradient
           id="paint7_linear_193_477"
@@ -170,9 +170,9 @@ const Section: FC<{
           y2="24.8568"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="0.356197" stopColor="#15786C" />
-          <stop offset="1" stopColor="#ADDB64" />
+          <stop stopColor="#75311D" />
+          <stop offset="0.356197" stopColor="#A4481E" />
+          <stop offset="1" stopColor="#CA8A46" />
         </linearGradient>
       </defs>
     </svg>

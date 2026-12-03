@@ -166,7 +166,7 @@ const ViewData = ({ data, type, onStatusUpdate }: any) => {
     <>
       <Toaster position="top-center" />
       <div className="my-5 mt-10 overflow-hidden rounded-2xl border">
-        <div className="flex justify-between bg-[#0C453E] p-5">
+        <div className="flex justify-between bg-[#75311D] p-5">
           <div className="flex items-center">
             <PeopleIcon className="mr-4" />
             <p className="text-white">{`${data.data.key} : ${type === 'organization' ? ' องค์กร' : type === 'club' ? ' ชมรม' : ''} ${data.data.thainame}`}</p>

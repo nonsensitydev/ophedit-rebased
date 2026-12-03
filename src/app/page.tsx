@@ -3,10 +3,6 @@ import { Toaster } from 'react-hot-toast'
 
 import GoogleOAuthButton from '@/components/GoogleOAuthButton'
 import { isTestingModeEnabled } from '@/libs/testingMode'
-import Brick from '@/vectors/landing/Brick'
-import BrickSmall from '@/vectors/landing/BrickSmall'
-import NiceStuff from '@/vectors/landing/NiceStuff'
-import Window from '@/vectors/landing/Window'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,47 +10,45 @@ const page = async () => {
   const testingMode = isTestingModeEnabled()
 
   return (
-    <main className="via-21% to-77% relative h-screen w-screen overflow-hidden bg-gradient-to-b from-[#6FB07C] via-[#4F8D78] to-[#072923] sm:z-0 sm:bg-gradient-to-br">
+    <main className="relative flex min-h-screen w-screen items-center justify-center overflow-hidden bg-[#472116] sm:justify-end">
       <Toaster />
-      <div className="absolute right-0 top-10 z-30 w-[110vw] sm:-right-20 sm:top-20 sm:w-[70vw] md:-right-40">
-        <Window className="h-[50vh] w-full sm:h-40 md:h-[75vh]" />
-      </div>
-      <div className="absolute bottom-0">
-        <Brick className="hidden sm:block sm:h-[30vh] sm:w-screen" />
-      </div>
-      <div className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2">
-        <BrickSmall className="h-[55vh] sm:hidden" />
-      </div>
-      <div className="flex h-[90vh] flex-col items-center justify-end text-center sm:flex sm:h-full sm:items-start sm:justify-center md:pl-16 lg:pl-16 xl:pl-32">
-        <div className="relative z-20 items-center space-y-4 sm:flex sm:flex-col sm:justify-center">
-          <div className="-mt-24 flex flex-col">
-            <p className="bg-gradient-to-br from-[#ADDB64] from-10% to-[#ECF5C8] bg-clip-text text-6xl font-bold leading-normal text-transparent sm:leading-loose md:text-8xl md:leading-extra-loose">
-              Register
-            </p>
-            <div className="-mb-12 -mt-12 flex items-center justify-center space-x-3 md:-mt-32">
-              <NiceStuff className="h-28 w-32 sm:h-32 sm:w-36" />
-              <p className="from-24% bg-gradient-to-br from-greenishCream to-[#ADDB64] bg-clip-text text-4xl font-bold text-transparent md:text-6xl">
-                ลงทะเบียน
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center justify-center">
-            <p className="from-24% bg-gradient-to-b from-greenishCream to-[#ADDB64] bg-clip-text text-4xl font-bold text-transparent">
-              กช.
-            </p>
-            <div className="mx-3 h-6 w-[2px] rounded-full bg-greenishCream sm:h-6 md:h-8"></div>
-            <div className="from-24% flex flex-col bg-gradient-to-bl from-greenishCream to-[#ADDB64] bg-clip-text text-xs font-bold text-transparent">
-              <p>งานกิจกรรมพัฒนาผู้เรียน</p>
-              <p>โรงเรียนเตรียมอุดมศึกษา</p>
-            </div>
-          </div>
-          <div className="relative z-50 flex flex-col items-center justify-center space-y-2">
-            <GoogleOAuthButton testingMode={testingMode} />
-            {testingMode && (
-              <span className="rounded-full bg-black/30 px-3 py-1 text-xs font-medium text-greenishCream backdrop-blur-sm">
-                Testing Mode Active (Role Selector)
-              </span>
-            )}
+
+      {/* 2027 Open Your Eyes Library & Revolving Door SVG Artwork */}
+      <img
+        src="/assets/2027/register-bg.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-left sm:object-center"
+      />
+
+      {/* Subtle warm vignette on mobile so foreground text stays super legible */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2B1007]/80 via-[#2B1007]/35 to-transparent sm:bg-none" />
+
+      {/* Right-aligned Registration Hero matching 2027 Figma */}
+      <div className="relative z-20 flex w-full max-w-xl flex-col items-center px-6 py-12 text-center sm:mr-10 sm:items-end sm:text-right md:mr-16 lg:mr-24 xl:mr-32">
+        <p className="text-2xl font-bold tracking-wide text-[#FFE5B7] drop-shadow-md sm:text-3xl md:text-4xl">
+          ลงทะเบียน
+        </p>
+
+        <h1 className="mt-1 bg-gradient-to-b from-[#FFEFCE] via-[#F6D59A] to-[#E5B874] bg-clip-text text-6xl font-extrabold tracking-tight text-transparent drop-shadow-lg sm:text-7xl md:text-8xl">
+          REGISTER
+        </h1>
+
+        <div className="mt-6 flex flex-col items-center space-y-2 sm:items-end">
+          <GoogleOAuthButton testingMode={testingMode} />
+          {testingMode && (
+            <span className="rounded-full bg-black/40 px-3 py-1 text-xs font-medium text-[#FFE5B7] backdrop-blur-sm">
+              Testing Mode Active
+            </span>
+          )}
+        </div>
+
+        <div className="mt-6 flex items-center justify-center space-x-3 text-[#FFE5B7] drop-shadow sm:justify-end">
+          <p className="text-2xl font-extrabold sm:text-3xl">กช.</p>
+          <div className="h-7 w-[2px] rounded-full bg-[#FFE5B7]/80" />
+          <div className="flex flex-col text-left text-xs font-semibold leading-snug sm:text-sm">
+            <p>งานกิจกรรมพัฒนาผู้เรียน</p>
+            <p>โรงเรียนเตรียมอุดมศึกษา</p>
           </div>
         </div>
       </div>

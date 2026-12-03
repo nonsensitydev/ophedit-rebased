@@ -1,5 +1,4 @@
 import { type Config } from 'tailwindcss'
-import { fontFamily } from 'tailwindcss/defaultTheme'
 
 export default {
   content: ['./src/app/**/*.tsx', './src/components/**/*.tsx'],
@@ -27,33 +26,39 @@ export default {
       },
       colors: {
         grumpyGreen: {
-          100: '#85AF97',
-          300: '#5E8C7B',
-          500: '#39675D',
-          700: '#21443E',
+          100: '#D8A27A',
+          300: '#BC754A',
+          500: '#A4481E',
+          700: '#75311D',
         },
-        oldyGoldy: '#E5A827',
-        cream: '#F7EFC2',
-        redWine: '#A72305',
-        greenText: '#0C453E',
-        buttonMiddle: '#15786C',
-        buttonFirst: '#ADDB64',
-        heroFirst: '#ADDB64',
-        heroMiddle: '#15786C',
+        oldyGoldy: '#CA8A46',
+        cream: '#FFF0D3',
+        redWine: '#7D312B',
+        greenText: '#75311D',
+        buttonMiddle: '#A4481E',
+        buttonFirst: '#CA8A46',
+        heroFirst: '#CA8A46',
+        heroMiddle: '#A4481E',
         gray: '#D9D9D9',
-        formText: '#141547',
-        greenishCream: '#ECF5C8',
-        landingGreen: 'ADDB64',
+        formText: '#472116',
+        greenishCream: '#FFE5B7',
+        landingGreen: '#CA8A46',
+        espresso: '#472116',
+        mahogany: '#75311D',
+        terracotta: '#A4481E',
+        bronze: '#CA8A46',
+        parchment: '#FFF0D3',
+        peachCard: '#F2B397',
       },
       backgroundImage: {
         'custom-gradient':
-          'linear-gradient(101deg, #0C453E -1.64%, #15786C 55.02%, #ADDB64 128.53%)',
+          'linear-gradient(101deg, #CA8A46 -1.64%, #A4481E 55.02%, #75311D 128.53%)',
         'custom-gradient-inverse':
-          'linear-gradient(101deg, #ADDB64 -1.64%, #15786C 55.02%, #0C453E 128.53%)',
+          'linear-gradient(101deg, #75311D -1.64%, #A4481E 55.02%, #CA8A46 128.53%)',
       },
       transitionProperty: {
         width: 'width',
-        spacnig: 'margin, padding',
+        spacing: 'margin, padding',
         transform: 'transform',
       },
       animation: {

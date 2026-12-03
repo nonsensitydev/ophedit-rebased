@@ -45,8 +45,8 @@ const PeopleIcon: FC<{
           y2="8.57157"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_53_5018"
@@ -56,8 +56,8 @@ const PeopleIcon: FC<{
           y2="8.57157"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_53_5018"
@@ -67,8 +67,8 @@ const PeopleIcon: FC<{
           y2="17.7141"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_53_5018"
@@ -78,8 +78,8 @@ const PeopleIcon: FC<{
           y2="21.4204"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_53_5018"
@@ -89,8 +89,8 @@ const PeopleIcon: FC<{
           y2="21.4204"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_53_5018"
@@ -100,8 +100,8 @@ const PeopleIcon: FC<{
           y2="31.4642"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#0C453E" />
-          <stop offset="1" stopColor="#15786C" />
+          <stop stopColor="#A64C21" />
+          <stop offset="1" stopColor="#5C2A17" />
         </linearGradient>
       </defs>
     </svg>

@@ -1,479 +1,483 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { Status } from '@utils/type'
 
+import {
+  useFormStore,
+  useReviewStore1,
+  useReviewStore2,
+  useReviewStore3,
+} from '@/store/formStore'
 import BackArrow from '@/vectors/edit-page/BackArrow'
-import Profile from '@/vectors/preview/Profile'
-
-import 'react-toastify/dist/ReactToastify.css'
-
-import Section from '@/vectors/dashboard/Section'
-import BigFooter from '@/vectors/preview/BigFooter'
-import BigLamp from '@/vectors/preview/BigLamp'
-import BigLowercurve from '@/vectors/preview/BigLowercurve'
-import BigStainedGlass from '@/vectors/preview/BigStainedGlass'
-import BigUppercurve from '@/vectors/preview/BigUppercurve'
-import ClubFallingLamp from '@/vectors/preview/ClubFallingLamp'
+import GalleryIcon from '@/vectors/edit-page/GalleryIcon'
+import UserIcon from '@/vectors/edit-page/UserIcon'
 import DoubleQuoteDown from '@/vectors/preview/DoubleQuoteDown'
 import DoubleQuoteUp from '@/vectors/preview/DoubleQuoteUp'
-import FallingLamp from '@/vectors/preview/FallingLamp'
-import Flower from '@/vectors/preview/Flower'
-import Footer from '@/vectors/preview/Footer'
-import Frames from '@/vectors/preview/Frames'
-import Lamp from '@/vectors/preview/Lamp'
-import LeftFrames from '@/vectors/preview/LeftFrames'
-import Lowercurve from '@/vectors/preview/Lowercurve'
-import SLamp1 from '@/vectors/preview/SLamp1'
-import SLamp2 from '@/vectors/preview/SLamp2'
-import SLamp3 from '@/vectors/preview/SLamp3'
-import Stainedglass from '@/vectors/preview/Stainedglass'
-import Uppercurve from '@/vectors/preview/Uppercurve'
-import Vase from '@/vectors/preview/Vase'
-import { useFormStore, useReviewStore1, useReviewStore2, useReviewStore3 } from '@/store/formStore'
+import Profile from '@/vectors/preview/Profile'
+
+type ReviewItem = {
+  count?: number | string
+  profile?: string | null
+  nick?: string | null
+  gen?: string | null
+  contact?: string | null
+  content?: string | null
+}
+
+function useObjectUrl(file: File | null | undefined) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    if (!file) {
+      setUrl(null)
+      return
+    }
+    const objUrl = URL.createObjectURL(file)
+    setUrl(objUrl)
+    return () => URL.revokeObjectURL(objUrl)
+  }, [file])
+  return url
+}
+
+function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string | null }) {
+  const cleanSrc = typeof src === 'string' && src.trim().length > 0 ? src : null
+  return (
+    <div className="flex w-full flex-col items-center">
+      <div className="flex h-48 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#D9D9D9] shadow-md sm:h-56 md:h-64 lg:h-72">
+        {cleanSrc ? (
+          <img
+            src={cleanSrc}
+            alt={caption || 'ภาพบรรยากาศ'}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="flex flex-col items-center justify-center space-y-2 text-[#472116]/40">
+            <GalleryIcon className="h-10 w-10" />
+            <span className="text-xs">ยังไม่ได้อัปโหลดรูปภาพ</span>
+          </div>
+        )}
+      </div>
+      {caption && (
+        <p className="mt-2.5 text-center text-xs font-medium text-[#75311D] sm:text-sm">
+          {caption}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function ReviewAvatar({ src }: { src?: string | null }) {
+  const cleanSrc = typeof src === 'string' && src.trim().length > 0 ? src : null
+  return (
+    <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#D9D9D9] shadow sm:h-24 sm:w-24 md:h-32 md:w-32">
+      {cleanSrc ? (
+        <img src={cleanSrc} alt="reviewer avatar" className="h-full w-full object-cover" />
+      ) : (
+        <UserIcon className="h-8 w-8 text-[#472116]/50 md:h-10 md:w-10" />
+      )}
+    </div>
+  )
+}
 
 const PreviewGeneralForm: React.FC<{
   editFormData: any
-  review1: any
-  review2: any
-  review3: any
-  reviews: any
-}> = ({ editFormData, review1, review2, review3, reviews }) => {
+  review1?: ReviewItem
+  review2?: ReviewItem
+  review3?: ReviewItem
+  reviews?: number
+}> = ({ editFormData, review1, review2, review3, reviews = 0 }) => {
   const formData = useFormStore((state) => state.formData)
   const reviewData1 = useReviewStore1((state) => state.reviewData)
   const reviewData2 = useReviewStore2((state) => state.reviewData)
   const reviewData3 = useReviewStore3((state) => state.reviewData)
-  const ReviewAmount = reviews
-  const [imageLoaded, setImageLoaded] = useState(false)
 
-  const handleImageLoad = () => {
-    setImageLoaded(true)
-  }
+  const img1Blob = useObjectUrl(formData.captureimg1File)
+  const img2Blob = useObjectUrl(formData.captureimg2File)
+  const img3Blob = useObjectUrl(formData.captureimg3File)
+  const logoBlob = useObjectUrl(formData.logoFile)
+  const rev1Blob = useObjectUrl(reviewData1.profileFile)
+  const rev2Blob = useObjectUrl(reviewData2.profileFile)
+  const rev3Blob = useObjectUrl(reviewData3.profileFile)
+
+  const mergedImg1 = img1Blob || formData.captureimg1 || editFormData?.captureimg1 || ''
+  const mergedImg2 = img2Blob || formData.captureimg2 || editFormData?.captureimg2 || ''
+  const mergedImg3 = img3Blob || formData.captureimg3 || editFormData?.captureimg3 || ''
+  const mergedLogo = logoBlob || formData.logo || editFormData?.logo || ''
+
+  const mergedDesc1 = formData.descimg1 || editFormData?.descimg1 || ''
+  const mergedDesc2 = formData.descimg2 || editFormData?.descimg2 || ''
+  const mergedDesc3 = formData.descimg3 || editFormData?.descimg3 || ''
+
+  const mergedText1 = formData.text1 || editFormData?.text1 || ''
+  const mergedText2 = formData.text2 || editFormData?.text2 || ''
+  const mergedText3 = formData.text3 || editFormData?.text3 || ''
+
+  const mergedMembers = formData.members || editFormData?.members || '0'
+  const mergedIg = formData.ig || editFormData?.ig || '-'
+  const mergedFb = formData.fb || editFormData?.fb || '-'
+  const mergedOthers = formData.others || editFormData?.others || '-'
+
+  const mergedReviews = useMemo(() => {
+    const raw = [
+      {
+        profile: rev1Blob || reviewData1.profile || review1?.profile || '',
+        nick: reviewData1.nick || review1?.nick || '',
+        gen: reviewData1.gen || review1?.gen || '',
+        contact: reviewData1.contact || review1?.contact || '',
+        content: reviewData1.content || review1?.content || '',
+      },
+      {
+        profile: rev2Blob || reviewData2.profile || review2?.profile || '',
+        nick: reviewData2.nick || review2?.nick || '',
+        gen: reviewData2.gen || review2?.gen || '',
+        contact: reviewData2.contact || review2?.contact || '',
+        content: reviewData2.content || review2?.content || '',
+      },
+      {
+        profile: rev3Blob || reviewData3.profile || review3?.profile || '',
+        nick: reviewData3.nick || review3?.nick || '',
+        gen: reviewData3.gen || review3?.gen || '',
+        contact: reviewData3.contact || review3?.contact || '',
+        content: reviewData3.content || review3?.content || '',
+      },
+    ]
+
+    return raw.filter((item, idx) => {
+      const hasAnyContent = Boolean(
+        item.nick || item.gen || item.contact || item.content || item.profile,
+      )
+      return idx < reviews || hasAnyContent
+    })
+  }, [
+    reviews,
+    rev1Blob,
+    rev2Blob,
+    rev3Blob,
+    review1,
+    review2,
+    review3,
+    reviewData1,
+    reviewData2,
+    reviewData3,
+  ])
+
+  const backHref =
+    editFormData?.status === Status.APPROVED
+      ? '/account'
+      : `/editingform/${editFormData?.tag || ''}`
+
+  const tagThai = editFormData?.tagThai || ''
+
   return (
-    <section className="via-41% relative w-screen overflow-hidden bg-gradient-to-b from-[#ECF5C8] via-[#91CDAD] to-[#C8E5BD]">
-      <div className="absolute -top-[340px] left-1/2 z-10 -translate-x-1/2 sm:-top-20">
-        <Uppercurve className="w-[100vw] md:w-[110vw] lg:hidden" />
-      </div>
-      <div className="absolute lg:-top-72 xl:-top-36 left-0 z-10 overflow-hidden">
-        <BigUppercurve className="hidden w-screen lg:block" />
-      </div>
-      <section className="relative z-40 mx-12 pt-48 sm:mx-28 sm:pt-72 md:mx-36 md:pt-[300px] lg:mx-48 xl:mx-60 2xl:pt-[550px]">
-        <section className="flex items-center justify-between">
-          <div className="flex items-center justify-center space-x-1 transition-all hover:scale-105">
-            <Link href={`/editingform/${editFormData.tag}`}>
-              <BackArrow className="h-5 w-5 text-heroMiddle sm:h-8 sm:w-8 md:h-10 md:w-10" />
-            </Link>
-            <Link
-              href={`/editingform/${editFormData.tag}`}
-              className="text-xs text-heroMiddle sm:text-lg md:text-2xl"
-            >
-              ย้อนกลับ
-            </Link>
-          </div>
-          <p className="text-xs text-heroMiddle sm:text-lg md:text-2xl">preview page</p>
-        </section>
+    <section className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FFF0D3] via-[#FCE4C6] to-[#F6C8AE] text-[#472116]">
+      {/* 2027 Top Side Curtains & Carved Mahogany Arch */}
+      <img
+        src="/assets/2027/preview-curtains.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 z-0 w-full select-none opacity-85"
+      />
+      <img
+        src="/assets/2027/preview-top.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 z-10 w-full select-none"
+      />
 
-        {/* Hero */}
-        <section className="w-full sm:mx-7">
-          <section className="flex w-full flex-col items-center justify-center">
-            <div className="relative z-20 flex h-20 w-full flex-col items-center justify-center md:mx-auto">
-              <p className="bg-gradient-to-b from-[#75B667] via-[#15786C] via-80% to-[#12665B] bg-clip-text text-center text-lg font-bold text-transparent sm:text-xl sm:font-extrabold md:text-4xl">
-                {editFormData.thainame}
-              </p>
-            </div>
-            <div className="ml-6 flex items-center justify-center space-x-6">
-              <div className="flex items-center justify-center">
-                <Profile className="h-10 w-10 text-greenText sm:h-12 sm:w-12 md:mr-5 md:h-20 md:w-20" />
-                <div className="flex flex-col items-center">
-                  <p className="text-md bg-gradient-to-b from-buttonMiddle to-greenText bg-clip-text font-bold text-transparent sm:text-2xl">
-                    สมาชิก
-                  </p>
-                  <p className="from-19% to-94% bg-gradient-to-b from-[#75B667] via-[#15786C] via-80% to-[#0C453E] bg-clip-text text-xl font-bold text-transparent sm:text-6xl">
-                    {formData.members ? formData.members : editFormData.members}
-                  </p>
-                </div>
-              </div>
-              {(editFormData.ig || editFormData.fb || editFormData.others) && (
-                <div className="h-16 w-[2px] rounded-full bg-greenText"></div>
-              )}
-              <div className="sm:space-y-2">
-                <div>
-                  {/* {editFormData.ig && ( */}
-                    <p className="bg-gradient-to-b from-greenText to-heroMiddle bg-clip-text text-xs text-transparent sm:text-lg">
-                      IG : {formData.ig ? formData.ig : editFormData.ig}
-                    </p>
-                  {/* )} */}
-                  {/* {editFormData.fb && ( */}
-                    <p className="bg-gradient-to-b from-greenText to-heroMiddle bg-clip-text text-xs text-transparent sm:text-lg">
-                      FB : {formData.fb ? formData.fb : editFormData.fb}
-                    </p>
-                  {/* )} */}
-                  {/* {editFormData.others && ( */}
-                    <p className="bg-gradient-to-b from-greenText to-heroMiddle bg-clip-text text-xs text-transparent sm:text-lg">
-                      อื่น ๆ : {formData.others ? formData.others : editFormData.others}
-                    </p>
-                  {/* )} */}
-                </div>
-              </div>
-            </div>
-            <Section className="h-12 sm:h-16 md:h-24" />
-          </section>
+      {/* Floating Open Book Left */}
+      <img
+        src="/assets/2027/preview-open-book-left.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-[240px] z-10 hidden w-36 select-none md:block lg:top-[320px] lg:w-56"
+      />
 
-          {/* section1 */}
-          <div className="mb-14 mt-12 flex flex-col sm:mt-5 md:mb-20 md:mt-20">
-            <div className="flex flex-col items-start justify-between sm:flex-row md:mb-8 sm:space-x-4">
-              {editFormData.tagThai === 'ชมรม' ? (
-                <div className="flex bg-gradient-to-b lg:mr-4 xl:mr-0 from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col">
-                  <p className="sm:py-1 sm:text-3xl sm:leading-[1.8] md:py-2 md:text-5xl md:leading-[1.5] lg:py-2 lg:text-7xl lg:leading-[1.3]">
-                    ชมรมนี้
-                  </p>
+      {/* Hanging Vintage Lamp Left */}
+      <img
+        src="/assets/2027/preview-lamp.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-[1150px] z-10 hidden w-32 select-none lg:block xl:w-44"
+      />
 
-                  <p className="sm:text-3xl md:text-5xl lg:text-7xl">ทำอะไร</p>
-                  <div className="flex justify-center">
-                    <SLamp1 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              ) : editFormData.tagThai === 'องค์กร' ? (
-                <div className="flex bg-gradient-to-b lg:mr-4 xl:mr-0 from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col sm:items-end">
-                      <p className="-mb-2 sm:py-1 sm:text-xs sm:leading-[1.8] md:py-2 md:text-4xl md:leading-[1.4] lg:py-2 lg:text-6xl lg:leading-[1.3]">
-                    องค์กรนี้
-                  </p>
+      {/* Floating Open Book Right */}
+      <img
+        src="/assets/2027/preview-open-book-right.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-[1750px] z-10 hidden w-36 select-none lg:block xl:w-48"
+      />
 
-                  <p className="sm:text-xl md:text-3xl lg:text-4xl xl:text-5xl">ทำอะไร</p>
-                  <div className="flex justify-center">
-                    <SLamp1 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              ) : (
-                <div className="flex bg-gradient-to-b  lg:mr-4 xl:mr-0 from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col">
-                  <p className="sm:text-xs md:text-4xl lg:text-5xl">การรับสมัคร</p>
-                  <p className="sm:text-3xl md:text-6xl lg:text-7xl">และ</p>
-                  <p className="sm:text-xl md:text-4xl lg:text-5xl">การสอบเข้า</p>
-                  <div className="flex justify-center">
-                    <SLamp1 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              )}
-              <div className="relative z-10 sm:w-[50vw] md:w-[60vw]">
-                <div className="absolute -left-12 -top-32 -z-10 sm:-left-[344px] md:-left-[490px] lg:top-0">
-                  <Stainedglass className="w-16 sm:w-32 lg:hidden" />
-                </div>
-                <div className="absolute lg:-left-[510px] lg:-top-24 xl:-left-[570px] 2xl:-left-[870px]">
-                  <BigStainedGlass className="hidden sm:w-32 md:w-48 lg:block xl:w-52 2xl:w-72" />
-                </div>
-                <Image
-                  className="mx-auto mb-3 h-44 w-[80vw] rounded-lg object-cover transition-opacity duration-500 sm:h-48 sm:w-2/3 md:h-60 md:w-[50vw] lg:h-72 xl:w-[40vw] 2xl:w-[27vw]"
-                  src={formData.captureimg1 ? formData.captureimg1 : editFormData.captureimg1}
-                  alt="uploaded photo"
-                  width={800}
-                  height={600}
-                  quality={100}
-                  onLoad={handleImageLoad}
-                />
-                {!imageLoaded && (
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-4 border-solid border-green-500"></div>
-                  </div>
-                )}
-                <div className="mb-3 flex items-center justify-center">
-                  <p className="text-xs text-greenText sm:text-sm">{formData.descimg1 ? formData.descimg1 : editFormData.descimg1}</p>
-                </div>
-              </div>
-            </div>
-            <div
-              dangerouslySetInnerHTML={{
-                __html: formData.text1 ? formData.text1 : editFormData.text1
-              }}
-              className="w-full preview-content rounded-3xl bg-[#FFF7EB] bg-opacity-50 p-6 font-BaiJamjuree font-normal text-greenText"
-            ></div>
-          </div>
-          {/* section 2 */}
-          <div className="mb-14 mt-3 flex flex-col sm:mt-5 md:mb-20 md:mt-8">
-            <div className="flex flex-col-reverse items-center justify-between sm:flex-row md:mb-8">
-              <div className="relative sm:w-[50vw] md:w-[60vw]">
-                <div className="absolute -right-12 -top-52 z-10 sm:-right-[264px] md:-right-[480px] md:-top-10 xl:-right-[570px] 2xl:-right-[870px]">
-                  <Flower className="w-16 sm:w-28 md:w-52 lg:w-72 2xl:w-96" />
-                </div>
-                <Image
-                  className="mx-auto mb-3 h-44 w-[80vw] rounded-lg object-cover transition-opacity duration-500 sm:h-48 sm:w-2/3 md:h-60 md:w-[50vw] lg:h-72 xl:w-[40vw] 2xl:w-[27vw]"
-                  src={formData.captureimg2 ? formData.captureimg2 : editFormData.captureimg2}
-                  alt="uploaded photo"
-                  width={800}
-                  height={800}
-                  onLoad={handleImageLoad}
-                />
-                {!imageLoaded && (
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-4 border-solid border-green-500"></div>
-                  </div>
-                )}
-                <div className="mb-3 flex items-center justify-center">
-                  <p className="text-greenText">{formData.descimg2 ? formData.descimg2 : editFormData.descimg2}</p>
-                </div>
-              </div>
-              {editFormData.tagThai === 'ชมรม' ? (
-                <div className="flex bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col md:ml-4">
-                  <p className="sm:text-4xl md:text-5xl lg:text-7xl">ประโยชน์</p>
-                  <p className="sm:text-lg md:text-2xl lg:text-4xl">ที่ได้รับ</p>
-                  <p className="sm:-mt-2 sm:text-lg md:text-lg lg:text-3xl">จากการเข้าชมรม</p>
-                  <div className="flex justify-center 2xl:justify-start">
-                    <SLamp2 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              ) : editFormData.tagThai === 'องค์กร' ? (
-                <div className="flex bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col md:ml-4">
-                  <p className="sm:text-lg md:text-5xl lg:text-6xl">ตำแหน่ง</p>
-                  <p className="sm:text-lg md:text-2xl lg:text-4xl">/หน้าที่</p>
-                  <div className="flex justify-center 2xl:justify-start">
-                    <SLamp2 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              ) : (
-                <div className="flex bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col md:ml-4">
-                  <p className="sm:text-2xl md:text-7xl">วิชา /</p>
-                  <p className="sm:text-lg md:text-2xl">หลักสูตรเพิ่มเติม</p>
-                  <p className="sm:text-lg md:text-2xl">ที่เรียน</p>
-                  <div className="flex justify-center 2xl:justify-start">
-                    <SLamp2 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              )}
-            </div>
-            <div
-              dangerouslySetInnerHTML={{
-                __html: formData.text2 ? formData.text2 : editFormData.text2,
-              }}
-              className="w-full preview-content rounded-3xl bg-[#FFF7EB] bg-opacity-50 p-6 font-BaiJamjuree font-normal text-greenText"
-            ></div>
-          </div>
-          {/* section 3 */}
-          <div className="mb-14 mt-3 flex flex-col sm:mt-5 md:mb-20 md:mt-8">
-            <div className="flex flex-col items-end justify-between sm:flex-row md:mb-8 md:items-center sm:space-x-4">
-              {editFormData.tagThai === 'ชมรม' ? (
-                <div className="flex bg-gradient-to-b lg:mr-4 xl:mr-0 from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col">
-                  <p className="sm:text-5xl md:text-6xl lg:text-7xl">ผลงาน</p>
-                  <p className="sm:text-3xl md:text-4xl lg:text-5xl">ของชมรม</p>
-                  <div className="flex justify-center">
-                    <SLamp3 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              ) : editFormData.tagThai === 'องค์กร' ? (
-                <div className="flex bg-gradient-to-b lg:mr-4 xl:mr-0 from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col sm:items-end">
-                  <p className="sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl">ผลงาน</p>
-                  <p className="sm:text-3xl md:text-3xl lg:text-3xl xl:text-5xl">ขององค์กร</p>
-                  <div className="flex justify-center">
-                    <SLamp3 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              ) : (
-                <div className="flex bg-gradient-to-b lg:mr-4 xl:mr-0 from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col">
-                  <p className="-mb-3 sm:text-xl sm:leading-[2] md:text-4xl md:leading-[1.7] lg:text-5xl lg:leading-[1.5]">
-                    ความน่าสนใจ
-                  </p>
-                  <p className="sm:text-5xl md:text-6xl lg:text-7xl">ของ</p>
-                  <p className="sm:text-3xl md:text-4xl lg:text-5xl">สายการเรียน</p>
-                  <div className="flex justify-center">
-                    <SLamp3 className="hidden sm:block sm:w-28" />
-                  </div>
-                </div>
-              )}
-              <div className="relative z-10 sm:w-[50vw] md:w-[60vw]">
-                <div className="absolute -left-10 -top-60 -z-10">
-                  <Lamp className="w-32 sm:hidden" />
-                </div>
-                <div className="absolute -left-[344px] -top-48 lg:-left-[480px] xl:-left-[570px] 2xl:-left-[870px]">
-                  <LeftFrames className="hidden sm:block sm:w-32 md:w-44 lg:w-52 2xl:w-72" />
-                </div>
-                <Image
-                  className="mx-auto mb-3 h-44 w-[80vw] rounded-lg object-cover transition-opacity duration-500 sm:h-48 sm:w-2/3 md:h-60 md:w-[50vw] lg:h-72 xl:w-[40vw] 2xl:w-[27vw]"
-                  src={formData.captureimg3 ? formData.captureimg3 : editFormData.captureimg3}
-                  alt="uploaded photo"
-                  width={800}
-                  height={600}
-                  onLoad={handleImageLoad}
-                />
-                {!imageLoaded && (
-                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-4 border-solid border-green-500"></div>
-                  </div>
-                )}
-                <div className="mb-3 flex items-center justify-center">
-                  <p className="text-xs text-greenText sm:text-sm">{formData.descimg3 ? formData.descimg3 : editFormData.descimg3}</p>
-                </div>
-              </div>
-            </div>
-            <div
-              dangerouslySetInnerHTML={{
-                __html: formData.text3 ? formData.text3 : editFormData.text3
-              }}
-              className="w-full preview-content rounded-3xl bg-[#FFF7EB] bg-opacity-50 p-6 font-BaiJamjuree font-normal text-greenText"
-            ></div>
-          </div>
-          {/* end section3 */}
+      {/* Feather Quill Left near Reviews */}
+      <img
+        src="/assets/2027/preview-quill.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[340px] left-0 z-10 hidden w-32 select-none md:block lg:bottom-[460px] lg:w-48"
+      />
 
-          {/* Review */}
-          <div className="mb-4 flex items-center justify-center space-x-4 md:mb-10">
-            <div className="h-[2px] w-16 rounded-full bg-greenText md:w-28 lg:w-36 xl:w-48"></div>
-            <p className="inline-block h-full bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-center text-2xl font-bold leading-[1.85] text-transparent sm:text-4xl sm:leading-[1.6] md:text-5xl md:leading-[1.4]">
-              รีวิวจากรุ่นพี่
+      {/* Main Content Container */}
+      <div className="relative z-20 mx-auto max-w-4xl px-5 pb-16 pt-28 sm:px-10 sm:pt-44 md:pt-56 lg:pt-64">
+        {/* Top Bar */}
+        <div className="mb-8 flex items-center justify-between">
+          <Link
+            href={backHref}
+            className="flex items-center space-x-2 text-[#75311D] transition-all hover:scale-105"
+          >
+            <BackArrow className="h-6 w-6 text-[#75311D] sm:h-7 sm:w-7" />
+            <span className="text-sm font-semibold sm:text-lg">ย้อนกลับ</span>
+          </Link>
+          <span className="rounded-full border border-[#75311D]/40 bg-[#FFF0D3]/80 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#75311D] sm:text-sm">
+            preview page
+          </span>
+        </div>
+
+        {/* Hero Section */}
+        <header className="flex flex-col items-center text-center">
+          {mergedLogo && (
+            <div className="mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-[#A4481E]/30 bg-white shadow-md sm:h-24 sm:w-24">
+              <img src={mergedLogo} alt="club logo" className="h-full w-full object-cover" />
+            </div>
+          )}
+
+          <h1 className="bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text text-2xl font-extrabold leading-snug text-transparent sm:text-4xl md:text-5xl">
+            {editFormData?.thainame}
+          </h1>
+
+          {tagThai && (
+            <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-[#8C4525] sm:text-lg">
+              {tagThai}
             </p>
-            <div className="h-[2px] w-16 rounded-full bg-greenText md:w-28 lg:w-36 xl:w-48"></div>
-          </div>
+          )}
 
-          <section className="flex flex-col space-y-10">
-            <div className="flex flex-col items-center justify-center space-y-5">
-              <div className="flex w-full items-start justify-around">
-                <div className="flex flex-col">
-                  <div className="flex flex-col items-start justify-center">
-                    <Image
-                      className={`mb-3 h-[66px] w-16 rounded-md transition-opacity duration-500 sm:h-24 sm:w-24 md:h-[150px] md:w-36 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-                      src={reviewData1.profile ? reviewData1.profile : review1.profile}
-                      alt="photo"
-                      width={100}
-                      height={100}
-                      onLoad={handleImageLoad}
-                    />
-                    {!imageLoaded && (
-                      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-                        <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-4 border-solid border-green-500"></div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-2 flex flex-col text-greenText">
-                    <p className="text-lg font-bold md:text-3xl">{reviewData1.nick ? reviewData1.nick : review1.nick}</p>
-                    <p className="text-xs md:text-lg">เตรียมอุดม {reviewData1.gen ? reviewData1.gen : review1.gen}</p>
-                    <p className="text-xs md:text-lg">{reviewData1.contact ? reviewData1.contact : review1.contact}</p>
-                  </div>
-                </div>
-                <div className="relative w-4/6 rounded-3xl bg-gradient-to-br from-[#6FB07C] via-[#4F8D78] to-[#072923] p-6 text-[8px] shadow-md sm:p-10 sm:text-xs">
-                  <div className="absolute -right-14 -top-40">
-                    <Frames className="w-16 sm:hidden" />
-                  </div>
-                  <div className="absolute -right-20 -top-96 md:-right-36 lg:-right-56 lg:-top-[420px]">
-                    <BigLamp className="hidden w-48 sm:block md:w-60 lg:w-[480px]" />
-                  </div>
-                  <div className="absolute left-2 top-2 sm:left-6 sm:top-6">
-                    <DoubleQuoteUp className="h-3 w-3 text-greenText md:h-4 md:w-4" />
-                  </div>
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html: reviewData1.content ? reviewData1.content : review1.content,
-                    }}
-                    className="text-[12px] preview-content text-white sm:text-xl"
-                  ></div>
-                  <div className="absolute bottom-2 right-2 sm:bottom-6 sm:right-6">
-                    <DoubleQuoteDown className="h-3 w-3 text-greenText md:h-4 md:w-4" />
-                  </div>
-                </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+            <div className="flex items-center space-x-3">
+              <Profile className="h-10 w-10 text-[#75311D] sm:h-14 sm:w-14" />
+              <div className="flex flex-col items-start">
+                <span className="text-xs font-bold text-[#8C4525] sm:text-base">สมาชิก</span>
+                <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl">
+                  {mergedMembers}
+                </span>
               </div>
             </div>
-            {ReviewAmount >= 2 && (
-              <div className="flex flex-col items-center justify-center space-y-5">
-                <div className="flex w-full items-start justify-around">
-                  <div className="relative w-4/6 rounded-3xl bg-gradient-to-br from-[#6FB07C] via-[#4F8D78] to-[#072923] p-6 text-[8px] shadow-md sm:p-10 sm:text-xs">
-                    <div className="absolute -left-14 top-0 sm:-left-40 md:-left-56 lg:-left-[260px]">
-                      <Vase className="hidden w-16 sm:block sm:w-36 md:w-40 lg:w-52" />
-                    </div>
-                    <div className="absolute left-2 top-2 sm:left-6 sm:top-6">
-                      <DoubleQuoteUp className="h-3 w-3 text-greenText md:h-4 md:w-4" />
-                    </div>
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: reviewData2.content ? reviewData2.content : review2.content,
-                      }}
-                      className="text-[12px] preview-content text-white sm:text-xl"
-                    ></div>
-                    <div className="absolute bottom-2 right-2 sm:bottom-6 sm:right-6">
-                      <DoubleQuoteDown className="h-3 w-3 text-greenText md:h-4 md:w-4" />
-                    </div>
-                  </div>
-                  <div className="flex flex-col">
-                    <div className="flex flex-col items-end justify-center">
-                      <Image
-                        className={`mb-3 h-[66px] w-16 rounded-md transition-opacity duration-500 sm:h-24 sm:w-24 md:h-[150px] md:w-36 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-                        src={reviewData2.profile ? reviewData2.profile : review2.profile}
-                        alt="photo"
-                        width={100}
-                        height={100}
-                        onLoad={handleImageLoad}
-                      />
-                      {!imageLoaded && (
-                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-                          <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-4 border-solid border-green-500"></div>
-                        </div>
-                      )}
-                    </div>
-                    <div className="mt-2 flex flex-col items-end text-end text-greenText">
-                      <p className="text-lg font-bold md:text-3xl">{reviewData2.nick ? reviewData2.nick : review2.nick}</p>
-                      <p className="text-xs md:text-lg">เตรียมอุดม {reviewData2.gen ? reviewData2.gen : review2.gen}</p>
-                      <p className="text-xs md:text-lg">{reviewData2.contact ? reviewData2.contact : review2.contact}</p>
-                    </div>
-                  </div>
+
+            <div className="hidden h-14 w-[2px] rounded-full bg-[#75311D]/60 sm:block" />
+
+            <div className="flex flex-col space-y-0.5 text-left text-xs font-medium text-[#75311D] sm:text-base">
+              <p>IG : {mergedIg}</p>
+              <p>FB : {mergedFb}</p>
+              <p>อื่น ๆ : {mergedOthers}</p>
+            </div>
+          </div>
+
+          <img
+            src="/assets/2027/preview-divider.svg"
+            alt=""
+            aria-hidden="true"
+            className="my-8 w-64 max-w-full sm:w-96"
+          />
+        </header>
+
+        {/* Section 1 */}
+        <article className="mb-14 space-y-6">
+          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+            <div className="flex flex-col items-center text-center sm:col-span-5 sm:items-start sm:text-left">
+              {tagThai === 'ชมรม' ? (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ชมรมนี้</p>
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ทำอะไร</p>
                 </div>
-              </div>
-            )}
-            {ReviewAmount === 3 && (
-              <div className="flex flex-col items-center justify-center space-y-5">
-                <div className="flex w-full items-start justify-around">
-                  <div className="flex flex-col">
-                    <div className="flex flex-col items-start justify-center">
-                      <Image
-                        className={`mb-3 h-[66px] w-16 rounded-md transition-opacity duration-500 sm:h-24 sm:w-24 md:h-[150px] md:w-36 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-                        src={reviewData3.profile ? reviewData3.profile : review3.profile}
-                        alt="photo"
-                        width={100}
-                        height={100}
-                        onLoad={handleImageLoad}
-                      />
-                      {!imageLoaded && (
-                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transform">
-                          <div className="h-8 w-8 animate-spin rounded-full border-4 border-t-4 border-solid border-green-500"></div>
-                        </div>
-                      )}
-                    </div>
-                    <div className="mt-2 flex flex-col text-greenText">
-                      <p className="text-lg font-bold md:text-3xl">{reviewData3.nick ? reviewData3.nick : review3.nick}</p>
-                      <p className="text-xs md:text-lg">เตรียมอุดม {reviewData3.gen ? reviewData3.gen : review3.gen}</p>
-                      <p className="text-xs md:text-lg">{reviewData3.contact ? reviewData3.contact : review3.contact}</p>
-                    </div>
-                  </div>
-                  <div className="relative w-4/6 rounded-3xl bg-gradient-to-br from-[#6FB07C] via-[#4F8D78] to-[#072923] p-6 text-[8px] shadow-md sm:p-10 sm:text-xs">
-                    <div className="absolute left-2 top-2 sm:left-6 sm:top-6">
-                      <DoubleQuoteUp className="h-3 w-3 text-greenText md:h-4 md:w-4" />
-                    </div>
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: reviewData3.content ? reviewData3.content : review3.content,
-                      }}
-                      className="text-[12px] preview-content text-white sm:text-xl"
-                    ></div>
-                    <div className="absolute bottom-2 right-2 sm:bottom-6 sm:right-6">
-                      <DoubleQuoteDown className="h-3 w-3 text-greenText md:h-4 md:w-4" />
-                    </div>
-                  </div>
+              ) : tagThai === 'องค์กร' ? (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">องค์กรนี้</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl">ทำอะไร</p>
                 </div>
-              </div>
-            )}
-          </section>
+              ) : (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-2xl sm:text-3xl md:text-4xl">การรับสมัคร</p>
+                  <p className="text-3xl sm:text-4xl md:text-5xl">และ</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl">การสอบเข้า</p>
+                </div>
+              )}
+              <img
+                src="/assets/2027/preview-books.svg"
+                alt=""
+                aria-hidden="true"
+                className="mt-4 hidden w-32 select-none sm:block md:w-40"
+              />
+            </div>
+            <div className="sm:col-span-7">
+              <PreviewPhoto src={mergedImg1} caption={mergedDesc1} />
+            </div>
+          </div>
+
+          <div
+            dangerouslySetInnerHTML={{
+              __html:
+                mergedText1 ||
+                '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+            }}
+            className="preview-content w-full rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm sm:p-8 sm:text-base"
+          />
+        </article>
+
+        {/* Section 2 */}
+        <article className="mb-14 space-y-6">
+          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+            <div className="order-2 sm:order-1 sm:col-span-7">
+              <PreviewPhoto src={mergedImg2} caption={mergedDesc2} />
+            </div>
+            <div className="order-1 flex flex-col items-center text-center sm:order-2 sm:col-span-5 sm:items-end sm:text-right">
+              {tagThai === 'ชมรม' ? (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ประโยชน์</p>
+                  <p className="text-xl sm:text-2xl md:text-3xl">ที่ได้รับ</p>
+                  <p className="text-lg sm:text-xl md:text-2xl">จากการเข้าชมรม</p>
+                </div>
+              ) : tagThai === 'องค์กร' ? (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ตำแหน่ง</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl">/หน้าที่</p>
+                </div>
+              ) : (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">วิชา /</p>
+                  <p className="text-xl sm:text-2xl md:text-3xl">หลักสูตรเพิ่มเติม</p>
+                  <p className="text-xl sm:text-2xl md:text-3xl">ที่เรียน</p>
+                </div>
+              )}
+              <img
+                src="/assets/2027/preview-books.svg"
+                alt=""
+                aria-hidden="true"
+                className="mt-4 hidden w-32 select-none sm:block md:w-40"
+              />
+            </div>
+          </div>
+
+          <div
+            dangerouslySetInnerHTML={{
+              __html:
+                mergedText2 ||
+                '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+            }}
+            className="preview-content w-full rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm sm:p-8 sm:text-base"
+          />
+        </article>
+
+        {/* Section 3 */}
+        <article className="mb-16 space-y-6">
+          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+            <div className="flex flex-col items-center text-center sm:col-span-5 sm:items-start sm:text-left">
+              {tagThai === 'ชมรม' ? (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ผลงาน</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl">ของชมรม</p>
+                </div>
+              ) : tagThai === 'องค์กร' ? (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ผลงาน</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl">ขององค์กร</p>
+                </div>
+              ) : (
+                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                  <p className="text-2xl sm:text-3xl md:text-4xl">ความน่าสนใจ</p>
+                  <p className="text-3xl sm:text-4xl md:text-5xl">ของ</p>
+                  <p className="text-2xl sm:text-3xl md:text-4xl">สายการเรียน</p>
+                </div>
+              )}
+              <img
+                src="/assets/2027/preview-books.svg"
+                alt=""
+                aria-hidden="true"
+                className="mt-4 hidden w-32 select-none sm:block md:w-40"
+              />
+            </div>
+            <div className="sm:col-span-7">
+              <PreviewPhoto src={mergedImg3} caption={mergedDesc3} />
+            </div>
+          </div>
+
+          <div
+            dangerouslySetInnerHTML={{
+              __html:
+                mergedText3 ||
+                '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+            }}
+            className="preview-content w-full rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm sm:p-8 sm:text-base"
+          />
+        </article>
+
+        {/* Reviews Section */}
+        <section className="mb-10">
+          <div className="mb-10 flex items-center justify-center space-x-4">
+            <div className="h-[3px] w-14 rounded-full bg-[#75311D] sm:w-28 md:w-36" />
+            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-2xl font-extrabold text-transparent sm:text-4xl md:text-5xl">
+              รีวิวจากรุ่นพี่
+            </h2>
+            <div className="h-[3px] w-14 rounded-full bg-[#75311D] sm:w-28 md:w-36" />
+          </div>
+
+          {mergedReviews.length === 0 ? (
+            <div className="rounded-2xl border border-[#75311D]/20 bg-[#FFF7EB]/70 p-8 text-center text-sm text-[#75311D]/80">
+              ยังไม่มีรีวิวจากรุ่นพี่
+            </div>
+          ) : (
+            <div className="flex flex-col space-y-8">
+              {mergedReviews.map((review, index) => {
+                const isReversed = index % 2 === 1
+                return (
+                  <div
+                    key={index}
+                    className={`flex flex-col items-center gap-5 sm:flex-row sm:items-start ${
+                      isReversed ? 'sm:flex-row-reverse' : ''
+                    }`}
+                  >
+                    <div
+                      className={`flex flex-col items-center ${
+                        isReversed ? 'sm:items-end sm:text-right' : 'sm:items-start sm:text-left'
+                      } shrink-0`}
+                    >
+                      <ReviewAvatar src={review.profile} />
+                      <div className="mt-2.5 text-[#75311D]">
+                        <p className="text-base font-bold sm:text-xl">{review.nick || 'ชื่อ'}</p>
+                        <p className="text-xs sm:text-sm">เตรียมอุดม {review.gen || '-'}</p>
+                        <p className="text-xs opacity-80 sm:text-sm">{review.contact || '-'}</p>
+                      </div>
+                    </div>
+
+                    <div className="relative w-full flex-1 rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-6 text-[#FFF3DF] shadow-lg sm:p-8">
+                      <div className="absolute left-3 top-3 opacity-80 sm:left-5 sm:top-5">
+                        <DoubleQuoteUp className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-4 sm:w-4" />
+                      </div>
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html:
+                            review.content || '<p class="opacity-70">ยังไม่ได้กรอกข้อความรีวิว</p>',
+                        }}
+                        className="preview-content px-2 py-2 font-BaiJamjuree text-sm leading-relaxed text-[#FFF3DF] sm:text-base"
+                      />
+                      <div className="absolute bottom-3 right-3 opacity-80 sm:bottom-5 sm:right-5">
+                        <DoubleQuoteDown className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-4 sm:w-4" />
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
         </section>
-      </section>
+      </div>
 
-      <div className="relative overflow-hidden pb-48 sm:pb-96 md:pb-[580px] xl:pb-[800px] 2xl:pb-[1000px]">
-        <div className="absolute -bottom-[150px] left-1/2 -translate-x-1/2 sm:-bottom-[60px] md:-bottom-[20px] lg:hidden">
-          <Lowercurve className="w-[100vw]" />
-        </div>
-        <div className="absolute -bottom-10 z-10 sm:bottom-5">
-          <Footer className="w-[100vw] lg:hidden" />
-        </div>
-        <div className="absolute bottom-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden lg:-bottom-14 xl:-bottom-5 2xl:-bottom-10">
-          <BigLowercurve className="hidden w-full lg:block xl:h-[50vw]" />
-        </div>
-
-        <div className="absolute z-10 lg:-bottom-8 xl:-bottom-1 2xl:-bottom-5">
-          <BigFooter className="hidden w-[100vw] lg:block 2xl:h-[10vw]" />
-        </div>
+      {/* 2027 Cozy Bookshelf & Sofa Footer SVG */}
+      <div className="relative z-10 mt-8 w-full">
+        <img
+          src="/assets/2027/preview-footer.svg"
+          alt=""
+          aria-hidden="true"
+          className="block w-full select-none object-cover"
+        />
       </div>
     </section>
   )

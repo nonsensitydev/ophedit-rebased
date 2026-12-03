@@ -1,21 +1,24 @@
-import { Status } from '@utils/type'
+import { redirect } from 'next/navigation'
 
 import apiFunction from '@/components/api'
 import PreviewGeneralForm from './PreviewGeneralForm'
 
 const PreviewGiftedForm: React.FC = async () => {
-  const { data: userData } = await apiFunction('GET', '/user', {})
+  const userRes = await apiFunction('GET', '/user', {})
+  const userData = userRes?.data
+  if (userRes?.status === 401 || !userData?.tag || !userData?.key) redirect('/account')
 
   const { data: userFormData } = await apiFunction('GET', `/${userData.tag}/${userData.key}/`, {})
-
   const { data: userReviewData } = await apiFunction(
     'GET',
     `/${userData.tag}/${userData.key}/review`,
     {},
   )
 
-  const data = userFormData.data
-  let editFormData = {
+  const data = userFormData?.data
+  if (!data) redirect('/account')
+
+  const editFormData = {
     thainame: data.thainame,
     tag: data.tag,
     tagThai: 'โครงการพัฒนาความสามารถพิเศษ',
@@ -35,7 +38,7 @@ const PreviewGiftedForm: React.FC = async () => {
     descimg3: data.descimg3,
   }
 
-  const reviews = userReviewData.data.map((review: any) => ({
+  const reviews = (userReviewData?.data ?? []).map((review: any) => ({
     count: review.count,
     profile: review.profile,
     nick: review.nick,
