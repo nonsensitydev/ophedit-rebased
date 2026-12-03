@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { toast } from 'react-hot-toast'
@@ -15,7 +14,6 @@ interface GoogleOAuthButtonProps {
 }
 
 const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = false }) => {
-  const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [showRolePrompt, setShowRolePrompt] = useState(false)
 
@@ -40,8 +38,7 @@ const GoogleOAuthButton: React.FC<GoogleOAuthButtonProps> = ({ testingMode = fal
 
       setShowRolePrompt(false)
       toast.success(role === 'reviewer' ? 'tucmc=true' : 'tucmc=false')
-      router.push(data.redirectTo || '/account')
-      router.refresh()
+      window.location.assign(data.redirectTo || '/account')
     } catch (err: any) {
       console.error('Testing mode login error:', err)
       toast.error(err?.message || 'ไม่สามารถเข้าสู่ระบบได้ กรุณาติดต่อผู้ดูแล')

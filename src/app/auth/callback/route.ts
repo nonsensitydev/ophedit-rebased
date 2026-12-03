@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server'
+import { createServerClient, type CookieOptions } from '@supabase/ssr'
+import { NextResponse, type NextRequest } from 'next/server'
 
-import { createSupabaseServerClient } from '@/libs/supabase/server'
 import { supabaseAdmin } from '@/libs/supabase/admin'
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url)
   const code = searchParams.get('code')
   const next = searchParams.get('next') ?? '/account'
@@ -12,7 +12,21 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${origin}/?error=missing_code`)
   }
 
-  const supabase = createSupabaseServerClient()
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+
+  const cookiesToApply: { name: string; value: string; options: CookieOptions }[] = []
+  const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll()
+      },
+      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+        cookiesToSet.forEach((cookie) => cookiesToApply.push(cookie))
+      },
+    },
+  })
+
   const { data, error } = await supabase.auth.exchangeCodeForSession(code)
 
   if (error || !data.user) {
@@ -31,7 +45,6 @@ export async function GET(request: Request) {
     (authUser.user_metadata?.picture as string | undefined) ||
     ''
 
-  // Ensure profile row exists in public.users (in case auth trigger was not installed)
   const { data: existing } = await supabaseAdmin
     .from('users')
     .select('id')
@@ -39,20 +52,18 @@ export async function GET(request: Request) {
     .maybeSingle()
 
   if (!existing) {
-    const { error: upsertError } = await supabaseAdmin.from('users').upsert(
-      {
-        id: authUser.id,
-        email,
-        name,
-        picture,
-        tag: '',
-        key: '',
-        tucmc: false,
-      },
-      { onConflict: 'email' },
-    )
-    if (upsertError) {
-      console.error('Failed to ensure user profile row:', upsertError)
+    await supabaseAdmin.from('users').delete().eq('email', email)
+    const { error: insertError } = await supabaseAdmin.from('users').insert({
+      id: authUser.id,
+      email,
+      name,
+      picture,
+      tag: '',
+      key: '',
+      tucmc: false,
+    })
+    if (insertError) {
+      console.error('Failed to ensure user profile row:', insertError)
     }
   }
 
@@ -63,5 +74,9 @@ export async function GET(request: Request) {
     (forwardedHost ? `${forwardedProto}://${forwardedHost}` : origin)
   ).replace(/\/+$/, '')
 
-  return NextResponse.redirect(`${baseUrl}${next}`)
+  const response = NextResponse.redirect(`${baseUrl}${next}`)
+  cookiesToApply.forEach(({ name: cookieName, value, options }) => {
+    response.cookies.set(cookieName, value, options)
+  })
+  return response
 }
