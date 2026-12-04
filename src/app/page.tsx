@@ -13,12 +13,18 @@ const page = async () => {
     <main className="relative flex min-h-screen w-screen items-center justify-center overflow-hidden bg-[#472116] sm:justify-end">
       <Toaster />
 
-      {/* 2027 Open Your Eyes Library & Revolving Door SVG Artwork */}
+      {/* 2027 Open Your Eyes Library & Revolving Door SVG Artwork (Mobile vs Desktop) */}
+      <img
+        src="/assets/2027/mobile-register-bg.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-top sm:hidden"
+      />
       <img
         src="/assets/2027/register-bg.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-left sm:object-center"
+        className="pointer-events-none absolute inset-0 hidden h-full w-full select-none object-cover object-center sm:block"
       />
 
       {/* Subtle warm vignette on mobile so foreground text stays super legible */}
