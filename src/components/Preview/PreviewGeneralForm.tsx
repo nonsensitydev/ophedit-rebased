@@ -59,7 +59,7 @@ function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string 
         )}
       </div>
       {caption && (
-        <p className="mt-2.5 max-w-full break-words text-center text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:text-sm">
+        <p className="mt-2.5 max-w-full break-words text-center text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:text-sm lg:text-base">
           {caption}
         </p>
       )}
@@ -251,8 +251,7 @@ const PreviewGeneralForm: React.FC<{
       </div>
 
       {/* HERO BAND (positioned to align with Figma valance & curtains on both Mobile & Desktop) */}
-      <div className="relative w-full pb-8 pt-[28%] sm:pb-12 lg:pb-14 lg:pt-[24.5%]">
-
+      <div className="relative w-full pb-8 pt-[28%] sm:pb-10 lg:pb-[2.2vw] lg:pt-[24.5%]">
         <div className={contentCol}>
           {/* Top Bar */}
           <div className="mb-4 flex items-center justify-between sm:mb-6 lg:mb-5">
@@ -314,14 +313,14 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-divider.svg"
               alt=""
               aria-hidden="true"
-              className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-10 lg:w-[38%] lg:max-w-[730px]"
+              className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-9 lg:w-[70%] lg:max-w-[730px]"
             />
           </header>
         </div>
       </div>
 
       {/* SECTION 1 BAND */}
-      <div className="relative w-full py-6 sm:py-12 lg:py-14">
+      <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
         {/* Mobile star left */}
         <img
           src="/assets/2027/preview-star-brown.svg"
@@ -341,26 +340,26 @@ const PreviewGeneralForm: React.FC<{
               <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
                 {tagThai === 'ชมรม' ? (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">ชมรมนี้</p>
-                    <p className="text-5xl xl:text-6xl">ทำอะไร</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ชมรมนี้</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ทำอะไร</p>
                   </div>
                 ) : tagThai === 'องค์กร' ? (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">องค์กรนี้</p>
-                    <p className="text-4xl xl:text-5xl">ทำอะไร</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">องค์กรนี้</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">ทำอะไร</p>
                   </div>
                 ) : (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-4xl xl:text-5xl">การรับสมัคร</p>
-                    <p className="text-5xl xl:text-6xl">และ</p>
-                    <p className="text-4xl xl:text-5xl">การสอบเข้า</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">การรับสมัคร</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">และ</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">การสอบเข้า</p>
                   </div>
                 )}
                 <img
                   src="/assets/2027/preview-books.svg"
                   alt=""
                   aria-hidden="true"
-                  className="mt-5 w-44 select-none xl:w-56"
+                  className="mt-4 w-44 select-none xl:w-56"
                 />
               </div>
               <div className="lg:col-span-7">
@@ -381,7 +380,7 @@ const PreviewGeneralForm: React.FC<{
       </div>
 
       {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right anchored to photo row | Mobile: Gramophone peeking top-right) */}
-      <div className="relative w-full py-6 sm:py-12 lg:py-14">
+      <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
         {/* Mobile peeking gramophone top-right */}
         <img
           src="/assets/2027/preview-gramophone.svg"
@@ -390,14 +389,14 @@ const PreviewGeneralForm: React.FC<{
           className="pointer-events-none absolute -right-2 -top-20 z-10 w-[20%] max-w-[105px] select-none lg:hidden"
         />
 
-        {/* Photo + Heading Row with exact Figma Lamp & Gramophone anchors */}
+        {/* Photo + Heading Row with responsive Lamp & Gramophone anchors */}
         <div className="relative w-full">
-          {/* Desktop Sparkle above Lamp, Lamp Left (aligned to photo top), Gramophone Right (aligned to photo bottom so notes reach up to Section 1 coral box) */}
+          {/* Desktop Sparkle above Lamp, Lamp Left (aligned to photo top), Gramophone Right (anchored from top so notes reach Section 1 coral box) */}
           <img
             src="/assets/2027/preview-sparkle-outline.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-[9.1%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block xl:-top-28"
+            className="pointer-events-none absolute -top-[clamp(56px,5.2vw,105px)] left-[9.1%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block"
           />
           <img
             src="/assets/2027/preview-lamp.svg"
@@ -409,7 +408,7 @@ const PreviewGeneralForm: React.FC<{
             src="/assets/2027/preview-gramophone.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
+            className="pointer-events-none absolute -top-[clamp(72px,7.2vw,140px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
           />
 
           <div className={contentCol}>
@@ -425,27 +424,27 @@ const PreviewGeneralForm: React.FC<{
               <div className="hidden flex-col items-end text-right lg:col-span-5 lg:flex">
                 {tagThai === 'ชมรม' ? (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">ประโยชน์</p>
-                    <p className="text-3xl xl:text-4xl">ที่ได้รับจาก</p>
-                    <p className="text-2xl xl:text-3xl">การเข้าชมรม</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ประโยชน์</p>
+                    <p className="text-[clamp(22px,1.9vw,36px)]">ที่ได้รับจาก</p>
+                    <p className="text-[clamp(20px,1.6vw,30px)]">การเข้าชมรม</p>
                   </div>
                 ) : tagThai === 'องค์กร' ? (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">ตำแหน่ง</p>
-                    <p className="text-4xl xl:text-5xl">/หน้าที่</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ตำแหน่ง</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">/หน้าที่</p>
                   </div>
                 ) : (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">วิชา /</p>
-                    <p className="text-3xl xl:text-4xl">หลักสูตรเพิ่มเติม</p>
-                    <p className="text-3xl xl:text-4xl">ที่เรียน</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">วิชา /</p>
+                    <p className="text-[clamp(22px,1.9vw,36px)]">หลักสูตรเพิ่มเติม</p>
+                    <p className="text-[clamp(22px,1.9vw,36px)]">ที่เรียน</p>
                   </div>
                 )}
                 <img
                   src="/assets/2027/preview-books.svg"
                   alt=""
                   aria-hidden="true"
-                  className="mt-5 w-44 select-none xl:w-56"
+                  className="mt-4 w-44 select-none xl:w-56"
                 />
               </div>
             </div>
@@ -468,7 +467,7 @@ const PreviewGeneralForm: React.FC<{
       </div>
 
       {/* SECTION 3 BAND */}
-      <div className="relative w-full py-6 sm:py-12 lg:py-14">
+      <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
         {/* Mobile peeking lamp top-left & brown star right */}
         <img
           src="/assets/2027/preview-lamp.svg"
@@ -483,7 +482,7 @@ const PreviewGeneralForm: React.FC<{
           className="pointer-events-none absolute right-2 top-0 z-10 w-10 select-none lg:hidden"
         />
 
-        {/* Photo + Heading Row with exact Figma Sparkle, Big Brown Star, & Floating Open Book anchors */}
+        {/* Photo + Heading Row with responsive Sparkle, Big Brown Star, & Floating Open Book anchors */}
         <div className="relative w-full">
           <img
             src="/assets/2027/preview-sparkle-outline.svg"
@@ -495,13 +494,13 @@ const PreviewGeneralForm: React.FC<{
             src="/assets/2027/preview-star-brown.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-[9.8%] z-10 hidden w-[6.4%] max-w-[122px] select-none lg:block"
+            className="pointer-events-none absolute -bottom-[clamp(24px,2.8vw,56px)] left-[9.8%] z-10 hidden w-[6.4%] max-w-[122px] select-none lg:block"
           />
           <img
             src="/assets/2027/preview-open-book-right.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-14 right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
+            className="pointer-events-none absolute -top-[clamp(20px,2.5vw,52px)] right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
           />
 
           <div className={contentCol}>
@@ -514,26 +513,26 @@ const PreviewGeneralForm: React.FC<{
               <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
                 {tagThai === 'ชมรม' ? (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">ผลงาน</p>
-                    <p className="text-4xl xl:text-5xl">ของชมรม</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">ของชมรม</p>
                   </div>
                 ) : tagThai === 'องค์กร' ? (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-5xl xl:text-6xl">ผลงาน</p>
-                    <p className="text-4xl xl:text-5xl">ขององค์กร</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">ขององค์กร</p>
                   </div>
                 ) : (
                   <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-4xl xl:text-5xl">ความน่าสนใจ</p>
-                    <p className="text-5xl xl:text-6xl">ของ</p>
-                    <p className="text-4xl xl:text-5xl">สายการเรียน</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">ความน่าสนใจ</p>
+                    <p className="text-[clamp(32px,3.1vw,60px)]">ของ</p>
+                    <p className="text-[clamp(28px,2.5vw,48px)]">สายการเรียน</p>
                   </div>
                 )}
                 <img
                   src="/assets/2027/preview-books.svg"
                   alt=""
                   aria-hidden="true"
-                  className="mt-5 w-44 select-none xl:w-56"
+                  className="mt-4 w-44 select-none xl:w-56"
                 />
               </div>
               <div className="lg:col-span-7">
@@ -566,7 +565,7 @@ const PreviewGeneralForm: React.FC<{
       </div>
 
       {/* REVIEWS BAND (Feather Quill Left, Open Book Right on Mobile, Brown Star Right on Desktop) */}
-      <div className="relative w-full pb-14 pt-10 sm:pb-24 sm:pt-14">
+      <div className="relative w-full pb-20 pt-10 sm:pb-28 sm:pt-14 lg:pb-36">
         {/* Mobile feather quill left + open book right */}
         <img
           src="/assets/2027/preview-quill.svg"
@@ -586,13 +585,13 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-quill.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-10 z-10 hidden w-[18.2%] max-w-[350px] select-none lg:block"
+          className="pointer-events-none absolute left-0 top-2 z-10 hidden w-[18.2%] max-w-[350px] select-none lg:block"
         />
         <img
           src="/assets/2027/preview-star-brown.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-14 right-[3.6%] z-10 hidden w-[7%] max-w-[134px] select-none lg:block"
+          className="pointer-events-none absolute bottom-20 right-[3.6%] z-10 hidden w-[7%] max-w-[134px] select-none lg:block"
         />
 
         <div className={contentCol}>
@@ -638,19 +637,19 @@ const PreviewGeneralForm: React.FC<{
                       </div>
                     </div>
 
-                    <div className="relative flex min-h-[140px] min-w-0 flex-1 flex-col justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-5 text-[#FFF3DF] shadow-lg sm:min-h-[200px] sm:p-8 lg:min-h-[230px] lg:p-9">
+                    <div className="relative flex min-h-[140px] min-w-0 flex-1 flex-col justify-start overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-5 text-[#FFF3DF] shadow-lg sm:min-h-[200px] sm:p-8 lg:min-h-[230px] lg:p-9">
                       <div className="absolute left-3 top-3 opacity-80 sm:left-5 sm:top-5">
-                        <DoubleQuoteUp className="h-3 w-3 text-[#FFE5B7] sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
+                        <DoubleQuoteUp className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
                       </div>
                       <div
                         dangerouslySetInnerHTML={{
                           __html:
                             review.content || '<p class="opacity-70">ยังไม่ได้กรอกข้อความรีวิว</p>',
                         }}
-                        className="preview-content h-auto w-full break-words px-2 py-2 font-BaiJamjuree text-xs leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:px-3 sm:text-sm lg:text-base"
+                        className="preview-content h-auto w-full break-words px-3 py-3 font-BaiJamjuree text-xs leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:px-4 sm:py-4 sm:text-sm lg:text-base"
                       />
                       <div className="absolute bottom-3 right-3 opacity-80 sm:bottom-5 sm:right-5">
-                        <DoubleQuoteDown className="h-3 w-3 text-[#FFE5B7] sm:h-4 sm:w-4 lg:h-5 lg:w-5" />
+                        <DoubleQuoteDown className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
                       </div>
                     </div>
                   </div>
