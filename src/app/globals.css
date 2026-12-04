@@ -41,8 +41,9 @@ body {
 .preview-content {
   overflow-wrap: anywhere;
   word-break: break-word;
-  white-space: normal;
+  white-space: pre-wrap;
   max-width: 100%;
+  line-height: 1.75;
 }
 
 .preview-content * {
@@ -51,16 +52,32 @@ body {
   max-width: 100%;
 }
 
+.preview-content p {
+  min-height: 1.2em;
+  margin-bottom: 0.55em;
+  line-height: 1.75;
+}
+
+.preview-content p:last-child {
+  margin-bottom: 0;
+}
+
 .preview-content h1 {
-  font-size: 2rem; 
+  font-size: 2rem;
+  line-height: 1.45;
+  margin-bottom: 0.5em;
 }
 
 .preview-content h2 {
   font-size: 1.75rem;
+  line-height: 1.45;
+  margin-bottom: 0.45em;
 }
 
 .preview-content h3 {
   font-size: 1.5rem;
+  line-height: 1.45;
+  margin-bottom: 0.4em;
 }
 
 

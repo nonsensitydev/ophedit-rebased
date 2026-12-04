@@ -207,49 +207,51 @@ const PreviewGeneralForm: React.FC<{
         className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full select-none object-fill lg:block"
       />
 
-      {/* Unified Top Frame: Peach Valance -> Straight Vertical Curtains -> Carved Mahogany Arch (Mobile vs Desktop) */}
-      <img
-        src="/assets/2027/mobile-top-frame.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-[5] w-full select-none lg:hidden"
-      />
-      <img
-        src="/assets/2027/preview-top-frame.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-[5] hidden w-full select-none lg:block"
-      />
-
-      {/* HERO BAND (positioned to align with Figma valance & curtains on both Mobile & Desktop) */}
-      <div className="relative w-full pb-8 pt-[28vw] sm:pb-12 lg:pb-14 lg:pt-[24.5vw]">
-        {/* Mobile floating top books */}
+      {/* Unified Top Frame + Top Floating Books locked to Figma exact canvas ratios (Mobile vs Desktop) */}
+      <div className="pointer-events-none absolute left-0 top-0 z-[5] w-full select-none lg:hidden">
+        <img
+          src="/assets/2027/mobile-top-frame.svg"
+          alt=""
+          aria-hidden="true"
+          className="block w-full"
+        />
         <img
           src="/assets/2027/mobile-open-book-left.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-[44vw] z-10 w-[24vw] max-w-[155px] select-none lg:hidden"
+          className="absolute left-0 top-[39.9%] z-10 w-[24.1%]"
         />
         <img
           src="/assets/2027/mobile-open-book-top-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-[36vw] z-10 w-[30vw] max-w-[185px] select-none lg:hidden"
+          className="absolute right-0 top-[30.5%] z-10 w-[31.2%]"
         />
+      </div>
 
-        {/* Desktop floating top books (aligned to Figma Y:685 left & Y:583 right) */}
+      <div className="pointer-events-none absolute left-0 top-0 z-[5] hidden w-full select-none lg:block">
+        <img
+          src="/assets/2027/preview-top-frame.svg"
+          alt=""
+          aria-hidden="true"
+          className="block w-full"
+        />
         <img
           src="/assets/2027/preview-open-book-left.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-[3.5vw] top-[35vw] z-10 hidden w-[19.5vw] max-w-[375px] select-none lg:block"
+          className="absolute left-[3.65%] top-[39.3%] z-10 w-[20.4%]"
         />
         <img
           src="/assets/2027/preview-open-book-top-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-[30vw] z-10 hidden w-[23.5vw] max-w-[450px] select-none lg:block"
+          className="absolute right-0 top-[33.4%] z-10 w-[23.96%]"
         />
+      </div>
+
+      {/* HERO BAND (positioned to align with Figma valance & curtains on both Mobile & Desktop) */}
+      <div className="relative w-full pb-8 pt-[28%] sm:pb-12 lg:pb-14 lg:pt-[24.5%]">
 
         <div className={contentCol}>
           {/* Top Bar */}
@@ -259,11 +261,11 @@ const PreviewGeneralForm: React.FC<{
               className="flex items-center space-x-1.5 text-[#75311D] transition-all hover:scale-105 sm:space-x-2.5"
             >
               <BackArrow className="h-5 w-5 text-[#75311D] sm:h-7 sm:w-7 lg:h-[clamp(28px,2.4vw,46px)] lg:w-[clamp(28px,2.4vw,46px)]" />
-              <span className="text-xs font-medium sm:text-base lg:text-[clamp(18px,1.4vw,26px)]">
+              <span className="text-xs font-medium leading-normal sm:text-base lg:text-[clamp(18px,1.4vw,26px)] lg:leading-normal">
                 ย้อนกลับ
               </span>
             </Link>
-            <span className="text-xs font-medium uppercase tracking-wider text-[#75311D] sm:text-base lg:text-[clamp(18px,1.4vw,26px)]">
+            <span className="text-xs font-medium uppercase leading-normal tracking-wider text-[#75311D] sm:text-base lg:text-[clamp(18px,1.4vw,26px)] lg:leading-normal">
               PREVIEW PAGE
             </span>
           </div>
@@ -276,12 +278,12 @@ const PreviewGeneralForm: React.FC<{
               </div>
             )}
 
-            <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text py-2 text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:py-3 lg:text-[clamp(38px,3.6vw,68px)]">
+            <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text py-2 text-2xl font-extrabold leading-[1.45] text-transparent sm:text-4xl sm:leading-[1.45] lg:py-3 lg:text-[clamp(36px,3.5vw,66px)] lg:leading-[1.45]">
               {editFormData?.thainame}
             </h1>
 
             {tagThai && (
-              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-[#8C4525] sm:text-xl lg:mt-2 lg:text-[clamp(20px,1.7vw,32px)]">
+              <p className="mt-1 text-sm font-bold uppercase leading-[1.45] tracking-wider text-[#8C4525] sm:text-xl sm:leading-[1.45] lg:mt-2 lg:text-[clamp(20px,1.7vw,32px)] lg:leading-[1.45]">
                 {tagThai}
               </p>
             )}
@@ -290,10 +292,10 @@ const PreviewGeneralForm: React.FC<{
               <div className="flex items-center space-x-2.5 sm:space-x-4">
                 <Profile className="h-10 w-10 text-[#75311D] sm:h-14 sm:w-14 lg:h-[clamp(56px,4.3vw,82px)] lg:w-[clamp(56px,4.3vw,82px)]" />
                 <div className="flex flex-col items-start">
-                  <span className="text-xs font-bold text-[#8C4525] sm:text-lg lg:text-[clamp(18px,1.4vw,26px)]">
+                  <span className="text-xs font-bold leading-snug text-[#8C4525] sm:text-lg lg:text-[clamp(18px,1.4vw,26px)] lg:leading-snug">
                     สมาชิก
                   </span>
-                  <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl lg:text-[clamp(36px,3vw,56px)]">
+                  <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl lg:text-[clamp(36px,3vw,56px)] lg:leading-none">
                     {mergedMembers}
                   </span>
                 </div>
@@ -301,7 +303,7 @@ const PreviewGeneralForm: React.FC<{
 
               <div className="h-12 w-[2px] rounded-full bg-[#75311D]/70 sm:h-16 lg:h-[clamp(64px,4.6vw,88px)]" />
 
-              <div className="flex max-w-[200px] flex-col space-y-0.5 break-words text-left text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:max-w-xs sm:text-base lg:max-w-sm lg:text-[clamp(15px,1.2vw,23px)] lg:leading-snug">
+              <div className="flex max-w-[200px] flex-col space-y-1 break-words text-left text-xs font-medium leading-[1.5] text-[#75311D] [overflow-wrap:anywhere] sm:max-w-xs sm:text-base sm:leading-[1.5] lg:max-w-sm lg:text-[clamp(15px,1.2vw,23px)] lg:leading-[1.5]">
                 <p>IG : {mergedIg}</p>
                 <p>FB : {mergedFb}</p>
                 <p>อื่น ๆ : {mergedOthers}</p>
@@ -312,7 +314,7 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-divider.svg"
               alt=""
               aria-hidden="true"
-              className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-10 lg:w-[38vw] lg:max-w-[730px]"
+              className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-10 lg:w-[38%] lg:max-w-[730px]"
             />
           </header>
         </div>
@@ -385,7 +387,7 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-gramophone.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-2 z-10 w-[20vw] max-w-[105px] select-none lg:hidden"
+          className="pointer-events-none absolute -right-2 -top-20 z-10 w-[20%] max-w-[105px] select-none lg:hidden"
         />
 
         {/* Desktop Lamp (full unclipped glow) & Gramophone */}
@@ -393,19 +395,19 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-sparkle-outline.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-[9vw] top-2 z-10 hidden w-8 select-none lg:block"
+          className="pointer-events-none absolute left-[9%] top-2 z-10 hidden w-8 select-none lg:block"
         />
         <img
           src="/assets/2027/preview-lamp.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-6 z-10 hidden w-[27vw] max-w-[500px] select-none lg:block"
+          className="pointer-events-none absolute left-0 top-6 z-10 hidden w-[27%] max-w-[500px] select-none lg:block"
         />
         <img
           src="/assets/2027/preview-gramophone.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-12 right-0 z-10 hidden w-[19vw] max-w-[350px] select-none lg:block"
+          className="pointer-events-none absolute -top-12 right-0 z-10 hidden w-[19%] max-w-[350px] select-none lg:block"
         />
 
         <div className={contentCol}>
@@ -466,7 +468,7 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-lamp.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-16 left-0 z-10 w-[34vw] max-w-[180px] select-none lg:hidden"
+          className="pointer-events-none absolute -top-16 left-0 z-10 w-[34%] max-w-[180px] select-none lg:hidden"
         />
         <img
           src="/assets/2027/preview-star-brown.svg"
@@ -480,25 +482,25 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-sparkle-outline.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-[10vw] top-4 z-10 hidden w-8 select-none lg:block"
+          className="pointer-events-none absolute left-[10%] top-4 z-10 hidden w-8 select-none lg:block"
         />
         <img
           src="/assets/2027/preview-star-brown.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-20 left-[10vw] z-10 hidden w-16 select-none lg:block"
+          className="pointer-events-none absolute bottom-20 left-[10%] z-10 hidden w-16 select-none lg:block"
         />
         <img
           src="/assets/2027/preview-open-book-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-4 z-10 hidden w-[19vw] max-w-[350px] select-none lg:block"
+          className="pointer-events-none absolute right-0 top-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
         />
         <img
           src="/assets/2027/preview-sparkle-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-10 right-[8vw] z-10 hidden w-24 select-none lg:block"
+          className="pointer-events-none absolute bottom-10 right-[8%] z-10 hidden w-24 select-none lg:block"
         />
 
         <div className={contentCol}>
@@ -558,13 +560,13 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-quill.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-16 left-0 z-10 w-[22vw] max-w-[115px] select-none lg:hidden"
+          className="pointer-events-none absolute -top-16 left-0 z-10 w-[22%] max-w-[115px] select-none lg:hidden"
         />
         <img
           src="/assets/2027/preview-open-book-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-8 right-0 z-10 w-[24vw] max-w-[135px] select-none lg:hidden"
+          className="pointer-events-none absolute -top-10 right-0 z-10 w-[24%] max-w-[135px] select-none lg:hidden"
         />
 
         {/* Desktop feather quill left + brown star right */}
@@ -572,13 +574,13 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-quill.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-16 z-10 hidden w-[17vw] max-w-[310px] select-none lg:block"
+          className="pointer-events-none absolute left-0 top-16 z-10 hidden w-[17%] max-w-[310px] select-none lg:block"
         />
         <img
           src="/assets/2027/preview-star-brown.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-16 right-[5vw] z-10 hidden w-16 select-none lg:block"
+          className="pointer-events-none absolute bottom-16 right-[5%] z-10 hidden w-16 select-none lg:block"
         />
 
         <div className={contentCol}>
