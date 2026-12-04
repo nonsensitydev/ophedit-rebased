@@ -17,10 +17,6 @@ body::-webkit-scrollbar {
   display: none; /* Safari & older Chromium */
 }
 
-body {
-  overflow-x: hidden;
-}
-
 .hiInner {
   color: transparent;
   text-shadow: 0px 2px 3px rgba(255, 255, 255, 0.8);

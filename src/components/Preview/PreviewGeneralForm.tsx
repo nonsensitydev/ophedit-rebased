@@ -192,7 +192,7 @@ const PreviewGeneralForm: React.FC<{
         : 'ความน่าสนใจของสายการเรียน'
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#FFF0D3] text-[#472116]">
+    <section className="relative flex min-h-screen w-full flex-col overflow-hidden bg-[#FFF0D3] text-[#472116]">
       <div className="relative mx-auto flex min-h-screen w-full max-w-[1920px] flex-col">
         {/* Organic Sweeping Peach/Cream Wave (Mobile vs Desktop) */}
         <img
@@ -409,7 +409,7 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-gramophone.svg"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -top-[clamp(72px,7.2vw,140px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
+              className="pointer-events-none absolute -top-[clamp(105px,10vw,190px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
             />
 
             <div className={contentCol}>
@@ -566,7 +566,7 @@ const PreviewGeneralForm: React.FC<{
         </div>
 
         {/* REVIEWS BAND (Feather Quill Left, Open Book Right on Mobile, Brown Star Right on Desktop) */}
-        <div className="relative w-full pb-20 pt-10 sm:pb-28 sm:pt-14 lg:pb-36">
+        <div className="relative w-full pb-20 pt-10 sm:pb-28 sm:pt-14 lg:min-h-[clamp(480px,34vw,640px)] lg:pb-36">
           {/* Mobile feather quill left + open book right */}
           <img
             src="/assets/2027/preview-quill.svg"
