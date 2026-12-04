@@ -44,7 +44,7 @@ function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string 
   const cleanSrc = typeof src === 'string' && src.trim().length > 0 ? src : null
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#D9D9D9] shadow-md sm:h-64 md:h-72 lg:h-80">
+      <div className="flex aspect-[668/388] w-full items-center justify-center overflow-hidden rounded-2xl bg-[#D9D9D9] shadow-md">
         {cleanSrc ? (
           <img
             src={cleanSrc}
@@ -70,7 +70,7 @@ function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string 
 function ReviewAvatar({ src }: { src?: string | null }) {
   const cleanSrc = typeof src === 'string' && src.trim().length > 0 ? src : null
   return (
-    <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl bg-[#D9D9D9] shadow sm:h-24 sm:w-24 lg:h-36 lg:w-36 lg:rounded-2xl">
+    <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl bg-[#D9D9D9] shadow sm:h-24 sm:w-24 lg:h-40 lg:w-40 lg:rounded-[20px]">
       {cleanSrc ? (
         <img src={cleanSrc} alt="reviewer avatar" className="h-full w-full object-cover" />
       ) : (
@@ -168,7 +168,7 @@ const PreviewGeneralForm: React.FC<{
       : `/editingform/${editFormData?.tag || ''}`
 
   const tagThai = editFormData?.tagThai || ''
-  const contentCol = 'relative z-20 mx-auto w-[82%] sm:w-[74%] lg:w-[54%] max-w-[1040px]'
+  const contentCol = 'relative z-20 mx-auto w-[78%] sm:w-[74%] lg:w-[54%] max-w-[1040px]'
 
   const section1MobileTitle =
     tagThai === 'ชมรม'
@@ -207,77 +207,63 @@ const PreviewGeneralForm: React.FC<{
         className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full select-none object-fill lg:block"
       />
 
-      {/* Side Striped Curtains framing top section (Mobile vs Desktop) */}
+      {/* Unified Top Frame: Peach Valance -> Straight Vertical Curtains -> Carved Mahogany Arch (Mobile vs Desktop) */}
       <img
-        src="/assets/2027/mobile-curtains.svg"
+        src="/assets/2027/mobile-top-frame.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-[1] w-full select-none lg:hidden"
+        className="pointer-events-none absolute left-0 top-0 z-[5] w-full select-none lg:hidden"
       />
       <img
-        src="/assets/2027/preview-curtains.svg"
+        src="/assets/2027/preview-top-frame.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-[1] hidden w-full select-none lg:block"
+        className="pointer-events-none absolute left-0 top-0 z-[5] hidden w-full select-none lg:block"
       />
 
-      {/* Top Carved Mahogany Arch in normal document flow (Mobile vs Desktop) */}
-      <div className="relative z-10 w-full">
-        <img
-          src="/assets/2027/mobile-top.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none block w-full select-none lg:hidden"
-        />
-        <img
-          src="/assets/2027/preview-top.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none hidden w-full select-none lg:block"
-        />
-      </div>
-
-      {/* HERO BAND (with top-left & top-right floating books on both Mobile & Desktop) */}
-      <div className="relative w-full pb-8 pt-2 sm:pb-12 sm:pt-5">
+      {/* HERO BAND (positioned to align with Figma valance & curtains on both Mobile & Desktop) */}
+      <div className="relative w-full pb-8 pt-[28vw] sm:pb-12 lg:pb-14 lg:pt-[24.5vw]">
         {/* Mobile floating top books */}
         <img
           src="/assets/2027/mobile-open-book-left.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-14 z-10 w-[24vw] max-w-[140px] select-none lg:hidden"
+          className="pointer-events-none absolute left-0 top-[44vw] z-10 w-[24vw] max-w-[155px] select-none lg:hidden"
         />
         <img
           src="/assets/2027/mobile-open-book-top-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-8 z-10 w-[30vw] max-w-[170px] select-none lg:hidden"
+          className="pointer-events-none absolute right-0 top-[36vw] z-10 w-[30vw] max-w-[185px] select-none lg:hidden"
         />
 
-        {/* Desktop floating top books */}
+        {/* Desktop floating top books (aligned to Figma Y:685 left & Y:583 right) */}
         <img
           src="/assets/2027/preview-open-book-left.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-[2vw] top-10 z-10 hidden w-[19vw] max-w-[340px] select-none lg:block"
+          className="pointer-events-none absolute left-[3.5vw] top-[35vw] z-10 hidden w-[19.5vw] max-w-[375px] select-none lg:block"
         />
         <img
           src="/assets/2027/preview-open-book-top-right.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-4 z-10 hidden w-[21vw] max-w-[390px] select-none lg:block"
+          className="pointer-events-none absolute right-0 top-[30vw] z-10 hidden w-[23.5vw] max-w-[450px] select-none lg:block"
         />
 
         <div className={contentCol}>
           {/* Top Bar */}
-          <div className="mb-5 flex items-center justify-between sm:mb-8">
+          <div className="mb-4 flex items-center justify-between sm:mb-6 lg:mb-5">
             <Link
               href={backHref}
-              className="flex items-center space-x-1.5 text-[#75311D] transition-all hover:scale-105 sm:space-x-2"
+              className="flex items-center space-x-1.5 text-[#75311D] transition-all hover:scale-105 sm:space-x-2.5"
             >
-              <BackArrow className="h-5 w-5 text-[#75311D] sm:h-7 sm:w-7 lg:h-8 lg:w-8" />
-              <span className="text-xs font-semibold sm:text-lg lg:text-xl">ย้อนกลับ</span>
+              <BackArrow className="h-5 w-5 text-[#75311D] sm:h-7 sm:w-7 lg:h-[clamp(28px,2.4vw,46px)] lg:w-[clamp(28px,2.4vw,46px)]" />
+              <span className="text-xs font-medium sm:text-base lg:text-[clamp(18px,1.4vw,26px)]">
+                ย้อนกลับ
+              </span>
             </Link>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#75311D] sm:text-base lg:text-lg">
+            <span className="text-xs font-medium uppercase tracking-wider text-[#75311D] sm:text-base lg:text-[clamp(18px,1.4vw,26px)]">
               PREVIEW PAGE
             </span>
           </div>
@@ -290,32 +276,32 @@ const PreviewGeneralForm: React.FC<{
               </div>
             )}
 
-            <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text text-2xl font-extrabold leading-snug text-transparent sm:text-4xl lg:text-6xl">
+            <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text py-2 text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:py-3 lg:text-[clamp(38px,3.6vw,68px)]">
               {editFormData?.thainame}
             </h1>
 
             {tagThai && (
-              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-[#8C4525] sm:text-xl lg:text-2xl">
+              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-[#8C4525] sm:text-xl lg:mt-2 lg:text-[clamp(20px,1.7vw,32px)]">
                 {tagThai}
               </p>
             )}
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:mt-8 sm:gap-10">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:mt-7 sm:gap-9 lg:mt-8 lg:gap-10">
               <div className="flex items-center space-x-2.5 sm:space-x-4">
-                <Profile className="h-10 w-10 text-[#75311D] sm:h-16 sm:w-16 lg:h-[72px] lg:w-[72px]" />
+                <Profile className="h-10 w-10 text-[#75311D] sm:h-14 sm:w-14 lg:h-[clamp(56px,4.3vw,82px)] lg:w-[clamp(56px,4.3vw,82px)]" />
                 <div className="flex flex-col items-start">
-                  <span className="text-xs font-bold text-[#8C4525] sm:text-lg lg:text-xl">
+                  <span className="text-xs font-bold text-[#8C4525] sm:text-lg lg:text-[clamp(18px,1.4vw,26px)]">
                     สมาชิก
                   </span>
-                  <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl lg:text-5xl">
+                  <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl lg:text-[clamp(36px,3vw,56px)]">
                     {mergedMembers}
                   </span>
                 </div>
               </div>
 
-              <div className="h-12 w-[2px] rounded-full bg-[#75311D]/60 sm:h-16" />
+              <div className="h-12 w-[2px] rounded-full bg-[#75311D]/70 sm:h-16 lg:h-[clamp(64px,4.6vw,88px)]" />
 
-              <div className="flex max-w-[200px] flex-col space-y-0.5 break-words text-left text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:max-w-xs sm:text-base lg:text-lg">
+              <div className="flex max-w-[200px] flex-col space-y-0.5 break-words text-left text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:max-w-xs sm:text-base lg:max-w-sm lg:text-[clamp(15px,1.2vw,23px)] lg:leading-snug">
                 <p>IG : {mergedIg}</p>
                 <p>FB : {mergedFb}</p>
                 <p>อื่น ๆ : {mergedOthers}</p>
@@ -326,7 +312,7 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-divider.svg"
               alt=""
               aria-hidden="true"
-              className="mt-6 w-56 max-w-full sm:mt-10 sm:w-[460px] lg:w-[540px]"
+              className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-10 lg:w-[38vw] lg:max-w-[730px]"
             />
           </header>
         </div>
@@ -345,24 +331,24 @@ const PreviewGeneralForm: React.FC<{
         <div className={contentCol}>
           <article className="space-y-5 sm:space-y-8">
             {/* Mobile single-line centered heading */}
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-2xl font-extrabold text-transparent sm:text-3xl lg:hidden">
+            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
               {section1MobileTitle}
             </h2>
 
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
                 {tagThai === 'ชมรม' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">ชมรมนี้</p>
                     <p className="text-5xl xl:text-6xl">ทำอะไร</p>
                   </div>
                 ) : tagThai === 'องค์กร' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">องค์กรนี้</p>
                     <p className="text-4xl xl:text-5xl">ทำอะไร</p>
                   </div>
                 ) : (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-4xl xl:text-5xl">การรับสมัคร</p>
                     <p className="text-5xl xl:text-6xl">และ</p>
                     <p className="text-4xl xl:text-5xl">การสอบเข้า</p>
@@ -386,7 +372,7 @@ const PreviewGeneralForm: React.FC<{
                   mergedText1 ||
                   '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
               }}
-              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-5 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base"
+              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
             />
           </article>
         </div>
@@ -399,7 +385,7 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-gramophone.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-14 right-0 z-10 w-[24vw] max-w-[130px] select-none lg:hidden"
+          className="pointer-events-none absolute -top-20 -right-2 z-10 w-[20vw] max-w-[105px] select-none lg:hidden"
         />
 
         {/* Desktop Lamp (full unclipped glow) & Gramophone */}
@@ -425,7 +411,7 @@ const PreviewGeneralForm: React.FC<{
         <div className={contentCol}>
           <article className="space-y-5 sm:space-y-8">
             {/* Mobile single-line centered heading */}
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-2xl font-extrabold text-transparent sm:text-3xl lg:hidden">
+            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
               {section2MobileTitle}
             </h2>
 
@@ -435,18 +421,18 @@ const PreviewGeneralForm: React.FC<{
               </div>
               <div className="hidden flex-col items-end text-right lg:col-span-5 lg:flex">
                 {tagThai === 'ชมรม' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">ประโยชน์</p>
-                    <p className="text-3xl xl:text-4xl">ที่ได้รับ</p>
-                    <p className="text-2xl xl:text-3xl">จากการเข้าชมรม</p>
+                    <p className="text-3xl xl:text-4xl">ที่ได้รับจาก</p>
+                    <p className="text-2xl xl:text-3xl">การเข้าชมรม</p>
                   </div>
                 ) : tagThai === 'องค์กร' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">ตำแหน่ง</p>
                     <p className="text-4xl xl:text-5xl">/หน้าที่</p>
                   </div>
                 ) : (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">วิชา /</p>
                     <p className="text-3xl xl:text-4xl">หลักสูตรเพิ่มเติม</p>
                     <p className="text-3xl xl:text-4xl">ที่เรียน</p>
@@ -467,7 +453,7 @@ const PreviewGeneralForm: React.FC<{
                   mergedText2 ||
                   '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
               }}
-              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-5 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base"
+              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
             />
           </article>
         </div>
@@ -518,24 +504,24 @@ const PreviewGeneralForm: React.FC<{
         <div className={contentCol}>
           <article className="space-y-5 sm:space-y-8">
             {/* Mobile single-line centered heading */}
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-2xl font-extrabold text-transparent sm:text-3xl lg:hidden">
+            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
               {section3MobileTitle}
             </h2>
 
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
                 {tagThai === 'ชมรม' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">ผลงาน</p>
                     <p className="text-4xl xl:text-5xl">ของชมรม</p>
                   </div>
                 ) : tagThai === 'องค์กร' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-5xl xl:text-6xl">ผลงาน</p>
                     <p className="text-4xl xl:text-5xl">ขององค์กร</p>
                   </div>
                 ) : (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-[1.15] text-transparent">
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                     <p className="text-4xl xl:text-5xl">ความน่าสนใจ</p>
                     <p className="text-5xl xl:text-6xl">ของ</p>
                     <p className="text-4xl xl:text-5xl">สายการเรียน</p>
@@ -559,7 +545,7 @@ const PreviewGeneralForm: React.FC<{
                   mergedText3 ||
                   '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
               }}
-              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-5 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base"
+              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
             />
           </article>
         </div>
@@ -598,7 +584,7 @@ const PreviewGeneralForm: React.FC<{
         <div className={contentCol}>
           <div className="mb-8 flex items-center justify-center space-x-3 sm:mb-12 sm:space-x-5">
             <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-2xl font-extrabold text-transparent sm:text-4xl lg:text-5xl">
+            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:text-5xl">
               รีวิวจากรุ่นพี่
             </h2>
             <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
