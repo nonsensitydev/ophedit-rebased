@@ -44,7 +44,7 @@ function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string 
   const cleanSrc = typeof src === 'string' && src.trim().length > 0 ? src : null
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="flex h-48 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#D9D9D9] shadow-md sm:h-56 md:h-64 lg:h-72">
+      <div className="flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl bg-[#D9D9D9] shadow-md sm:h-64 md:h-72 lg:h-80">
         {cleanSrc ? (
           <img
             src={cleanSrc}
@@ -70,11 +70,11 @@ function PreviewPhoto({ src, caption }: { src?: string | null; caption?: string 
 function ReviewAvatar({ src }: { src?: string | null }) {
   const cleanSrc = typeof src === 'string' && src.trim().length > 0 ? src : null
   return (
-    <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl bg-[#D9D9D9] shadow sm:h-24 sm:w-24 md:h-32 md:w-32">
+    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-[#D9D9D9] shadow sm:h-28 sm:w-28 md:h-36 md:w-36">
       {cleanSrc ? (
         <img src={cleanSrc} alt="reviewer avatar" className="h-full w-full object-cover" />
       ) : (
-        <UserIcon className="h-8 w-8 text-[#472116]/50 md:h-10 md:w-10" />
+        <UserIcon className="h-9 w-9 text-[#472116]/50 md:h-12 md:w-12" />
       )}
     </div>
   )
@@ -168,18 +168,27 @@ const PreviewGeneralForm: React.FC<{
       : `/editingform/${editFormData?.tag || ''}`
 
   const tagThai = editFormData?.tagThai || ''
+  const contentCol = 'relative z-20 mx-auto w-[88%] sm:w-[74%] lg:w-[56%] max-w-[1060px]'
 
   return (
-    <section className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#FFF0D3] via-[#FCE4C6] to-[#F6C8AE] text-[#472116]">
-      {/* Side Curtains behind top arch */}
+    <section className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#FFF0D3] text-[#472116]">
+      {/* Organic Sweeping Peach/Cream Wave across the entire background */}
+      <img
+        src="/assets/2027/preview-wave.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-fill"
+      />
+
+      {/* Side Striped Curtains framing top section */}
       <img
         src="/assets/2027/preview-curtains.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 z-0 w-full select-none opacity-85"
+        className="pointer-events-none absolute left-0 top-0 z-[1] w-full select-none"
       />
 
-      {/* Top Carved Mahogany Arch in normal document flow so content ALWAYS begins cleanly below it */}
+      {/* Top Carved Mahogany Arch in normal document flow so hero ALWAYS sits cleanly below it */}
       <div className="relative z-10 w-full">
         <img
           src="/assets/2027/preview-top.svg"
@@ -189,232 +198,292 @@ const PreviewGeneralForm: React.FC<{
         />
       </div>
 
-      {/* Side Decorative Art (kept cleanly in outer margins on wide screens so nothing overlaps text) */}
-      <img
-        src="/assets/2027/preview-open-book-left.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[420px] z-10 hidden w-36 select-none xl:block 2xl:w-48"
-      />
-      <img
-        src="/assets/2027/preview-lamp.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[1350px] z-10 hidden w-32 select-none xl:block 2xl:w-44"
-      />
-      <img
-        src="/assets/2027/preview-open-book-right.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-[1950px] z-10 hidden w-36 select-none xl:block 2xl:w-48"
-      />
-      <img
-        src="/assets/2027/preview-quill.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[380px] left-0 z-10 hidden w-32 select-none xl:block 2xl:w-44"
-      />
+      {/* HERO BAND (with top-left & top-right floating books on the curtains) */}
+      <div className="relative w-full pb-12 pt-4 sm:pt-6">
+        <img
+          src="/assets/2027/preview-open-book-left.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[2vw] top-8 z-10 hidden w-[18vw] max-w-[320px] select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-open-book-top-right.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-4 z-10 hidden w-[21vw] max-w-[380px] select-none lg:block"
+        />
 
-      {/* Main Content Container */}
-      <div className="relative z-20 mx-auto max-w-3xl px-6 pb-16 pt-4 sm:px-10 sm:pt-6">
-        {/* Top Bar */}
-        <div className="mb-8 flex items-center justify-between">
-          <Link
-            href={backHref}
-            className="flex items-center space-x-2 text-[#75311D] transition-all hover:scale-105"
-          >
-            <BackArrow className="h-6 w-6 text-[#75311D] sm:h-7 sm:w-7" />
-            <span className="text-sm font-semibold sm:text-lg">ย้อนกลับ</span>
-          </Link>
-          <span className="rounded-full border border-[#75311D]/40 bg-[#FFF0D3]/90 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-[#75311D] sm:text-sm">
-            preview page
-          </span>
-        </div>
+        <div className={contentCol}>
+          {/* Top Bar */}
+          <div className="mb-8 flex items-center justify-between">
+            <Link
+              href={backHref}
+              className="flex items-center space-x-2 text-[#75311D] transition-all hover:scale-105"
+            >
+              <BackArrow className="h-6 w-6 text-[#75311D] sm:h-7 sm:w-7" />
+              <span className="text-sm font-semibold sm:text-lg">ย้อนกลับ</span>
+            </Link>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#75311D] sm:text-base">
+              PREVIEW PAGE
+            </span>
+          </div>
 
-        {/* Hero Section */}
-        <header className="flex flex-col items-center text-center">
-          {mergedLogo && (
-            <div className="mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-[#A4481E]/30 bg-white shadow-md sm:h-24 sm:w-24">
-              <img src={mergedLogo} alt="club logo" className="h-full w-full object-cover" />
-            </div>
-          )}
+          {/* Title & Metadata */}
+          <header className="flex flex-col items-center text-center">
+            {mergedLogo && (
+              <div className="mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-[#A4481E]/30 bg-white shadow-md sm:h-24 sm:w-24">
+                <img src={mergedLogo} alt="club logo" className="h-full w-full object-cover" />
+              </div>
+            )}
 
-          <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text text-2xl font-extrabold leading-snug text-transparent sm:text-4xl md:text-5xl">
-            {editFormData?.thainame}
-          </h1>
+            <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text text-3xl font-extrabold leading-snug text-transparent sm:text-5xl md:text-6xl">
+              {editFormData?.thainame}
+            </h1>
 
-          {tagThai && (
-            <p className="mt-1 text-sm font-semibold uppercase tracking-wider text-[#8C4525] sm:text-lg">
-              {tagThai}
-            </p>
-          )}
+            {tagThai && (
+              <p className="mt-1.5 text-base font-bold uppercase tracking-wider text-[#8C4525] sm:text-2xl">
+                {tagThai}
+              </p>
+            )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-            <div className="flex items-center space-x-3">
-              <Profile className="h-10 w-10 text-[#75311D] sm:h-14 sm:w-14" />
-              <div className="flex flex-col items-start">
-                <span className="text-xs font-bold text-[#8C4525] sm:text-base">สมาชิก</span>
-                <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl">
-                  {mergedMembers}
-                </span>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+              <div className="flex items-center space-x-3">
+                <Profile className="h-12 w-12 text-[#75311D] sm:h-16 sm:w-16" />
+                <div className="flex flex-col items-start">
+                  <span className="text-sm font-bold text-[#8C4525] sm:text-lg">สมาชิก</span>
+                  <span className="text-3xl font-extrabold leading-none text-[#75311D] sm:text-5xl">
+                    {mergedMembers}
+                  </span>
+                </div>
+              </div>
+
+              <div className="hidden h-16 w-[2px] rounded-full bg-[#75311D]/60 sm:block" />
+
+              <div className="flex max-w-xs flex-col space-y-0.5 break-words text-left text-sm font-medium text-[#75311D] [overflow-wrap:anywhere] sm:text-lg">
+                <p>IG : {mergedIg}</p>
+                <p>FB : {mergedFb}</p>
+                <p>อื่น ๆ : {mergedOthers}</p>
               </div>
             </div>
 
-            <div className="hidden h-14 w-[2px] rounded-full bg-[#75311D]/60 sm:block" />
+            <img
+              src="/assets/2027/preview-divider.svg"
+              alt=""
+              aria-hidden="true"
+              className="mt-10 w-72 max-w-full sm:w-[460px]"
+            />
+          </header>
+        </div>
+      </div>
 
-            <div className="flex max-w-xs flex-col space-y-0.5 break-words text-left text-xs font-medium text-[#75311D] [overflow-wrap:anywhere] sm:text-base">
-              <p>IG : {mergedIg}</p>
-              <p>FB : {mergedFb}</p>
-              <p>อื่น ๆ : {mergedOthers}</p>
+      {/* SECTION 1 BAND */}
+      <div className="relative w-full py-10 sm:py-14">
+        <div className={contentCol}>
+          <article className="space-y-8">
+            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div className="flex flex-col items-center text-center sm:col-span-4 sm:items-start sm:text-left">
+                {tagThai === 'ชมรม' ? (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ชมรมนี้</p>
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ทำอะไร</p>
+                  </div>
+                ) : tagThai === 'องค์กร' ? (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">องค์กรนี้</p>
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">ทำอะไร</p>
+                  </div>
+                ) : (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">การรับสมัคร</p>
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">และ</p>
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">การสอบเข้า</p>
+                  </div>
+                )}
+                <img
+                  src="/assets/2027/preview-books.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-5 hidden w-36 select-none sm:block lg:w-44"
+                />
+              </div>
+              <div className="sm:col-span-8">
+                <PreviewPhoto src={mergedImg1} caption={mergedDesc1} />
+              </div>
             </div>
-          </div>
 
-          <img
-            src="/assets/2027/preview-divider.svg"
-            alt=""
-            aria-hidden="true"
-            className="my-8 w-64 max-w-full sm:w-96"
-          />
-        </header>
+            <div
+              dangerouslySetInnerHTML={{
+                __html:
+                  mergedText1 ||
+                  '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+              }}
+              className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
+            />
+          </article>
+        </div>
+      </div>
 
-        {/* Section 1 */}
-        <article className="mb-14 space-y-6">
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-            <div className="flex flex-col items-center text-center sm:col-span-5 sm:items-start sm:text-left">
-              {tagThai === 'ชมรม' ? (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ชมรมนี้</p>
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ทำอะไร</p>
-                </div>
-              ) : tagThai === 'องค์กร' ? (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">องค์กรนี้</p>
-                  <p className="text-2xl sm:text-3xl md:text-4xl">ทำอะไร</p>
-                </div>
-              ) : (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-2xl sm:text-3xl md:text-4xl">การรับสมัคร</p>
-                  <p className="text-3xl sm:text-4xl md:text-5xl">และ</p>
-                  <p className="text-2xl sm:text-3xl md:text-4xl">การสอบเข้า</p>
-                </div>
-              )}
-              <img
-                src="/assets/2027/preview-books.svg"
-                alt=""
-                aria-hidden="true"
-                className="mt-4 hidden w-28 select-none sm:block md:w-36"
-              />
+      {/* SECTION 2 BAND (Hanging Red Lamp on Left + Vintage Gramophone & Music Notes on Right) */}
+      <div className="relative w-full py-10 sm:py-14">
+        <img
+          src="/assets/2027/preview-sparkle-outline.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[9vw] top-2 z-10 hidden w-8 select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-lamp.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-12 z-10 hidden w-[17vw] max-w-[310px] select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-gramophone.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 -top-10 z-10 hidden w-[18vw] max-w-[330px] select-none lg:block"
+        />
+
+        <div className={contentCol}>
+          <article className="space-y-8">
+            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div className="order-2 sm:order-1 sm:col-span-8">
+                <PreviewPhoto src={mergedImg2} caption={mergedDesc2} />
+              </div>
+              <div className="order-1 flex flex-col items-center text-center sm:order-2 sm:col-span-4 sm:items-end sm:text-right">
+                {tagThai === 'ชมรม' ? (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ประโยชน์</p>
+                    <p className="text-2xl sm:text-3xl lg:text-4xl">ที่ได้รับ</p>
+                    <p className="text-xl sm:text-2xl lg:text-3xl">จากการเข้าชมรม</p>
+                  </div>
+                ) : tagThai === 'องค์กร' ? (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ตำแหน่ง</p>
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">/หน้าที่</p>
+                  </div>
+                ) : (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">วิชา /</p>
+                    <p className="text-2xl sm:text-3xl lg:text-4xl">หลักสูตรเพิ่มเติม</p>
+                    <p className="text-2xl sm:text-3xl lg:text-4xl">ที่เรียน</p>
+                  </div>
+                )}
+                <img
+                  src="/assets/2027/preview-books.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-5 hidden w-36 select-none sm:block lg:w-44"
+                />
+              </div>
             </div>
-            <div className="sm:col-span-7">
-              <PreviewPhoto src={mergedImg1} caption={mergedDesc1} />
+
+            <div
+              dangerouslySetInnerHTML={{
+                __html:
+                  mergedText2 ||
+                  '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+              }}
+              className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
+            />
+          </article>
+        </div>
+      </div>
+
+      {/* SECTION 3 BAND (Brown Star Left + Open Book & Sparkles Right) */}
+      <div className="relative w-full py-10 sm:py-14">
+        <img
+          src="/assets/2027/preview-sparkle-outline.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[10vw] top-4 z-10 hidden w-8 select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-star-brown.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[10vw] bottom-24 z-10 hidden w-16 select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-open-book-right.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-4 z-10 hidden w-[19vw] max-w-[350px] select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-sparkle-right.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[8vw] bottom-10 z-10 hidden w-24 select-none lg:block"
+        />
+
+        <div className={contentCol}>
+          <article className="space-y-8">
+            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div className="flex flex-col items-center text-center sm:col-span-4 sm:items-start sm:text-left">
+                {tagThai === 'ชมรม' ? (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ผลงาน</p>
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">ของชมรม</p>
+                  </div>
+                ) : tagThai === 'องค์กร' ? (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ผลงาน</p>
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">ขององค์กร</p>
+                  </div>
+                ) : (
+                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">ความน่าสนใจ</p>
+                    <p className="text-4xl sm:text-5xl lg:text-6xl">ของ</p>
+                    <p className="text-3xl sm:text-4xl lg:text-5xl">สายการเรียน</p>
+                  </div>
+                )}
+                <img
+                  src="/assets/2027/preview-books.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="mt-5 hidden w-36 select-none sm:block lg:w-44"
+                />
+              </div>
+              <div className="sm:col-span-8">
+                <PreviewPhoto src={mergedImg3} caption={mergedDesc3} />
+              </div>
             </div>
-          </div>
 
-          <div
-            dangerouslySetInnerHTML={{
-              __html:
-                mergedText1 ||
-                '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
-            }}
-            className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
-          />
-        </article>
+            <div
+              dangerouslySetInnerHTML={{
+                __html:
+                  mergedText3 ||
+                  '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+              }}
+              className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
+            />
+          </article>
+        </div>
+      </div>
 
-        {/* Section 2 */}
-        <article className="mb-14 space-y-6">
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-            <div className="order-2 sm:order-1 sm:col-span-7">
-              <PreviewPhoto src={mergedImg2} caption={mergedDesc2} />
-            </div>
-            <div className="order-1 flex flex-col items-center text-center sm:order-2 sm:col-span-5 sm:items-end sm:text-right">
-              {tagThai === 'ชมรม' ? (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ประโยชน์</p>
-                  <p className="text-xl sm:text-2xl md:text-3xl">ที่ได้รับ</p>
-                  <p className="text-lg sm:text-xl md:text-2xl">จากการเข้าชมรม</p>
-                </div>
-              ) : tagThai === 'องค์กร' ? (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ตำแหน่ง</p>
-                  <p className="text-2xl sm:text-3xl md:text-4xl">/หน้าที่</p>
-                </div>
-              ) : (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">วิชา /</p>
-                  <p className="text-xl sm:text-2xl md:text-3xl">หลักสูตรเพิ่มเติม</p>
-                  <p className="text-xl sm:text-2xl md:text-3xl">ที่เรียน</p>
-                </div>
-              )}
-              <img
-                src="/assets/2027/preview-books.svg"
-                alt=""
-                aria-hidden="true"
-                className="mt-4 hidden w-28 select-none sm:block md:w-36"
-              />
-            </div>
-          </div>
+      {/* REVIEWS BAND (Feather Quill + Sparkles Left, Brown Star Right) */}
+      <div className="relative w-full pb-16 pt-8 sm:pb-24 sm:pt-12">
+        <img
+          src="/assets/2027/preview-quill.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-16 z-10 hidden w-[17vw] max-w-[310px] select-none lg:block"
+        />
+        <img
+          src="/assets/2027/preview-star-brown.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-16 right-[5vw] z-10 hidden w-16 select-none lg:block"
+        />
 
-          <div
-            dangerouslySetInnerHTML={{
-              __html:
-                mergedText2 ||
-                '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
-            }}
-            className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
-          />
-        </article>
-
-        {/* Section 3 */}
-        <article className="mb-16 space-y-6">
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
-            <div className="flex flex-col items-center text-center sm:col-span-5 sm:items-start sm:text-left">
-              {tagThai === 'ชมรม' ? (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ผลงาน</p>
-                  <p className="text-2xl sm:text-3xl md:text-4xl">ของชมรม</p>
-                </div>
-              ) : tagThai === 'องค์กร' ? (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ผลงาน</p>
-                  <p className="text-2xl sm:text-3xl md:text-4xl">ขององค์กร</p>
-                </div>
-              ) : (
-                <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text font-extrabold leading-tight text-transparent">
-                  <p className="text-2xl sm:text-3xl md:text-4xl">ความน่าสนใจ</p>
-                  <p className="text-3xl sm:text-4xl md:text-5xl">ของ</p>
-                  <p className="text-2xl sm:text-3xl md:text-4xl">สายการเรียน</p>
-                </div>
-              )}
-              <img
-                src="/assets/2027/preview-books.svg"
-                alt=""
-                aria-hidden="true"
-                className="mt-4 hidden w-28 select-none sm:block md:w-36"
-              />
-            </div>
-            <div className="sm:col-span-7">
-              <PreviewPhoto src={mergedImg3} caption={mergedDesc3} />
-            </div>
-          </div>
-
-          <div
-            dangerouslySetInnerHTML={{
-              __html:
-                mergedText3 ||
-                '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
-            }}
-            className="preview-content h-auto w-full overflow-hidden break-words rounded-3xl bg-gradient-to-b from-[#F4BCA0]/85 to-[#E89B7C]/85 p-6 font-BaiJamjuree text-sm leading-relaxed text-[#472116] shadow-sm [overflow-wrap:anywhere] sm:p-8 sm:text-base"
-          />
-        </article>
-
-        {/* Reviews Section */}
-        <section className="mb-10">
-          <div className="mb-10 flex items-center justify-center space-x-4">
-            <div className="h-[3px] w-14 rounded-full bg-[#75311D] sm:w-28 md:w-36" />
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-2xl font-extrabold text-transparent sm:text-4xl md:text-5xl">
+        <div className={contentCol}>
+          <div className="mb-12 flex items-center justify-center space-x-5">
+            <div className="h-[3px] flex-1 max-w-[200px] rounded-full bg-[#75311D]" />
+            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text text-center text-3xl font-extrabold text-transparent sm:text-5xl">
               รีวิวจากรุ่นพี่
             </h2>
-            <div className="h-[3px] w-14 rounded-full bg-[#75311D] sm:w-28 md:w-36" />
+            <div className="h-[3px] flex-1 max-w-[200px] rounded-full bg-[#75311D]" />
           </div>
 
           {mergedReviews.length === 0 ? (
@@ -422,13 +491,13 @@ const PreviewGeneralForm: React.FC<{
               ยังไม่มีรีวิวจากรุ่นพี่
             </div>
           ) : (
-            <div className="flex flex-col space-y-8">
+            <div className="flex flex-col space-y-10">
               {mergedReviews.map((review, index) => {
                 const isReversed = index % 2 === 1
                 return (
                   <div
                     key={index}
-                    className={`flex flex-col items-center gap-5 sm:flex-row sm:items-start ${
+                    className={`flex flex-col items-center gap-6 sm:flex-row sm:items-start ${
                       isReversed ? 'sm:flex-row-reverse' : ''
                     }`}
                   >
@@ -438,26 +507,26 @@ const PreviewGeneralForm: React.FC<{
                       } shrink-0`}
                     >
                       <ReviewAvatar src={review.profile} />
-                      <div className="mt-2.5 max-w-[160px] break-words text-[#75311D] [overflow-wrap:anywhere]">
-                        <p className="text-base font-bold sm:text-xl">{review.nick || 'ชื่อ'}</p>
-                        <p className="text-xs sm:text-sm">เตรียมอุดม {review.gen || '-'}</p>
-                        <p className="text-xs opacity-80 sm:text-sm">{review.contact || '-'}</p>
+                      <div className="mt-3 max-w-[170px] break-words text-[#75311D] [overflow-wrap:anywhere]">
+                        <p className="text-lg font-bold sm:text-2xl">{review.nick || 'ชื่อ'}</p>
+                        <p className="text-xs sm:text-base">เตรียมอุดม {review.gen || '-'}</p>
+                        <p className="text-xs opacity-80 sm:text-base">{review.contact || '-'}</p>
                       </div>
                     </div>
 
-                    <div className="relative min-w-0 w-full flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-6 text-[#FFF3DF] shadow-lg sm:p-8">
+                    <div className="relative min-w-0 w-full flex-1 overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-6 text-[#FFF3DF] shadow-lg sm:p-9">
                       <div className="absolute left-3 top-3 opacity-80 sm:left-5 sm:top-5">
-                        <DoubleQuoteUp className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-4 sm:w-4" />
+                        <DoubleQuoteUp className="h-4 w-4 text-[#FFE5B7] sm:h-5 sm:w-5" />
                       </div>
                       <div
                         dangerouslySetInnerHTML={{
                           __html:
                             review.content || '<p class="opacity-70">ยังไม่ได้กรอกข้อความรีวิว</p>',
                         }}
-                        className="preview-content h-auto w-full break-words px-2 py-2 font-BaiJamjuree text-sm leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:text-base"
+                        className="preview-content h-auto w-full break-words px-3 py-2 font-BaiJamjuree text-sm leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:text-base"
                       />
                       <div className="absolute bottom-3 right-3 opacity-80 sm:bottom-5 sm:right-5">
-                        <DoubleQuoteDown className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-4 sm:w-4" />
+                        <DoubleQuoteDown className="h-4 w-4 text-[#FFE5B7] sm:h-5 sm:w-5" />
                       </div>
                     </div>
                   </div>
@@ -465,11 +534,11 @@ const PreviewGeneralForm: React.FC<{
               })}
             </div>
           )}
-        </section>
+        </div>
       </div>
 
       {/* 2027 Cozy Bookshelf & Sofa Footer SVG */}
-      <div className="relative z-10 mt-8 w-full">
+      <div className="relative z-10 mt-auto w-full">
         <img
           src="/assets/2027/preview-footer.svg"
           alt=""
