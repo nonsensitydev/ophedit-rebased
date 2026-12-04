@@ -338,10 +338,11 @@ const PreviewGeneralForm: React.FC<{
                       className="h-auto w-[clamp(140px,13vw,235px)] select-none"
                     />
                   ) : tagThai === 'องค์กร' ? (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">องค์กรนี้</p>
-                      <p className="text-[clamp(28px,2.5vw,48px)]">ทำอะไร</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/organizations/1.svg"
+                      alt="องค์กรนี้ทำอะไร"
+                      className="h-auto w-[clamp(150px,14vw,256px)] select-none"
+                    />
                   ) : (
                     <img
                       src="/assets/2027/headings/programs/1.svg"
@@ -440,10 +441,11 @@ const PreviewGeneralForm: React.FC<{
                       className="h-auto w-[clamp(160px,15vw,288px)] select-none"
                     />
                   ) : tagThai === 'องค์กร' ? (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ตำแหน่ง</p>
-                      <p className="text-[clamp(28px,2.5vw,48px)]">/หน้าที่</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/organizations/2.svg"
+                      alt="ตำแหน่ง / หน้าที่"
+                      className="h-auto w-[clamp(160px,15vw,282px)] select-none"
+                    />
                   ) : (
                     <img
                       src="/assets/2027/headings/programs/2.svg"
@@ -541,10 +543,11 @@ const PreviewGeneralForm: React.FC<{
                       className="h-auto w-[clamp(150px,14vw,258px)] select-none"
                     />
                   ) : tagThai === 'องค์กร' ? (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
-                      <p className="text-[clamp(28px,2.5vw,48px)]">ขององค์กร</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/organizations/3.svg"
+                      alt="ผลงานขององค์กร"
+                      className="h-auto w-[clamp(140px,13vw,220px)] select-none"
+                    />
                   ) : (
                     <img
                       src="/assets/2027/headings/programs/3.svg"
@@ -640,7 +643,9 @@ const PreviewGeneralForm: React.FC<{
                 src={
                   tagThai === 'ชมรม'
                     ? '/assets/2027/headings/clubs-and-organizations/4.svg'
-                    : '/assets/2027/headings/programs/4.svg'
+                    : tagThai === 'องค์กร'
+                      ? '/assets/2027/headings/organizations/4.svg'
+                      : '/assets/2027/headings/programs/4.svg'
                 }
                 alt="รีวิวจากรุ่นพี่"
                 className="hidden h-auto w-[clamp(220px,20vw,360px)] select-none lg:block"

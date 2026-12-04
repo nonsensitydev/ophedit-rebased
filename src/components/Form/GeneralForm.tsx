@@ -899,12 +899,12 @@ const GeneralForm: React.FC<{
                       />
                     </div>
                   ) : editFormData.tagThai === 'องค์กร' ? (
-                    <div className="flex bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col sm:items-end">
-                      <p className="-mb-2 sm:py-1 sm:text-xs sm:leading-[1.8] md:py-2 md:text-5xl md:leading-[1.4] lg:py-2 lg:text-6xl lg:leading-[1.3]">
-                        องค์กรนี้
-                      </p>
-
-                      <p className="sm:text-xl md:text-4xl lg:text-5xl">ทำอะไร</p>
+                    <div className="mb-3 flex items-start sm:mb-0 sm:w-2/5">
+                      <img
+                        src="/assets/2027/headings/organizations/1.svg"
+                        alt="องค์กรนี้ทำอะไร"
+                        className="h-auto w-36 select-none sm:w-44 md:w-56 lg:w-64"
+                      />
                     </div>
                   ) : (
                     <div className="mb-3 flex items-start sm:mb-0 sm:w-2/5">
@@ -1001,9 +1001,12 @@ const GeneralForm: React.FC<{
                       />
                     </div>
                   ) : editFormData.tagThai === 'องค์กร' ? (
-                    <div className="flex bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col">
-                      <p className="sm:text-lg md:text-5xl lg:text-6xl">ตำแหน่ง</p>
-                      <p className="sm:text-lg md:text-2xl lg:text-4xl">/หน้าที่</p>
+                    <div className="mb-3 flex items-start sm:mb-0 sm:w-2/5 sm:justify-end">
+                      <img
+                        src="/assets/2027/headings/organizations/2.svg"
+                        alt="ตำแหน่ง / หน้าที่"
+                        className="h-auto w-40 select-none sm:w-48 md:w-60 lg:w-64"
+                      />
                     </div>
                   ) : (
                     <div className="mb-3 flex items-start sm:mb-0 sm:w-2/5 sm:justify-end">
@@ -1095,9 +1098,12 @@ const GeneralForm: React.FC<{
                       />
                     </div>
                   ) : editFormData.tagThai === 'องค์กร' ? (
-                    <div className="flex bg-gradient-to-b from-heroMiddle to-greenText bg-clip-text text-xl font-bold text-transparent sm:w-2/5 sm:flex-col sm:items-end">
-                      <p className="sm:text-5xl md:text-5xl lg:text-7xl">ผลงาน</p>
-                      <p className="sm:text-3xl md:text-4xl lg:text-5xl">ขององค์กร</p>
+                    <div className="mb-3 flex items-start sm:mb-0 sm:w-2/5">
+                      <img
+                        src="/assets/2027/headings/organizations/3.svg"
+                        alt="ผลงานขององค์กร"
+                        className="h-auto w-36 select-none sm:w-44 md:w-52 lg:w-56"
+                      />
                     </div>
                   ) : (
                     <div className="mb-3 flex items-start sm:mb-0 sm:w-2/5">
@@ -1189,7 +1195,9 @@ const GeneralForm: React.FC<{
                   src={
                     editFormData.tagThai === 'ชมรม'
                       ? '/assets/2027/headings/clubs-and-organizations/4.svg'
-                      : '/assets/2027/headings/programs/4.svg'
+                      : editFormData.tagThai === 'องค์กร'
+                        ? '/assets/2027/headings/organizations/4.svg'
+                        : '/assets/2027/headings/programs/4.svg'
                   }
                   alt="รีวิวจากรุ่นพี่"
                   className="h-auto w-44 select-none sm:w-56 md:w-64"
