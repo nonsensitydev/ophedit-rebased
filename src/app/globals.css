@@ -5,13 +5,16 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scrollbar-width: none; /* Firefox */
+html,
+body {
+  overflow-x: clip;
+  scrollbar-width: none; /* Firefox & Brave/Chromium 121+ */
   -ms-overflow-style: none; /* IE / legacy Edge */
 }
 
-html::-webkit-scrollbar {
-  display: none; /* Chrome, Brave, Edge, Safari */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Safari & older Chromium */
 }
 
 body {
