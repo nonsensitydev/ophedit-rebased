@@ -193,487 +193,489 @@ const PreviewGeneralForm: React.FC<{
 
   return (
     <section className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#FFF0D3] text-[#472116]">
-      {/* Organic Sweeping Peach/Cream Wave (Mobile vs Desktop) */}
-      <img
-        src="/assets/2027/mobile-wave.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-fill lg:hidden"
-      />
-      <img
-        src="/assets/2027/preview-wave.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full select-none object-fill lg:block"
-      />
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1920px] flex-col">
+        {/* Organic Sweeping Peach/Cream Wave (Mobile vs Desktop) */}
+        <img
+          src="/assets/2027/mobile-wave.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-auto min-h-full w-full select-none object-cover object-top lg:hidden"
+        />
+        <img
+          src="/assets/2027/preview-wave.svg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-auto min-h-full w-full select-none object-cover object-top lg:block"
+        />
 
-      {/* Unified Top Frame + Top Floating Books locked to Figma exact canvas ratios (Mobile vs Desktop) */}
-      <div className="pointer-events-none absolute left-0 top-0 z-[5] w-full select-none lg:hidden">
-        <img
-          src="/assets/2027/mobile-top-frame.svg"
-          alt=""
-          aria-hidden="true"
-          className="block w-full"
-        />
-        <img
-          src="/assets/2027/mobile-open-book-left.svg"
-          alt=""
-          aria-hidden="true"
-          className="absolute left-0 top-[39.9%] z-10 w-[24.1%]"
-        />
-        <img
-          src="/assets/2027/mobile-open-book-top-right.svg"
-          alt=""
-          aria-hidden="true"
-          className="absolute right-0 top-[30.5%] z-10 w-[31.2%]"
-        />
-      </div>
+        {/* Unified Top Frame + Top Floating Books locked to Figma exact canvas ratios (Mobile vs Desktop) */}
+        <div className="pointer-events-none absolute left-0 top-0 z-[5] w-full select-none lg:hidden">
+          <img
+            src="/assets/2027/mobile-top-frame.svg"
+            alt=""
+            aria-hidden="true"
+            className="block w-full"
+          />
+          <img
+            src="/assets/2027/mobile-open-book-left.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute left-0 top-[39.9%] z-10 w-[24.1%]"
+          />
+          <img
+            src="/assets/2027/mobile-open-book-top-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute right-0 top-[30.5%] z-10 w-[31.2%]"
+          />
+        </div>
 
-      <div className="pointer-events-none absolute left-0 top-0 z-[5] hidden w-full select-none lg:block">
-        <img
-          src="/assets/2027/preview-top-frame.svg"
-          alt=""
-          aria-hidden="true"
-          className="block w-full"
-        />
-        <img
-          src="/assets/2027/preview-open-book-left.svg"
-          alt=""
-          aria-hidden="true"
-          className="absolute left-[3.65%] top-[39.3%] z-10 w-[20.4%]"
-        />
-        <img
-          src="/assets/2027/preview-open-book-top-right.svg"
-          alt=""
-          aria-hidden="true"
-          className="absolute right-0 top-[33.4%] z-10 w-[23.96%]"
-        />
-      </div>
+        <div className="pointer-events-none absolute left-0 top-0 z-[5] hidden w-full select-none lg:block">
+          <img
+            src="/assets/2027/preview-top-frame.svg"
+            alt=""
+            aria-hidden="true"
+            className="block w-full"
+          />
+          <img
+            src="/assets/2027/preview-open-book-left.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute left-[3.65%] top-[39.3%] z-10 w-[20.4%]"
+          />
+          <img
+            src="/assets/2027/preview-open-book-top-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="absolute right-0 top-[33.4%] z-10 w-[23.96%]"
+          />
+        </div>
 
-      {/* HERO BAND (positioned to align with Figma valance & curtains on both Mobile & Desktop) */}
-      <div className="relative w-full pb-8 pt-[28%] sm:pb-10 lg:pb-[2.2vw] lg:pt-[24.5%]">
-        <div className={contentCol}>
-          {/* Top Bar */}
-          <div className="mb-4 flex items-center justify-between sm:mb-6 lg:mb-5">
-            <Link
-              href={backHref}
-              className="flex items-center space-x-1.5 text-[#75311D] transition-all hover:scale-105 sm:space-x-2.5"
-            >
-              <BackArrow className="h-5 w-5 text-[#75311D] sm:h-7 sm:w-7 lg:h-[clamp(28px,2.4vw,46px)] lg:w-[clamp(28px,2.4vw,46px)]" />
-              <span className="text-xs font-medium leading-normal sm:text-base lg:text-[clamp(18px,1.4vw,26px)] lg:leading-normal">
-                ย้อนกลับ
+        {/* HERO BAND (positioned to align with Figma valance & curtains on both Mobile & Desktop) */}
+        <div className="relative w-full pb-8 pt-[28%] sm:pb-10 lg:pb-[2.2vw] lg:pt-[24.5%]">
+          <div className={contentCol}>
+            {/* Top Bar */}
+            <div className="mb-4 flex items-center justify-between sm:mb-6 lg:mb-5">
+              <Link
+                href={backHref}
+                className="flex items-center space-x-1.5 text-[#75311D] transition-all hover:scale-105 sm:space-x-2.5"
+              >
+                <BackArrow className="h-5 w-5 text-[#75311D] sm:h-7 sm:w-7 lg:h-[clamp(28px,2.4vw,46px)] lg:w-[clamp(28px,2.4vw,46px)]" />
+                <span className="text-xs font-medium leading-normal sm:text-base lg:text-[clamp(18px,1.4vw,26px)] lg:leading-normal">
+                  ย้อนกลับ
+                </span>
+              </Link>
+              <span className="text-xs font-medium uppercase leading-normal tracking-wider text-[#75311D] sm:text-base lg:text-[clamp(18px,1.4vw,26px)] lg:leading-normal">
+                PREVIEW PAGE
               </span>
-            </Link>
-            <span className="text-xs font-medium uppercase leading-normal tracking-wider text-[#75311D] sm:text-base lg:text-[clamp(18px,1.4vw,26px)] lg:leading-normal">
-              PREVIEW PAGE
-            </span>
-          </div>
+            </div>
 
-          {/* Title & Metadata */}
-          <header className="flex flex-col items-center text-center">
-            {mergedLogo && (
-              <div className="mb-3 h-16 w-16 overflow-hidden rounded-full border-2 border-[#A4481E]/30 bg-white shadow-md sm:mb-4 sm:h-24 sm:w-24">
-                <img src={mergedLogo} alt="club logo" className="h-full w-full object-cover" />
-              </div>
-            )}
+            {/* Title & Metadata */}
+            <header className="flex flex-col items-center text-center">
+              {mergedLogo && (
+                <div className="mb-3 h-16 w-16 overflow-hidden rounded-full border-2 border-[#A4481E]/30 bg-white shadow-md sm:mb-4 sm:h-24 sm:w-24">
+                  <img src={mergedLogo} alt="club logo" className="h-full w-full object-cover" />
+                </div>
+              )}
 
-            <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text py-2 text-2xl font-extrabold leading-[1.45] text-transparent sm:text-4xl sm:leading-[1.45] lg:py-3 lg:text-[clamp(36px,3.5vw,66px)] lg:leading-[1.45]">
-              {editFormData?.thainame}
-            </h1>
+              <h1 className="max-w-full break-words bg-gradient-to-b from-[#A4481E] via-[#75311D] to-[#472116] bg-clip-text py-2 text-2xl font-extrabold leading-[1.45] text-transparent sm:text-4xl sm:leading-[1.45] lg:py-3 lg:text-[clamp(36px,3.5vw,66px)] lg:leading-[1.45]">
+                {editFormData?.thainame}
+              </h1>
 
-            {tagThai && (
-              <p className="mt-1 text-sm font-bold uppercase leading-[1.45] tracking-wider text-[#8C4525] sm:text-xl sm:leading-[1.45] lg:mt-2 lg:text-[clamp(20px,1.7vw,32px)] lg:leading-[1.45]">
-                {tagThai}
-              </p>
-            )}
+              {tagThai && (
+                <p className="mt-1 text-sm font-bold uppercase leading-[1.45] tracking-wider text-[#8C4525] sm:text-xl sm:leading-[1.45] lg:mt-2 lg:text-[clamp(20px,1.7vw,32px)] lg:leading-[1.45]">
+                  {tagThai}
+                </p>
+              )}
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:mt-7 sm:gap-9 lg:mt-8 lg:gap-10">
-              <div className="flex items-center space-x-2.5 sm:space-x-4">
-                <Profile className="h-10 w-10 text-[#75311D] sm:h-14 sm:w-14 lg:h-[clamp(56px,4.3vw,82px)] lg:w-[clamp(56px,4.3vw,82px)]" />
-                <div className="flex flex-col items-start">
-                  <span className="text-xs font-bold leading-snug text-[#8C4525] sm:text-lg lg:text-[clamp(18px,1.4vw,26px)] lg:leading-snug">
-                    สมาชิก
-                  </span>
-                  <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl lg:text-[clamp(36px,3vw,56px)] lg:leading-none">
-                    {mergedMembers}
-                  </span>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:mt-7 sm:gap-9 lg:mt-8 lg:gap-10">
+                <div className="flex items-center space-x-2.5 sm:space-x-4">
+                  <Profile className="h-10 w-10 text-[#75311D] sm:h-14 sm:w-14 lg:h-[clamp(56px,4.3vw,82px)] lg:w-[clamp(56px,4.3vw,82px)]" />
+                  <div className="flex flex-col items-start">
+                    <span className="text-xs font-bold leading-snug text-[#8C4525] sm:text-lg lg:text-[clamp(18px,1.4vw,26px)] lg:leading-snug">
+                      สมาชิก
+                    </span>
+                    <span className="text-2xl font-extrabold leading-none text-[#75311D] sm:text-4xl lg:text-[clamp(36px,3vw,56px)] lg:leading-none">
+                      {mergedMembers}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="h-12 w-[2px] rounded-full bg-[#75311D]/70 sm:h-16 lg:h-[clamp(64px,4.6vw,88px)]" />
+
+                <div className="flex max-w-[200px] flex-col space-y-1 break-words text-left text-xs font-medium leading-[1.5] text-[#75311D] [overflow-wrap:anywhere] sm:max-w-xs sm:text-base sm:leading-[1.5] lg:max-w-sm lg:text-[clamp(15px,1.2vw,23px)] lg:leading-[1.5]">
+                  <p>IG : {mergedIg}</p>
+                  <p>FB : {mergedFb}</p>
+                  <p>อื่น ๆ : {mergedOthers}</p>
                 </div>
               </div>
 
-              <div className="h-12 w-[2px] rounded-full bg-[#75311D]/70 sm:h-16 lg:h-[clamp(64px,4.6vw,88px)]" />
-
-              <div className="flex max-w-[200px] flex-col space-y-1 break-words text-left text-xs font-medium leading-[1.5] text-[#75311D] [overflow-wrap:anywhere] sm:max-w-xs sm:text-base sm:leading-[1.5] lg:max-w-sm lg:text-[clamp(15px,1.2vw,23px)] lg:leading-[1.5]">
-                <p>IG : {mergedIg}</p>
-                <p>FB : {mergedFb}</p>
-                <p>อื่น ๆ : {mergedOthers}</p>
-              </div>
-            </div>
-
-            <img
-              src="/assets/2027/preview-divider.svg"
-              alt=""
-              aria-hidden="true"
-              className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-9 lg:w-[70%] lg:max-w-[730px]"
-            />
-          </header>
+              <img
+                src="/assets/2027/preview-divider.svg"
+                alt=""
+                aria-hidden="true"
+                className="mt-6 w-56 max-w-full sm:mt-9 sm:w-[440px] lg:mt-9 lg:w-[70%] lg:max-w-[730px]"
+              />
+            </header>
+          </div>
         </div>
-      </div>
 
-      {/* SECTION 1 BAND */}
-      <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
-        {/* Mobile star left */}
-        <img
-          src="/assets/2027/preview-star-brown.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1 top-[42%] z-10 w-9 select-none lg:hidden"
-        />
-
-        <div className={contentCol}>
-          <article className="space-y-5 sm:space-y-8">
-            {/* Mobile single-line centered heading */}
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
-              {section1MobileTitle}
-            </h2>
-
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-              <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
-                {tagThai === 'ชมรม' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ชมรมนี้</p>
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ทำอะไร</p>
-                  </div>
-                ) : tagThai === 'องค์กร' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">องค์กรนี้</p>
-                    <p className="text-[clamp(28px,2.5vw,48px)]">ทำอะไร</p>
-                  </div>
-                ) : (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(28px,2.5vw,48px)]">การรับสมัคร</p>
-                    <p className="text-[clamp(32px,3.1vw,60px)]">และ</p>
-                    <p className="text-[clamp(28px,2.5vw,48px)]">การสอบเข้า</p>
-                  </div>
-                )}
-                <img
-                  src="/assets/2027/preview-books.svg"
-                  alt=""
-                  aria-hidden="true"
-                  className="mt-4 w-44 select-none xl:w-56"
-                />
-              </div>
-              <div className="lg:col-span-7">
-                <PreviewPhoto src={mergedImg1} caption={mergedDesc1} />
-              </div>
-            </div>
-
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  mergedText1 ||
-                  '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
-              }}
-              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
-            />
-          </article>
-        </div>
-      </div>
-
-      {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right anchored to photo row | Mobile: Gramophone peeking top-right) */}
-      <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
-        {/* Mobile peeking gramophone top-right */}
-        <img
-          src="/assets/2027/preview-gramophone.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -top-20 z-10 w-[20%] max-w-[105px] select-none lg:hidden"
-        />
-
-        {/* Photo + Heading Row with responsive Lamp & Gramophone anchors */}
-        <div className="relative w-full">
-          {/* Desktop Sparkle above Lamp, Lamp Left (aligned to photo top), Gramophone Right (anchored from top so notes reach Section 1 coral box) */}
+        {/* SECTION 1 BAND */}
+        <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
+          {/* Mobile star left */}
           <img
-            src="/assets/2027/preview-sparkle-outline.svg"
+            src="/assets/2027/preview-star-brown.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[clamp(56px,5.2vw,105px)] left-[9.1%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block"
+            className="pointer-events-none absolute left-1 top-[42%] z-10 w-9 select-none lg:hidden"
           />
-          <img
-            src="/assets/2027/preview-lamp.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden w-[29.7%] max-w-[570px] select-none lg:block"
-          />
+
+          <div className={contentCol}>
+            <article className="space-y-5 sm:space-y-8">
+              {/* Mobile single-line centered heading */}
+              <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
+                {section1MobileTitle}
+              </h2>
+
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
+                  {tagThai === 'ชมรม' ? (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ชมรมนี้</p>
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ทำอะไร</p>
+                    </div>
+                  ) : tagThai === 'องค์กร' ? (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">องค์กรนี้</p>
+                      <p className="text-[clamp(28px,2.5vw,48px)]">ทำอะไร</p>
+                    </div>
+                  ) : (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(28px,2.5vw,48px)]">การรับสมัคร</p>
+                      <p className="text-[clamp(32px,3.1vw,60px)]">และ</p>
+                      <p className="text-[clamp(28px,2.5vw,48px)]">การสอบเข้า</p>
+                    </div>
+                  )}
+                  <img
+                    src="/assets/2027/preview-books.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="mt-4 w-44 select-none xl:w-56"
+                  />
+                </div>
+                <div className="lg:col-span-7">
+                  <PreviewPhoto src={mergedImg1} caption={mergedDesc1} />
+                </div>
+              </div>
+
+              <div
+                dangerouslySetInnerHTML={{
+                  __html:
+                    mergedText1 ||
+                    '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+                }}
+                className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
+              />
+            </article>
+          </div>
+        </div>
+
+        {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right anchored to photo row | Mobile: Gramophone peeking top-right) */}
+        <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
+          {/* Mobile peeking gramophone top-right */}
           <img
             src="/assets/2027/preview-gramophone.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[clamp(72px,7.2vw,140px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
+            className="pointer-events-none absolute -right-2 -top-20 z-10 w-[20%] max-w-[105px] select-none lg:hidden"
           />
 
-          <div className={contentCol}>
-            {/* Mobile single-line centered heading */}
-            <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
-              {section2MobileTitle}
-            </h2>
+          {/* Photo + Heading Row with responsive Lamp & Gramophone anchors */}
+          <div className="relative w-full">
+            {/* Desktop Sparkle above Lamp, Lamp Left (aligned to photo top), Gramophone Right (anchored from top so notes reach Section 1 coral box) */}
+            <img
+              src="/assets/2027/preview-sparkle-outline.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[clamp(56px,5.2vw,105px)] left-[9.1%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block"
+            />
+            <img
+              src="/assets/2027/preview-lamp.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 z-10 hidden w-[29.7%] max-w-[570px] select-none lg:block"
+            />
+            <img
+              src="/assets/2027/preview-gramophone.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[clamp(72px,7.2vw,140px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
+            />
 
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <PreviewPhoto src={mergedImg2} caption={mergedDesc2} />
+            <div className={contentCol}>
+              {/* Mobile single-line centered heading */}
+              <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
+                {section2MobileTitle}
+              </h2>
+
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                <div className="lg:col-span-7">
+                  <PreviewPhoto src={mergedImg2} caption={mergedDesc2} />
+                </div>
+                <div className="hidden flex-col items-end text-right lg:col-span-5 lg:flex">
+                  {tagThai === 'ชมรม' ? (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ประโยชน์</p>
+                      <p className="text-[clamp(22px,1.9vw,36px)]">ที่ได้รับจาก</p>
+                      <p className="text-[clamp(20px,1.6vw,30px)]">การเข้าชมรม</p>
+                    </div>
+                  ) : tagThai === 'องค์กร' ? (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ตำแหน่ง</p>
+                      <p className="text-[clamp(28px,2.5vw,48px)]">/หน้าที่</p>
+                    </div>
+                  ) : (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">วิชา /</p>
+                      <p className="text-[clamp(22px,1.9vw,36px)]">หลักสูตรเพิ่มเติม</p>
+                      <p className="text-[clamp(22px,1.9vw,36px)]">ที่เรียน</p>
+                    </div>
+                  )}
+                  <img
+                    src="/assets/2027/preview-books.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="mt-4 w-44 select-none xl:w-56"
+                  />
+                </div>
               </div>
-              <div className="hidden flex-col items-end text-right lg:col-span-5 lg:flex">
-                {tagThai === 'ชมรม' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ประโยชน์</p>
-                    <p className="text-[clamp(22px,1.9vw,36px)]">ที่ได้รับจาก</p>
-                    <p className="text-[clamp(20px,1.6vw,30px)]">การเข้าชมรม</p>
-                  </div>
-                ) : tagThai === 'องค์กร' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ตำแหน่ง</p>
-                    <p className="text-[clamp(28px,2.5vw,48px)]">/หน้าที่</p>
-                  </div>
-                ) : (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">วิชา /</p>
-                    <p className="text-[clamp(22px,1.9vw,36px)]">หลักสูตรเพิ่มเติม</p>
-                    <p className="text-[clamp(22px,1.9vw,36px)]">ที่เรียน</p>
-                  </div>
-                )}
-                <img
-                  src="/assets/2027/preview-books.svg"
-                  alt=""
-                  aria-hidden="true"
-                  className="mt-4 w-44 select-none xl:w-56"
-                />
-              </div>
+            </div>
+          </div>
+
+          {/* Section 2 Coral Text Box */}
+          <div className="relative mt-5 w-full sm:mt-8">
+            <div className={contentCol}>
+              <div
+                dangerouslySetInnerHTML={{
+                  __html:
+                    mergedText2 ||
+                    '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+                }}
+                className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
+              />
             </div>
           </div>
         </div>
 
-        {/* Section 2 Coral Text Box */}
-        <div className="relative mt-5 w-full sm:mt-8">
-          <div className={contentCol}>
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  mergedText2 ||
-                  '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
-              }}
-              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 3 BAND */}
-      <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
-        {/* Mobile peeking lamp top-left & brown star right */}
-        <img
-          src="/assets/2027/preview-lamp.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 left-0 z-10 w-[34%] max-w-[180px] select-none lg:hidden"
-        />
-        <img
-          src="/assets/2027/preview-star-brown.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute right-2 top-0 z-10 w-10 select-none lg:hidden"
-        />
-
-        {/* Photo + Heading Row with responsive Sparkle, Big Brown Star, & Floating Open Book anchors */}
-        <div className="relative w-full">
+        {/* SECTION 3 BAND */}
+        <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
+          {/* Mobile peeking lamp top-left & brown star right */}
           <img
-            src="/assets/2027/preview-sparkle-outline.svg"
+            src="/assets/2027/preview-lamp.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-4 left-[10.2%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block"
+            className="pointer-events-none absolute -top-16 left-0 z-10 w-[34%] max-w-[180px] select-none lg:hidden"
           />
           <img
             src="/assets/2027/preview-star-brown.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-[clamp(24px,2.8vw,56px)] left-[9.8%] z-10 hidden w-[6.4%] max-w-[122px] select-none lg:block"
+            className="pointer-events-none absolute right-2 top-0 z-10 w-10 select-none lg:hidden"
+          />
+
+          {/* Photo + Heading Row with responsive Sparkle, Big Brown Star, & Floating Open Book anchors */}
+          <div className="relative w-full">
+            <img
+              src="/assets/2027/preview-sparkle-outline.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-4 left-[10.2%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block"
+            />
+            <img
+              src="/assets/2027/preview-star-brown.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-[clamp(24px,2.8vw,56px)] left-[9.8%] z-10 hidden w-[6.4%] max-w-[122px] select-none lg:block"
+            />
+            <img
+              src="/assets/2027/preview-open-book-right.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-[clamp(20px,2.5vw,52px)] right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
+            />
+
+            <div className={contentCol}>
+              {/* Mobile single-line centered heading */}
+              <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
+                {section3MobileTitle}
+              </h2>
+
+              <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
+                  {tagThai === 'ชมรม' ? (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
+                      <p className="text-[clamp(28px,2.5vw,48px)]">ของชมรม</p>
+                    </div>
+                  ) : tagThai === 'องค์กร' ? (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
+                      <p className="text-[clamp(28px,2.5vw,48px)]">ขององค์กร</p>
+                    </div>
+                  ) : (
+                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
+                      <p className="text-[clamp(28px,2.5vw,48px)]">ความน่าสนใจ</p>
+                      <p className="text-[clamp(32px,3.1vw,60px)]">ของ</p>
+                      <p className="text-[clamp(28px,2.5vw,48px)]">สายการเรียน</p>
+                    </div>
+                  )}
+                  <img
+                    src="/assets/2027/preview-books.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="mt-4 w-44 select-none xl:w-56"
+                  />
+                </div>
+                <div className="lg:col-span-7">
+                  <PreviewPhoto src={mergedImg3} caption={mergedDesc3} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section 3 Coral Text Box with Right Sparkle + Cross anchored beside it */}
+          <div className="relative mt-5 w-full sm:mt-8">
+            <img
+              src="/assets/2027/preview-sparkle-right.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[8.3%] top-4 z-10 hidden w-[7.8%] max-w-[150px] select-none lg:block"
+            />
+
+            <div className={contentCol}>
+              <div
+                dangerouslySetInnerHTML={{
+                  __html:
+                    mergedText3 ||
+                    '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
+                }}
+                className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* REVIEWS BAND (Feather Quill Left, Open Book Right on Mobile, Brown Star Right on Desktop) */}
+        <div className="relative w-full pb-20 pt-10 sm:pb-28 sm:pt-14 lg:pb-36">
+          {/* Mobile feather quill left + open book right */}
+          <img
+            src="/assets/2027/preview-quill.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 left-0 z-10 w-[22%] max-w-[115px] select-none lg:hidden"
           />
           <img
             src="/assets/2027/preview-open-book-right.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[clamp(20px,2.5vw,52px)] right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
+            className="pointer-events-none absolute -top-10 right-0 z-10 w-[24%] max-w-[135px] select-none lg:hidden"
           />
 
-          <div className={contentCol}>
-            {/* Mobile single-line centered heading */}
-            <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
-              {section3MobileTitle}
-            </h2>
-
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-              <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
-                {tagThai === 'ชมรม' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
-                    <p className="text-[clamp(28px,2.5vw,48px)]">ของชมรม</p>
-                  </div>
-                ) : tagThai === 'องค์กร' ? (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
-                    <p className="text-[clamp(28px,2.5vw,48px)]">ขององค์กร</p>
-                  </div>
-                ) : (
-                  <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                    <p className="text-[clamp(28px,2.5vw,48px)]">ความน่าสนใจ</p>
-                    <p className="text-[clamp(32px,3.1vw,60px)]">ของ</p>
-                    <p className="text-[clamp(28px,2.5vw,48px)]">สายการเรียน</p>
-                  </div>
-                )}
-                <img
-                  src="/assets/2027/preview-books.svg"
-                  alt=""
-                  aria-hidden="true"
-                  className="mt-4 w-44 select-none xl:w-56"
-                />
-              </div>
-              <div className="lg:col-span-7">
-                <PreviewPhoto src={mergedImg3} caption={mergedDesc3} />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Section 3 Coral Text Box with Right Sparkle + Cross anchored beside it */}
-        <div className="relative mt-5 w-full sm:mt-8">
+          {/* Desktop feather quill left + brown star right */}
           <img
-            src="/assets/2027/preview-sparkle-right.svg"
+            src="/assets/2027/preview-quill.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute right-[8.3%] top-4 z-10 hidden w-[7.8%] max-w-[150px] select-none lg:block"
+            className="pointer-events-none absolute left-0 top-2 z-10 hidden w-[18.2%] max-w-[350px] select-none lg:block"
+          />
+          <img
+            src="/assets/2027/preview-star-brown.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-20 right-[3.6%] z-10 hidden w-[7%] max-w-[134px] select-none lg:block"
           />
 
           <div className={contentCol}>
-            <div
-              dangerouslySetInnerHTML={{
-                __html:
-                  mergedText3 ||
-                  '<p class="opacity-60">ยังไม่ได้กรอกรายละเอียดในหัวข้อนี้</p>',
-              }}
-              className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* REVIEWS BAND (Feather Quill Left, Open Book Right on Mobile, Brown Star Right on Desktop) */}
-      <div className="relative w-full pb-20 pt-10 sm:pb-28 sm:pt-14 lg:pb-36">
-        {/* Mobile feather quill left + open book right */}
-        <img
-          src="/assets/2027/preview-quill.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 left-0 z-10 w-[22%] max-w-[115px] select-none lg:hidden"
-        />
-        <img
-          src="/assets/2027/preview-open-book-right.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 right-0 z-10 w-[24%] max-w-[135px] select-none lg:hidden"
-        />
-
-        {/* Desktop feather quill left + brown star right */}
-        <img
-          src="/assets/2027/preview-quill.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-2 z-10 hidden w-[18.2%] max-w-[350px] select-none lg:block"
-        />
-        <img
-          src="/assets/2027/preview-star-brown.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-20 right-[3.6%] z-10 hidden w-[7%] max-w-[134px] select-none lg:block"
-        />
-
-        <div className={contentCol}>
-          <div className="mb-8 flex items-center justify-center space-x-3 sm:mb-12 sm:space-x-5">
-            <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:text-5xl">
-              รีวิวจากรุ่นพี่
-            </h2>
-            <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
-          </div>
-
-          {mergedReviews.length === 0 ? (
-            <div className="rounded-2xl border border-[#75311D]/20 bg-[#FFF7EB]/70 p-8 text-center text-sm text-[#75311D]/80">
-              ยังไม่มีรีวิวจากรุ่นพี่
+            <div className="mb-8 flex items-center justify-center space-x-3 sm:mb-12 sm:space-x-5">
+              <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
+              <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:text-5xl">
+                รีวิวจากรุ่นพี่
+              </h2>
+              <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
             </div>
-          ) : (
-            <div className="flex flex-col space-y-8 sm:space-y-10">
-              {mergedReviews.map((review, index) => {
-                const isReversed = index % 2 === 1
-                return (
-                  <div
-                    key={index}
-                    className={`flex flex-row items-start gap-3 sm:gap-6 ${
-                      isReversed ? 'flex-row-reverse' : ''
-                    }`}
-                  >
+
+            {mergedReviews.length === 0 ? (
+              <div className="rounded-2xl border border-[#75311D]/20 bg-[#FFF7EB]/70 p-8 text-center text-sm text-[#75311D]/80">
+                ยังไม่มีรีวิวจากรุ่นพี่
+              </div>
+            ) : (
+              <div className="flex flex-col space-y-8 sm:space-y-10">
+                {mergedReviews.map((review, index) => {
+                  const isReversed = index % 2 === 1
+                  return (
                     <div
-                      className={`flex shrink-0 flex-col ${
-                        isReversed ? 'items-end text-right' : 'items-start text-left'
+                      key={index}
+                      className={`flex flex-row items-start gap-3 sm:gap-6 ${
+                        isReversed ? 'flex-row-reverse' : ''
                       }`}
                     >
-                      <ReviewAvatar src={review.profile} />
-                      <div className="mt-2 max-w-[90px] break-words text-[#75311D] [overflow-wrap:anywhere] sm:mt-3 sm:max-w-[160px]">
-                        <p className="text-sm font-bold sm:text-xl lg:text-2xl">
-                          {review.nick || 'ชื่อ'}
-                        </p>
-                        <p className="text-[10px] sm:text-sm lg:text-base">
-                          เตรียมอุดม {review.gen || '-'}
-                        </p>
-                        <p className="text-[10px] opacity-80 sm:text-sm lg:text-base">
-                          {review.contact || '-'}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="relative flex min-h-[140px] min-w-0 flex-1 flex-col justify-start overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-5 text-[#FFF3DF] shadow-lg sm:min-h-[200px] sm:p-8 lg:min-h-[230px] lg:p-9">
-                      <div className="absolute left-3 top-3 opacity-80 sm:left-5 sm:top-5">
-                        <DoubleQuoteUp className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
-                      </div>
                       <div
-                        dangerouslySetInnerHTML={{
-                          __html:
-                            review.content || '<p class="opacity-70">ยังไม่ได้กรอกข้อความรีวิว</p>',
-                        }}
-                        className="preview-content h-auto w-full break-words px-3 py-3 font-BaiJamjuree text-xs leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:px-4 sm:py-4 sm:text-sm lg:text-base"
-                      />
-                      <div className="absolute bottom-3 right-3 opacity-80 sm:bottom-5 sm:right-5">
-                        <DoubleQuoteDown className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
+                        className={`flex shrink-0 flex-col ${
+                          isReversed ? 'items-end text-right' : 'items-start text-left'
+                        }`}
+                      >
+                        <ReviewAvatar src={review.profile} />
+                        <div className="mt-2 max-w-[90px] break-words text-[#75311D] [overflow-wrap:anywhere] sm:mt-3 sm:max-w-[160px]">
+                          <p className="text-sm font-bold sm:text-xl lg:text-2xl">
+                            {review.nick || 'ชื่อ'}
+                          </p>
+                          <p className="text-[10px] sm:text-sm lg:text-base">
+                            เตรียมอุดม {review.gen || '-'}
+                          </p>
+                          <p className="text-[10px] opacity-80 sm:text-sm lg:text-base">
+                            {review.contact || '-'}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="relative flex min-h-[140px] min-w-0 flex-1 flex-col justify-start overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2D16] via-[#883D22] to-[#A44E2D] p-5 text-[#FFF3DF] shadow-lg sm:min-h-[200px] sm:p-8 lg:min-h-[230px] lg:p-9">
+                        <div className="absolute left-3 top-3 opacity-80 sm:left-5 sm:top-5">
+                          <DoubleQuoteUp className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
+                        </div>
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html:
+                              review.content || '<p class="opacity-70">ยังไม่ได้กรอกข้อความรีวิว</p>',
+                          }}
+                          className="preview-content h-auto w-full break-words px-3 py-3 font-BaiJamjuree text-xs leading-relaxed text-[#FFF3DF] [overflow-wrap:anywhere] sm:px-4 sm:py-4 sm:text-sm lg:text-base"
+                        />
+                        <div className="absolute bottom-3 right-3 opacity-80 sm:bottom-5 sm:right-5">
+                          <DoubleQuoteDown className="h-3.5 w-3.5 text-[#FFE5B7] sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
+                  )
+                })}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
 
-      {/* 2027 Cozy Bookshelf & Sofa Footer SVG (Mobile vs Desktop) */}
-      <div className="relative z-10 mt-auto w-full">
-        <img
-          src="/assets/2027/mobile-footer.svg"
-          alt=""
-          aria-hidden="true"
-          className="block w-full select-none object-cover lg:hidden"
-        />
-        <img
-          src="/assets/2027/preview-footer.svg"
-          alt=""
-          aria-hidden="true"
-          className="hidden w-full select-none object-cover lg:block"
-        />
+        {/* 2027 Cozy Bookshelf & Sofa Footer SVG (Mobile vs Desktop) */}
+        <div className="relative z-10 mt-auto w-full">
+          <img
+            src="/assets/2027/mobile-footer.svg"
+            alt=""
+            aria-hidden="true"
+            className="block w-full select-none object-cover lg:hidden"
+          />
+          <img
+            src="/assets/2027/preview-footer.svg"
+            alt=""
+            aria-hidden="true"
+            className="hidden w-full select-none object-cover lg:block"
+          />
+        </div>
       </div>
     </section>
   )
