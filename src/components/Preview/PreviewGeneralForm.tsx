@@ -226,7 +226,7 @@ const PreviewGeneralForm: React.FC<{
             src="/assets/2027/mobile-open-book-top-right.svg"
             alt=""
             aria-hidden="true"
-            className="absolute right-0 top-[30.5%] z-10 w-[31.2%]"
+            className="absolute right-0 top-[35.5%] z-10 w-[28%]"
           />
         </div>
 
@@ -322,14 +322,6 @@ const PreviewGeneralForm: React.FC<{
 
         {/* SECTION 1 BAND */}
         <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
-          {/* Mobile star left */}
-          <img
-            src="/assets/2027/preview-star-brown.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1 top-[42%] z-10 w-9 select-none lg:hidden"
-          />
-
           <div className={contentCol}>
             <article className="space-y-5 sm:space-y-8">
               {/* Mobile single-line centered heading */}
@@ -367,7 +359,18 @@ const PreviewGeneralForm: React.FC<{
                   <PreviewPhoto src={mergedImg1} caption={mergedDesc1} />
                 </div>
               </div>
+            </article>
+          </div>
 
+          {/* Section 1 Coral Text Box with Mobile left star cluster anchored above it */}
+          <div className="relative mt-5 w-full sm:mt-8">
+            <img
+              src="/assets/2027/mobile-cluster-sec1-left.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-10 left-0 z-10 w-[10.85%] max-w-[90px] select-none sm:-top-14 lg:hidden"
+            />
+            <div className={contentCol}>
               <div
                 dangerouslySetInnerHTML={{
                   __html:
@@ -376,18 +379,24 @@ const PreviewGeneralForm: React.FC<{
                 }}
                 className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
               />
-            </article>
+            </div>
           </div>
         </div>
 
-        {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right anchored to photo row | Mobile: Gramophone peeking top-right) */}
+        {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right anchored to photo row | Mobile: Gramophone + right star cluster) */}
         <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
-          {/* Mobile peeking gramophone top-right */}
+          {/* Mobile peeking gramophone top-right & right star cluster below it */}
           <img
-            src="/assets/2027/preview-gramophone.svg"
+            src="/assets/2027/mobile-gramophone.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -right-2 -top-20 z-10 w-[20%] max-w-[105px] select-none lg:hidden"
+            className="pointer-events-none absolute -top-24 right-0 z-10 w-[16.9%] max-w-[130px] select-none sm:-top-32 lg:hidden"
+          />
+          <img
+            src="/assets/2027/mobile-cluster-sec2-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-14 z-10 w-[8.7%] max-w-[68px] select-none sm:top-20 lg:hidden"
           />
 
           {/* Photo + Heading Row with responsive Lamp & Gramophone anchors */}
@@ -414,7 +423,7 @@ const PreviewGeneralForm: React.FC<{
 
             <div className={contentCol}>
               {/* Mobile single-line centered heading */}
-              <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
+              <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-[21px] font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
                 {section2MobileTitle}
               </h2>
 
@@ -452,8 +461,14 @@ const PreviewGeneralForm: React.FC<{
             </div>
           </div>
 
-          {/* Section 2 Coral Text Box */}
+          {/* Section 2 Coral Text Box with Mobile left star cluster */}
           <div className="relative mt-5 w-full sm:mt-8">
+            <img
+              src="/assets/2027/mobile-cluster-sec2-left.svg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-9 left-[1.9%] z-10 w-[10.2%] max-w-[80px] select-none sm:-top-12 lg:hidden"
+            />
             <div className={contentCol}>
               <div
                 dangerouslySetInnerHTML={{
@@ -469,18 +484,24 @@ const PreviewGeneralForm: React.FC<{
 
         {/* SECTION 3 BAND */}
         <div className="relative w-full py-6 sm:py-10 lg:py-[2.6vw]">
-          {/* Mobile peeking lamp top-left & brown star right */}
+          {/* Mobile peeking lamp top-left, brown star + cross right, and small cross left */}
           <img
-            src="/assets/2027/preview-lamp.svg"
+            src="/assets/2027/mobile-lamp.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-16 left-0 z-10 w-[34%] max-w-[180px] select-none lg:hidden"
+            className="pointer-events-none absolute -top-20 left-0 z-10 w-[42%] max-w-[260px] select-none sm:-top-28 lg:hidden"
           />
           <img
-            src="/assets/2027/preview-star-brown.svg"
+            src="/assets/2027/mobile-cluster-sec3-right.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 top-0 z-10 w-10 select-none lg:hidden"
+            className="pointer-events-none absolute right-[3.5%] top-0 z-10 w-[12.8%] max-w-[96px] select-none lg:hidden"
+          />
+          <img
+            src="/assets/2027/mobile-cross-small.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[4.5%] top-[38%] z-10 w-[3.4%] max-w-[26px] select-none lg:hidden"
           />
 
           {/* Photo + Heading Row with responsive Sparkle, Big Brown Star, & Floating Open Book anchors */}
@@ -567,18 +588,30 @@ const PreviewGeneralForm: React.FC<{
 
         {/* REVIEWS BAND (Feather Quill Left, Open Book Right on Mobile, Brown Star Right on Desktop) */}
         <div className="relative w-full pb-20 pt-10 sm:pb-28 sm:pt-14 lg:min-h-[clamp(480px,34vw,640px)] lg:pb-36">
-          {/* Mobile feather quill left + open book right */}
+          {/* Mobile feather quill cluster left, open book right, sparkle+cross right, star cluster lower-left */}
           <img
-            src="/assets/2027/preview-quill.svg"
+            src="/assets/2027/mobile-quill-cluster.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-16 left-0 z-10 w-[22%] max-w-[115px] select-none lg:hidden"
+            className="pointer-events-none absolute -top-14 left-0 z-10 w-[24.1%] max-w-[175px] select-none sm:-top-20 lg:hidden"
           />
           <img
-            src="/assets/2027/preview-open-book-right.svg"
+            src="/assets/2027/mobile-open-book-reviews-right.svg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 right-0 z-10 w-[24%] max-w-[135px] select-none lg:hidden"
+            className="pointer-events-none absolute -top-10 right-0 z-10 w-[23.5%] max-w-[170px] select-none sm:-top-14 lg:hidden"
+          />
+          <img
+            src="/assets/2027/mobile-cluster-reviews-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[2%] top-40 z-10 w-[7.8%] max-w-[62px] select-none sm:top-48 lg:hidden"
+          />
+          <img
+            src="/assets/2027/mobile-cluster-reviews-left.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-10 left-[2.5%] z-10 w-[12.5%] max-w-[96px] select-none sm:bottom-14 lg:hidden"
           />
 
           {/* Desktop feather quill left + brown star right */}
