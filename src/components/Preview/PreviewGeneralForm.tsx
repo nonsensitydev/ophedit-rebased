@@ -360,7 +360,7 @@ const PreviewGeneralForm: React.FC<{
                   src="/assets/2027/preview-books.svg"
                   alt=""
                   aria-hidden="true"
-                  className="mt-5 w-40 select-none xl:w-48"
+                  className="mt-5 w-44 select-none xl:w-56"
                 />
               </div>
               <div className="lg:col-span-7">
@@ -380,7 +380,7 @@ const PreviewGeneralForm: React.FC<{
         </div>
       </div>
 
-      {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right | Mobile: Gramophone peeking top-right, Lamp peeking bottom-left) */}
+      {/* SECTION 2 BAND (Desktop: Lamp Left + Gramophone Right anchored to photo row | Mobile: Gramophone peeking top-right) */}
       <div className="relative w-full py-6 sm:py-12 lg:py-14">
         {/* Mobile peeking gramophone top-right */}
         <img
@@ -390,30 +390,31 @@ const PreviewGeneralForm: React.FC<{
           className="pointer-events-none absolute -right-2 -top-20 z-10 w-[20%] max-w-[105px] select-none lg:hidden"
         />
 
-        {/* Desktop Lamp (full unclipped glow) & Gramophone */}
-        <img
-          src="/assets/2027/preview-sparkle-outline.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[9%] top-2 z-10 hidden w-8 select-none lg:block"
-        />
-        <img
-          src="/assets/2027/preview-lamp.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-6 z-10 hidden w-[27%] max-w-[500px] select-none lg:block"
-        />
-        <img
-          src="/assets/2027/preview-gramophone.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-12 right-0 z-10 hidden w-[19%] max-w-[350px] select-none lg:block"
-        />
+        {/* Photo + Heading Row with exact Figma Lamp & Gramophone anchors */}
+        <div className="relative w-full">
+          {/* Desktop Sparkle above Lamp, Lamp Left (aligned to photo top), Gramophone Right (aligned to photo bottom so notes reach up to Section 1 coral box) */}
+          <img
+            src="/assets/2027/preview-sparkle-outline.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-[9.1%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block xl:-top-28"
+          />
+          <img
+            src="/assets/2027/preview-lamp.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 top-0 z-10 hidden w-[29.7%] max-w-[570px] select-none lg:block"
+          />
+          <img
+            src="/assets/2027/preview-gramophone.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
+          />
 
-        <div className={contentCol}>
-          <article className="space-y-5 sm:space-y-8">
+          <div className={contentCol}>
             {/* Mobile single-line centered heading */}
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
+            <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
               {section2MobileTitle}
             </h2>
 
@@ -444,11 +445,16 @@ const PreviewGeneralForm: React.FC<{
                   src="/assets/2027/preview-books.svg"
                   alt=""
                   aria-hidden="true"
-                  className="mt-5 w-40 select-none xl:w-48"
+                  className="mt-5 w-44 select-none xl:w-56"
                 />
               </div>
             </div>
+          </div>
+        </div>
 
+        {/* Section 2 Coral Text Box */}
+        <div className="relative mt-5 w-full sm:mt-8">
+          <div className={contentCol}>
             <div
               dangerouslySetInnerHTML={{
                 __html:
@@ -457,7 +463,7 @@ const PreviewGeneralForm: React.FC<{
               }}
               className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
             />
-          </article>
+          </div>
         </div>
       </div>
 
@@ -477,36 +483,30 @@ const PreviewGeneralForm: React.FC<{
           className="pointer-events-none absolute right-2 top-0 z-10 w-10 select-none lg:hidden"
         />
 
-        {/* Desktop side stars & floating open book right */}
-        <img
-          src="/assets/2027/preview-sparkle-outline.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[10%] top-4 z-10 hidden w-8 select-none lg:block"
-        />
-        <img
-          src="/assets/2027/preview-star-brown.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-20 left-[10%] z-10 hidden w-16 select-none lg:block"
-        />
-        <img
-          src="/assets/2027/preview-open-book-right.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
-        />
-        <img
-          src="/assets/2027/preview-sparkle-right.svg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-10 right-[8%] z-10 hidden w-24 select-none lg:block"
-        />
+        {/* Photo + Heading Row with exact Figma Sparkle, Big Brown Star, & Floating Open Book anchors */}
+        <div className="relative w-full">
+          <img
+            src="/assets/2027/preview-sparkle-outline.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-4 left-[10.2%] z-10 hidden w-[2.9%] max-w-[55px] select-none lg:block"
+          />
+          <img
+            src="/assets/2027/preview-star-brown.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-[9.8%] z-10 hidden w-[6.4%] max-w-[122px] select-none lg:block"
+          />
+          <img
+            src="/assets/2027/preview-open-book-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-14 right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
+          />
 
-        <div className={contentCol}>
-          <article className="space-y-5 sm:space-y-8">
+          <div className={contentCol}>
             {/* Mobile single-line centered heading */}
-            <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-3xl lg:hidden">
+            <h2 className="mb-5 bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-1.5 text-center text-2xl font-extrabold leading-normal text-transparent sm:mb-8 sm:text-3xl lg:hidden">
               {section3MobileTitle}
             </h2>
 
@@ -533,14 +533,26 @@ const PreviewGeneralForm: React.FC<{
                   src="/assets/2027/preview-books.svg"
                   alt=""
                   aria-hidden="true"
-                  className="mt-5 w-40 select-none xl:w-48"
+                  className="mt-5 w-44 select-none xl:w-56"
                 />
               </div>
               <div className="lg:col-span-7">
                 <PreviewPhoto src={mergedImg3} caption={mergedDesc3} />
               </div>
             </div>
+          </div>
+        </div>
 
+        {/* Section 3 Coral Text Box with Right Sparkle + Cross anchored beside it */}
+        <div className="relative mt-5 w-full sm:mt-8">
+          <img
+            src="/assets/2027/preview-sparkle-right.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[8.3%] top-4 z-10 hidden w-[7.8%] max-w-[150px] select-none lg:block"
+          />
+
+          <div className={contentCol}>
             <div
               dangerouslySetInnerHTML={{
                 __html:
@@ -549,7 +561,7 @@ const PreviewGeneralForm: React.FC<{
               }}
               className="preview-content h-auto w-full overflow-hidden break-words rounded-2xl bg-gradient-to-b from-[#F4BCA0]/90 to-[#E89B7C]/90 p-5 font-BaiJamjuree text-sm font-medium leading-relaxed text-[#472116] shadow-[0_4px_12px_rgba(120,50,20,0.18)] [overflow-wrap:anywhere] sm:rounded-3xl sm:p-8 sm:text-base lg:text-[17px]"
             />
-          </article>
+          </div>
         </div>
       </div>
 
@@ -574,13 +586,13 @@ const PreviewGeneralForm: React.FC<{
           src="/assets/2027/preview-quill.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-16 z-10 hidden w-[17%] max-w-[310px] select-none lg:block"
+          className="pointer-events-none absolute left-0 top-10 z-10 hidden w-[18.2%] max-w-[350px] select-none lg:block"
         />
         <img
           src="/assets/2027/preview-star-brown.svg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-16 right-[5%] z-10 hidden w-16 select-none lg:block"
+          className="pointer-events-none absolute bottom-14 right-[3.6%] z-10 hidden w-[7%] max-w-[134px] select-none lg:block"
         />
 
         <div className={contentCol}>
