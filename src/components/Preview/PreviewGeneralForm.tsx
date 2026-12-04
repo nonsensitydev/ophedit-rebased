@@ -409,7 +409,7 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-gramophone.svg"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -top-[clamp(105px,10vw,190px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
+              className="pointer-events-none absolute -top-[clamp(180px,17.6vw,339px)] right-0 z-10 hidden w-[18.8%] max-w-[360px] select-none lg:block"
             />
 
             <div className={contentCol}>
@@ -501,7 +501,7 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-open-book-right.svg"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -top-[clamp(20px,2.5vw,52px)] right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
+              className="pointer-events-none absolute -top-[clamp(44px,4.2vw,81px)] right-0 z-10 hidden w-[19.8%] max-w-[380px] select-none lg:block"
             />
 
             <div className={contentCol}>
@@ -549,7 +549,7 @@ const PreviewGeneralForm: React.FC<{
               src="/assets/2027/preview-sparkle-right.svg"
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute right-[8.3%] top-4 z-10 hidden w-[7.8%] max-w-[150px] select-none lg:block"
+              className="pointer-events-none absolute -top-[clamp(4px,0.8vw,16px)] right-[8.3%] z-10 hidden w-[7.6%] max-w-[146px] select-none lg:block"
             />
 
             <div className={contentCol}>
