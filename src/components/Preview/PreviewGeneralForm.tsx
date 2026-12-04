@@ -332,21 +332,22 @@ const PreviewGeneralForm: React.FC<{
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                 <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
                   {tagThai === 'ชมรม' ? (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ชมรมนี้</p>
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ทำอะไร</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/clubs-and-organizations/1.svg"
+                      alt="ชมรมนี้ทำอะไร"
+                      className="h-auto w-[clamp(140px,13vw,235px)] select-none"
+                    />
                   ) : tagThai === 'องค์กร' ? (
                     <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                       <p className="text-[clamp(32px,3.1vw,60px)]">องค์กรนี้</p>
                       <p className="text-[clamp(28px,2.5vw,48px)]">ทำอะไร</p>
                     </div>
                   ) : (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(28px,2.5vw,48px)]">การรับสมัคร</p>
-                      <p className="text-[clamp(32px,3.1vw,60px)]">และ</p>
-                      <p className="text-[clamp(28px,2.5vw,48px)]">การสอบเข้า</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/programs/1.svg"
+                      alt="การรับสมัครและการสอบเข้า"
+                      className="h-auto w-[clamp(180px,17.5vw,320px)] select-none"
+                    />
                   )}
                   <img
                     src="/assets/2027/preview-books.svg"
@@ -433,22 +434,22 @@ const PreviewGeneralForm: React.FC<{
                 </div>
                 <div className="hidden flex-col items-end text-right lg:col-span-5 lg:flex">
                   {tagThai === 'ชมรม' ? (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ประโยชน์</p>
-                      <p className="text-[clamp(22px,1.9vw,36px)]">ที่ได้รับจาก</p>
-                      <p className="text-[clamp(20px,1.6vw,30px)]">การเข้าชมรม</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/clubs-and-organizations/2.svg"
+                      alt="ประโยชน์ที่ได้รับจากการเข้าชมรม"
+                      className="h-auto w-[clamp(160px,15vw,288px)] select-none"
+                    />
                   ) : tagThai === 'องค์กร' ? (
                     <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                       <p className="text-[clamp(32px,3.1vw,60px)]">ตำแหน่ง</p>
                       <p className="text-[clamp(28px,2.5vw,48px)]">/หน้าที่</p>
                     </div>
                   ) : (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">วิชา /</p>
-                      <p className="text-[clamp(22px,1.9vw,36px)]">หลักสูตรเพิ่มเติม</p>
-                      <p className="text-[clamp(22px,1.9vw,36px)]">ที่เรียน</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/programs/2.svg"
+                      alt="วิชา / หลักสูตรเพิ่มเติมที่เรียน"
+                      className="h-auto w-[clamp(160px,15vw,280px)] select-none"
+                    />
                   )}
                   <img
                     src="/assets/2027/preview-books.svg"
@@ -534,21 +535,22 @@ const PreviewGeneralForm: React.FC<{
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                 <div className="hidden flex-col items-start text-left lg:col-span-5 lg:flex">
                   {tagThai === 'ชมรม' ? (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
-                      <p className="text-[clamp(28px,2.5vw,48px)]">ของชมรม</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/clubs-and-organizations/3.svg"
+                      alt="ผลงานของชมรม"
+                      className="h-auto w-[clamp(150px,14vw,258px)] select-none"
+                    />
                   ) : tagThai === 'องค์กร' ? (
                     <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
                       <p className="text-[clamp(32px,3.1vw,60px)]">ผลงาน</p>
                       <p className="text-[clamp(28px,2.5vw,48px)]">ขององค์กร</p>
                     </div>
                   ) : (
-                    <div className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 font-extrabold leading-[1.3] text-transparent">
-                      <p className="text-[clamp(28px,2.5vw,48px)]">ความน่าสนใจ</p>
-                      <p className="text-[clamp(32px,3.1vw,60px)]">ของ</p>
-                      <p className="text-[clamp(28px,2.5vw,48px)]">สายการเรียน</p>
-                    </div>
+                    <img
+                      src="/assets/2027/headings/programs/3.svg"
+                      alt="ความน่าสนใจของสายการเรียน"
+                      className="h-auto w-[clamp(165px,15.5vw,295px)] select-none"
+                    />
                   )}
                   <img
                     src="/assets/2027/preview-books.svg"
@@ -631,9 +633,18 @@ const PreviewGeneralForm: React.FC<{
           <div className={contentCol}>
             <div className="mb-8 flex items-center justify-center space-x-3 sm:mb-12 sm:space-x-5">
               <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
-              <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:text-5xl">
+              <h2 className="bg-gradient-to-b from-[#A4481E] to-[#5C2412] bg-clip-text py-2 text-center text-2xl font-extrabold leading-normal text-transparent sm:text-4xl lg:hidden">
                 รีวิวจากรุ่นพี่
               </h2>
+              <img
+                src={
+                  tagThai === 'ชมรม'
+                    ? '/assets/2027/headings/clubs-and-organizations/4.svg'
+                    : '/assets/2027/headings/programs/4.svg'
+                }
+                alt="รีวิวจากรุ่นพี่"
+                className="hidden h-auto w-[clamp(220px,20vw,360px)] select-none lg:block"
+              />
               <div className="h-[2.5px] max-w-[200px] flex-1 rounded-full bg-[#75311D] sm:h-[3px]" />
             </div>
 
